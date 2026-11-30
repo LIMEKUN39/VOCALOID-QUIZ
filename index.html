@@ -518,7 +518,7 @@ html:not([lang=th]) .rkcols>span:first-child{font-size:0}html:not([lang=th]) .rk
 .hcap{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(to top,rgba(5,45,42,.88),rgba(5,45,42,0));color:#fff;text-align:left}
 .hcap b{display:block;font:700 1.5rem var(--disp)}
 .hcap i{display:block;font:600 .85rem var(--disp);font-style:normal;opacity:.85}
-.hcap small{display:block;margin-top:4px;font-size:.7rem;opacity:.75}
+.hcap small{display:block;margin-top:4px;font-size:.95rem;font-weight:600;opacity:.9}
 .hadm{display:none!important}
 .hadmx{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .hadm button{min-height:40px;padding:6px 16px;border:2px solid var(--teal-d);border-radius:10px;background:var(--surf);color:var(--teal-d);font:600 .88rem var(--disp);cursor:pointer}
@@ -694,7 +694,7 @@ body.rail #pf{display:block}
 #histScreen .hcap{position:static;padding:8px 0 0;background:none;color:var(--ink)}
 #histScreen .hcap b{display:none}
 #histScreen .hcap i{display:none}
-#histScreen .hcap small{opacity:.6;color:var(--mute)}
+#histScreen .hcap small{opacity:1;color:var(--mute);font-size:1rem;font-weight:600;line-height:1.4}
 #histScreen .hdetail{overflow:visible;padding:8px 0 48px;max-width:720px}
 #histScreen .hdetail h3{margin:0 0 4px;font:700 2.1rem/1.2 var(--disp);letter-spacing:-.01em}
 #histScreen .hdetail .hsub{margin:0 0 18px;font:600 .8rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d)}
@@ -2987,7 +2987,7 @@ const HIST_IMG={vocaloid:'',utau:'',synthv:'',cevio:'',others:'',miku:'',neru:''
 function hPic(key,name,fallback,sub){
   const ov=hOver[key]&&hOver[key].img?[hOver[key].img,hOver[key].imgc||'']:null; const v=ov||HIST_IMG[key]; const u=Array.isArray(v)?v[0]:v, cr=Array.isArray(v)?v[1]:'';
   const ph='<div class="bigav">'+fallback+'</div>';
-  const cap='<div class="hcap"><b>'+esc(name)+'</b><i>'+esc(sub)+'</i>'+(cr?'<small>'+esc(cr)+'</small>':'')+'</div>';
+  const cap='<div class="hcap"><b>'+esc(name)+'</b><i>'+esc(sub)+'</i>'+(cr?'<small>'+esc(pk({th:'เครดิตรูป: ',en:'Image credit: ',ja:'画像：'}))+esc(cr)+'</small>':'')+'</div>';
   const inner=u?'<img referrerpolicy="no-referrer" src="'+esc(u)+'" alt="'+esc(name)+'" onerror="this.outerHTML=this.dataset.f" data-f="'+esc(ph)+'">':ph;
   return '<div class="hfill">'+inner+'</div>'+cap;
 }
