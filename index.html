@@ -958,7 +958,7 @@ body.rail #chat{left:176px}
 .rkcols .mS{display:none}#rankScreen.rkS .rkcols .mS{display:inline}#rankScreen.rkS .rkcols .mR{display:none}
 .admbulk{margin-top:18px;max-width:300px}.admbulk summary{cursor:pointer;font:600 .9rem var(--disp);color:var(--teal,#0f766e)}.admbulk textarea{width:100%;margin:10px 0;padding:10px;border:2px solid var(--line,#cfe3df);border-radius:12px;font:.8rem/1.5 ui-monospace,monospace;resize:vertical}
 .menu2{margin-top:16px}
-.nwopen{border:2px solid var(--teal,#0f766e);background:#fff;color:var(--teal,#0f766e);border-radius:999px;padding:6px 16px;font:600 .85rem var(--disp);cursor:pointer}.nwopen:hover{background:var(--teal,#0f766e);color:#fff}
+.nwbeta{display:block;font-size:.7rem;font-weight:600;opacity:.75;margin-top:1px}.nwopen{border:2px solid var(--teal,#0f766e);background:#fff;color:var(--teal,#0f766e);border-radius:999px;padding:6px 16px;font:600 .85rem var(--disp);cursor:pointer}.nwopen:hover{background:var(--teal,#0f766e);color:#fff}
 .nwbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.nwbar button{border:2px solid var(--line,#cfe3df);background:#fff;border-radius:12px;padding:8px 14px;font:600 1rem var(--disp);cursor:pointer}.nwbar button:disabled{opacity:.4;cursor:default}.nwbar input{border:2px solid var(--line,#cfe3df);border-radius:12px;padding:8px 10px;font:600 .95rem var(--disp);background:#fff}.nwbar .nwt{font-size:.85rem}
 .nwtag{margin-bottom:18px}.nwno{opacity:.5}.nwrv{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}.nwrv button{border:2px solid var(--line,#cfe3df);background:#fff;border-radius:999px;padding:3px 12px;font:600 .78rem var(--disp);cursor:pointer}.nwrv button:disabled{opacity:.4;cursor:default}.nwst{font-style:normal;font-size:.78rem;color:var(--mute);margin-right:4px}
 .nwh{font:700 1rem var(--disp);margin:0 0 10px;color:var(--teal,#0f766e)}.nwhint{font-size:.85rem;color:var(--mute);padding:10px 14px;border:2px dashed var(--line,#cfe3df);border-radius:12px}
@@ -1138,7 +1138,7 @@ body.ingame #inviteToast{display:none}
   </div></div>
 </div></div>
 <div class="screen hide" id="histScreen"><div class="page libpage">
-  <div class="libhead"><h2>ประวัติ</h2><button type="button" class="nwopen" id="nwOpen">เพลงใหม่รายวัน</button></div>
+  <div class="libhead"><h2>ประวัติ</h2><button type="button" class="nwopen" id="nwOpen" hidden><span>เพลงใหม่รายวัน</span><small class="nwbeta">ระบบยังทดสอบอยู่</small></button></div>
   <div class="hbar"><div class="hseg" id="hMode"><button type="button" data-mode="soft">ประวัติโปรแกรมเสียงสังเคราะห์</button><button type="button" data-mode="voice">ประวัติเสียงร้อง</button></div>
   <button type="button" class="hpick" id="hPick" aria-haspopup="dialog"><span class="hpk">เลือกประวัติ</span><b id="hPickN"></b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div class="hadm" id="hAdm" hidden></div>
@@ -1671,6 +1671,11 @@ $('homeBtn').onclick=()=>{ if(online){ leaveRoom(); return; } $('modal').style.d
 
 /* ================= ห้องออนไลน์ (PeerJS: โฮสต์เป็นผู้คุมเกม ผู้เล่นต่อตรงถึงโฮสต์) ================= */
 const PEER_SRC="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js";
+/* ตั้งค่า WebRTC: STUN + TURN สำรอง (ช่วยกรณีอยู่หลัง NAT เข้มงวด/เน็ตมือถือ ที่ต่อตรงไม่ได้) — เปลี่ยน TURN เป็นของตัวเองได้ที่นี่ */
+const PEER_OPTS={config:{iceCandidatePoolSize:4,iceServers:[
+  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},
+  {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}
+]}};
 const COUNTDOWN=5, MAXP=8, CODE_CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 let online=null;   // {host, peer, conns, hostConn, code, myId, roster, players, started, qs, i}
 const mkCode=()=>Array.from({length:4},()=>CODE_CH[Math.random()*CODE_CH.length|0]).join('');
@@ -1691,7 +1696,7 @@ async function createRoom(name,opts){
     const code=mkCode();
     try{
       await new Promise((res,rej)=>{
-        let opened=false; const p=new Peer('vq-'+code);
+        let opened=false; const p=new Peer('vq-'+code,PEER_OPTS);
         p.on('open',()=>{ opened=true; online={host:true,peer:p,conns:{},code,myId:'H',roster:{},started:false,i:0}; res(); });
         p.on('error',e=>{ if(!opened){ try{p.destroy();}catch(_){} rej(e); } else console.warn(e); });
       });
@@ -1739,12 +1744,12 @@ async function joinRoom(code,name){
   online=null;
   await new Promise((res,rej)=>{
     let done=false; const fail=m=>{ if(!done){ done=true; try{p.destroy();}catch(_){} online=null; rej(new Error(m)); } };
-    const p=new Peer();
+    const p=new Peer(PEER_OPTS);
     p.on('error',e=>fail(e.type==='peer-unavailable'?'ไม่พบห้องนี้':'เชื่อมต่อไม่ได้ ('+(e.type||e.message)+')'));
     p.on('open',()=>{
       const conn=p.connect('vq-'+code,{reliable:true,serialization:'json'});
       online={host:false,peer:p,hostConn:conn,code,myId:null,players:[],started:false,i:0};
-      const to=setTimeout(()=>fail('เชื่อมต่อห้องไม่สำเร็จ (หมดเวลา)'),12000);
+      const to=setTimeout(()=>fail('เชื่อมต่อห้องไม่สำเร็จ (หมดเวลา)'),25000);
       conn.on('open',()=>conn.send({t:'join',name}));
       conn.on('data',m=>{
         if(m.t==='welcome'){ clearTimeout(to); done=true; online.myId=m.id; online.rname=m.rname||''; online.pub=!!m.pub; res(); }
@@ -2511,7 +2516,7 @@ const LNG=()=>document.documentElement.lang||'en';
 const pk=o=>o[LNG()]||o.en;
 const RSL={ok:{th:'ถูก',en:'Correct',ja:'正解'},ng:{th:'ผิด',en:'Wrong',ja:'不正解'},skip:{th:'ไม่ได้ตอบ',en:'No answer',ja:'未回答'},you:{th:'คุณตอบ',en:'You answered',ja:'あなたの回答'},kick:{th:'จบเกมแล้ว',en:'Game over',ja:'ゲーム終了'},sc:{th:'คะแนนของคุณ',en:'Your score',ja:'あなたのスコア'},tot:{th:'คะแนนรวมของคุณ',en:'Your total score',ja:'合計スコア'},rk:{th:'อันดับที่',en:'Rank',ja:'順位'},of:{th:'จาก',en:'of',ja:'/'},cor:{th:'ตอบถูก',en:'Correct',ja:'正解'},q:{th:'ข้อ',en:'',ja:'問'}};
 let rsL=[];
-Object.assign(RSL,{list:{th:'ผลแต่ละเพลง',en:'Song by song',ja:'曲ごとの結果'},flagT:{th:'เพลงที่ต้องแจ้งแก้ข้อมูล',en:'Songs to report',ja:'報告する曲'},flagH:{th:'กด ⚑ ที่เพลงเพื่อเก็บไว้แจ้งแก้ข้อมูล',en:'Tap ⚑ on a song to report wrong info',ja:'曲の ⚑ を押して誤りを報告'},rp:{th:'แจ้งข้อมูลผิด',en:'Report an error',ja:'誤りを報告'},mk:{th:'ข้อมูลผิด? ทำเครื่องหมายไว้แจ้งหลังจบเกม',en:'Wrong info? Mark it to report after the game',ja:'誤り？ゲーム後に報告するため印をつける'},mk2:{th:'ทำเครื่องหมายแล้ว แจ้งได้หลังจบเกม',en:'Marked: report it after the game',ja:'印をつけました（ゲーム後に報告）'}});
+Object.assign(RSL,{list:{th:'ผลแต่ละเพลง',en:'Song by song',ja:'曲ごとの結果'},flagT:{th:'เพลงที่ต้องแจ้งแก้ข้อมูล',en:'Songs to report',ja:'報告する曲'},flagH:{th:'กด ⚑ ที่เพลงเพื่อเก็บไว้แจ้งแก้ข้อมูล',en:'Tap ⚑ on a song to report wrong info',ja:'曲の ⚑ を押して誤りを報告'},rp:{th:'แจ้งข้อมูลผิด',en:'Report wrong info',ja:'間違いを報告'},mk:{th:'ข้อมูลผิด? ทำเครื่องหมายไว้แจ้งหลังจบเกม',en:'Wrong info? Mark it to report after the game',ja:'誤り？ゲーム後に報告するため印をつける'},mk2:{th:'ทำเครื่องหมายแล้ว แจ้งได้หลังจบเกม',en:'Marked: report it after the game',ja:'印をつけました（ゲーム後に報告）'}});
 /* ----- แจ้งข้อมูลผิดหลังจบเกม (popup ไม่พาออกจากหน้าสรุป) ----- */
 const RPF=[['rpTitle','title'],['rpUrl','url'],['rpStart','start'],['rpVocal','vocal'],['rpComposer','composer'],['rpArr','arr'],['rpDate','date']];
 let rpSong=null;
@@ -3340,7 +3345,7 @@ const E=[
 ['เพื่อนของคุณ','Your friends','フレンド一覧'],
 ['ส่งคำขอแล้ว (รอยอมรับ)','Sent requests (pending)','送信済み（承認待ち）'],
 ['ยอมรับ','Accept','承認'],
-['ปฏิเสธ','Decline','拒否'],
+["ปฏิเสธ","Reject","却下"],
 ['ยกเลิก','Cancel','キャンセル'],
 ['ยังไม่มีเพื่อน ส่ง UID ของคุณให้เพื่อน หรือวาง UID ของเพื่อนด้านบน','No friends yet. Send your UID to a friend, or paste a friend\'s UID above.','まだフレンドがいません。自分のUIDを友達に送るか、上にフレンドのUIDを貼り付けてください。'],
 ['ต้องล็อกอินก่อน','You need to sign in first','先にログインしてください'],
@@ -3361,9 +3366,9 @@ const E=[
 ['เล่นให้จบก่อน แล้วค่อยกดเข้าร่วม','Finish your game first, then press Join','ゲームを終えてから「参加」を押してください'],
 ['ปิด','Close','閉じる'],
 ['ทุกคน','Everyone','みんな'],
-['ล็อกอินเพื่อดูอันดับเพื่อน','Sign in to see your friends\' ranking','ログインするとフレンドのランキングを見られます'],
-['ยังไม่มีเพื่อน เพิ่มเพื่อนที่หน้า "เพื่อน" เพื่อดูอันดับ','No friends yet. Add friends on the "Friends" page to see the ranking.','まだフレンドがいません。「フレンド」ページで追加するとランキングが表示されます。'],
-['อันดับเพื่อน','Friends ranking','フレンドランキング'],
+["ล็อกอินเพื่อดูอันดับเพื่อน","Sign in to see your friends' leaderboard","ログインするとフレンドのランキングを見られます"],
+["ยังไม่มีเพื่อน เพิ่มเพื่อนที่หน้า \"เพื่อน\" เพื่อดูอันดับ","No friends yet. Add friends on the \"Friends\" page to see the leaderboard.","まだフレンドがいません。「フレンド」ページで追加するとランキングを見られます。"],
+["อันดับเพื่อน","Friends","フレンドランキング"],
 ['เรียงตามคะแนนรวมของคุณและเพื่อน','Ranked by total score: you and your friends','あなたとフレンドの合計スコア順'],
 ['ฟังท่อนสั้นๆ แล้วทายชื่อเพลงให้ทัน','Listen to a short clip and guess the song in time.','短いフレーズを聴いて、曲名を当てよう。'],
 ['เล่นคนเดียว','Play solo','ひとりで遊ぶ'],
@@ -3478,7 +3483,7 @@ const E=[
 ['ตอบแล้ว! รอเฉลย...','Answered! Waiting for the answer...','回答済み！正解発表待ち...'],
 ['หมดเวลา รอเฉลย...','Time\'s up. Waiting for the answer...','時間切れ。正解発表待ち...'],
 ['ไปข้อต่อไป','Next question','次の問題へ'],
-['อันดับผู้เล่น','Player ranking','プレイヤーランキング'],
+["อันดับผู้เล่น","Player leaderboard","プレイヤーランキング"],
 ['กลับห้อง (เล่นใหม่)','Back to room (play again)','ルームに戻る（もう一度）'],
 ['พร้อมไปต่อ','Ready to continue','準備OK'],
 ['ดูเฉลย','Viewing answer','正解を確認中'],
@@ -3500,7 +3505,7 @@ const E=[
 ['10 เกมล่าสุด','Last 10 games','直近10ゲーム'],
 ['ยังไม่มีประวัติ','No history yet','まだ履歴がありません'],
 ['โหลดประวัติไม่ได้','Couldn\'t load history','履歴を読み込めません'],
-['ระบบยังไม่พร้อม ลองอีกครั้ง','The system isn\'t ready. Try again.','準備ができていません。もう一度お試しください'],
+["ระบบยังไม่พร้อม ลองอีกครั้ง","Not ready yet. Please try again.","準備ができていません。もう一度お試しください。"],
 ['ยังไม่มีข้อมูล','No data yet','データがありません'],
 ['บันทึกชื่อแล้ว','Name saved','名前を保存しました'],
 ['คัดลอกรหัสแล้ว ส่งให้เพื่อนได้เลย','Code copied. Send it to your friends.','コードをコピーしました。友達に送ってください'],
@@ -3514,14 +3519,15 @@ const E=[
 ['แสดง','Show','表示'],
 ['ซ่อน','Hide','非表示にする'],
 ['ลบ','Delete','削除'],
-['ไม่พบเพลงที่ค้นหา','No songs found','該当する曲がありません'],
+["ไม่พบเพลงที่ค้นหา","No songs found","曲が見つかりません"],
 ['กำลังบันทึก...','Saving...','保存中...'],
 ['กด "นำเข้าเพลงที่มีอยู่" ก่อน ไม่งั้นคลังจะเหลือแค่เพลงที่เพิ่มใหม่','Press "Import existing songs" first, or the library will contain only newly added songs.','先に「既存の曲をインポート」を押してください。押さないとライブラリには新しく追加した曲だけが残ります'],
 ['ลิงก์สำรองไม่ถูกต้อง','Invalid backup link','予備リンクが正しくありません'],
 ['มีเพลงนี้ในคลังแล้ว','This song is already in the library','この曲はすでにライブラリにあります'],
 ['แก้ไขเพลง','Edit song','曲を編集'],
 ['บันทึกการแก้ไข','Save changes','変更を保存'],
-["นำเข้าประวัติเสียงร้องหลายตัวจากข้อความ", "Import multiple voice histories from text", "テキストから複数のボイス履歴をインポート"],
+["ระบบยังทดสอบอยู่", "Still in testing", "テスト中"],
+["นำเข้าประวัติเสียงร้องหลายตัวจากข้อความ", "Import multiple voicebank histories from text", "テキストから複数のボイスバンク履歴をインポート"],
 ["นำเข้าหลายเพลงจากข้อความ", "Import multiple songs from text", "テキストから複数の曲をインポート"],
 ["นำเข้า", "Import", "インポート"],
 ["เพลง Vocaloid ที่ลง YouTube ในแต่ละวัน", "Vocaloid songs posted to YouTube each day", "毎日YouTubeに投稿されるVocaloid曲"],
@@ -3532,7 +3538,7 @@ const E=[
 ["ชาเลนจ์ 50 เพลง", "50-song challenge", "50曲チャレンジ"],
 ["เล่นได้วันละครั้ง อันดับรีเซ็ตทุกวัน", "Once a day, ranking resets daily", "1日1回・ランキングは毎日リセット"],
 ["เพลงที่เล่น", "Songs played", "プレイ曲数"],
-["กลับไปหน้าเข้าสู่ระบบ", "Back to log in", "ログインに戻る"],
+["กลับไปหน้าเข้าสู่ระบบ", "Back to sign in", "ログインに戻る"],
 ["กรุณายืนยันอีเมล", "Please verify your email", "メールアドレスを確認してください"],
 ["เปิดอีเมลของคุณแล้วกดลิงก์ยืนยัน จากนั้นกลับมากดปุ่มด้านล่าง", "Open your email and tap the verification link, then come back and press the button below", "メールを開いて確認リンクを押し、戻ってきて下のボタンを押してください"],
 ["ฉันยืนยันแล้ว เข้าสู่ระบบ", "I've verified, log me in", "確認しました。ログイン"],
@@ -3544,8 +3550,8 @@ const E=[
 ["กด ⚑ ที่เพลงเพื่อเก็บไว้แจ้งแก้ข้อมูล", "Tap ⚑ on a song to report wrong info", "曲の ⚑ を押して誤りを報告"],
 ["คำร้องของฉัน", "My requests", "自分の報告"],
 ["ดูเรื่องที่แจ้งไปและสถานะการแก้ไข", "See what you reported and its status", "報告内容と対応状況を見る"],
-["ต้องล็อกอินก่อน", "Please log in first", "先にログインしてください"],
-["แจ้งข้อมูลผิด", "Report an error", "誤りを報告"],
+["ต้องล็อกอินก่อน", "You need to sign in first", "先にログインしてください"],
+["แจ้งข้อมูลผิด", "Report wrong info", "間違いを報告"],
 ["ส่งเรื่อง", "Submit", "送信"],
 ["ชื่อเพลง", "Song title", "曲名"],
 ["ลิงก์ YouTube", "YouTube link", "YouTubeリンク"],
@@ -3565,7 +3571,7 @@ const E=[
 ["กำลังลบ...", "Removing...", "削除中..."],
 ["ลบรูปโปรไฟล์แล้ว", "Profile photo removed", "プロフィール画像を削除しました"],
 ["จบเกมแล้ว", "Game over", "ゲーム終了"],
-["อันดับในห้อง", "Room ranking", "ルーム内ランキング"],
+["อันดับในห้อง", "Room leaderboard", "ルーム内ランキング"],
 ["ผลแต่ละเพลง", "Song results", "曲ごとの結果"],
 ["หลักการทำงาน", "How it works", "しくみ"],
 ["ใช้งานอย่างไร", "How you use it", "使い方"],
@@ -3658,7 +3664,7 @@ const E=[
 ["รหัสผ่าน (ไม่บังคับ)", "Password (optional)", "パスワード(任意)"],
 ["ตั้งไว้เพื่อให้เข้าสู่ระบบด้วยอีเมลและรหัสผ่านได้อีกทางหนึ่ง", "Lets you also sign in with your email and password.", "メールとパスワードでもログインできるようになります。"],
 ["⚠ รหัสผ่านต้องยาวอย่างน้อย 8 ตัว", "⚠ Password must be at least 8 characters", "⚠ パスワードは8文字以上にしてください"],
-["รหัสผ่านง่ายเกินไป (อย่างน้อย 8 ตัว)", "Password too weak (at least 8 characters)", "パスワードが簡単すぎます(8文字以上)"],
+["รหัสผ่านง่ายเกินไป (อย่างน้อย 8 ตัว)", "The password is too weak (at least 8 characters)", "パスワードが簡単すぎます（8文字以上）"],
 ["อีเมลนี้มีรหัสผ่านอยู่แล้ว", "This email already has a password", "このメールにはすでにパスワードがあります"],
 ["ส่งลิงก์ยืนยันไปที่อีเมลแล้ว กดลิงก์ในอีเมล (ตรวจกล่องสแปมด้วย) แล้วกลับมาเข้าสู่ระบบ", "Verification link sent. Click it in your email (check spam too), then come back and sign in.", "確認リンクをメールに送信しました。リンクを開いてからログインしてください(迷惑メールもご確認ください)。"],
 ["⚠ ยังไม่ได้ยืนยันอีเมล เราส่งลิงก์ยืนยันให้อีกครั้งแล้ว", "⚠ Email not verified yet. We've sent the verification link again.", "⚠ メールが未確認です。確認リンクを再送しました。"],
@@ -3704,12 +3710,12 @@ const E=[
 ["อันดับเพื่อน", "Friends", "フレンドランキング"],
 ["อันดับผู้เล่น", "Player leaderboard", "プレイヤーランキング"],
 ["ประวัติโปรแกรมเสียงสังเคราะห์", "Software history", "ソフトの歴史"],
-["ประวัติเสียงร้อง", "Voice history", "声の歴史"],
+["ประวัติเสียงร้อง", "Voicebank history", "ボイスバンクの歴史"],
 ["จัดการประวัติ", "Manage history", "歴史の管理"],
 ["เพิ่ม แก้ไข หรือลบรายการในหน้าประวัติ", "Add, edit or delete entries on the History page", "歴史ページの項目を追加・編集・削除"],
 ["เพิ่ม แก้ไข หรือลบรายการในหน้าประวัติ ข้อมูลที่บันทึกจะแสดงให้ทุกคนเห็นทันที", "Add, edit or delete entries on the History page. Saved changes show to everyone immediately", "歴史ページの項目を追加・編集・削除できます。保存した内容はすぐ全員に表示されます"],
 ["+ เพิ่มโปรแกรม", "+ Add software", "+ ソフトを追加"],
-["+ เพิ่มเสียงร้อง", "+ Add voice", "+ 声を追加"],
+["+ เพิ่มเสียงร้อง", "+ Add voicebank", "+ ボイスバンクを追加"],
 ["แก้ชื่อ ดูสถิติและประวัติเกม", "Edit your name, view stats and game history", "名前の変更、成績とプレイ履歴"],
 ["ผู้ดูแลระบบ", "Admin", "管理者"],
 ["จัดการเพลง คำขอ และประวัติ", "Manage songs, requests and history", "曲・リクエスト・歴史の管理"],
@@ -3728,27 +3734,27 @@ const E=[
 ["ประวัติ", "History", "歴史"],
 ["เรียงจากคะแนนรวมทุกเกม เลื่อนดูอันดับอื่นได้ แถวล่างสุดคืออันดับของคุณ", "Shows total score across all games. Scroll to see other players; the bottom row is you.", "全ゲームの合計スコア順。スクロールで他の順位も見られ、一番下の行があなたの順位です。"],
 ["ประวัติของโปรแกรมและตัวละครในวงการเสียงสังเคราะห์", "History of the software and characters in the voice-synth scene", "音声合成ソフトとキャラクターの歴史"],
-["ยังไม่ได้ล็อกอิน", "You're not signed in", "ログインしていません"],
+["ยังไม่ได้ล็อกอิน", "Not signed in", "未ログイン"],
 ["โปรดล็อกอินเพื่อเช็คอันดับเพื่อน", "Please sign in to see your friends' leaderboard", "フレンドの順位を見るにはログインしてください"],
 ["ล็อกอิน", "Sign in", "ログイン"],
 ["ชื่อ", "Name", "名前"],
 ["คะแนน", "Score", "スコア"],
 ["อันดับรวม", "All players", "全体ランキング"],
 ["อันดับเพื่อน", "Friends", "フレンドランキング"],
-["อันดับของคุณ", "You", "あなたの順位"],
-["ล็อกอินเพื่อดูอันดับของคุณ", "Sign in to see your score", "ログインしてあなたの順位を見る"],
+["อันดับของคุณ", "Your rank", "あなたの順位"],
+["ล็อกอินเพื่อดูอันดับของคุณ", "Sign in to see your rank", "ログインしてあなたの順位を見る"],
 ["ระบบยังไม่พร้อม ลองอีกครั้ง", "Not ready yet. Please try again.", "準備ができていません。もう一度お試しください。"],
 ["โหลดอันดับไม่ได้ ลองอีกครั้ง", "Couldn't load the leaderboard. Please try again.", "ランキングを読み込めません。もう一度お試しください。"],
-["ยังไม่มีเพื่อน เพิ่มเพื่อนที่หน้า \"เพื่อน\" เพื่อดูอันดับ", "No friends yet. Add friends on the Friends page to see the leaderboard.", "まだフレンドがいません。「フレンド」ページで追加するとランキングを見られます。"],
-["เพลงทั้งหมดในเว็บ ค้นหาได้จากชื่อเพลง ผู้แต่ง arrangement หรือเสียงร้อง", "Every song on the site. Search by title, composer, arrangement or vocal.", "サイト内の全曲。曲名・作曲者・アレンジ・ボーカルで検索できます。"],
-["ค้นหาเพลง ผู้แต่ง arrangement หรือเสียงร้อง", "Search title, composer, arrangement or vocal", "曲名・作曲者・アレンジ・ボーカルで検索"],
+["ยังไม่มีเพื่อน เพิ่มเพื่อนที่หน้า \"เพื่อน\" เพื่อดูอันดับ", "No friends yet. Add friends on the \"Friends\" page to see the leaderboard.", "まだフレンドがいません。「フレンド」ページで追加するとランキングを見られます。"],
+["เพลงทั้งหมดในเว็บ ค้นหาได้จากชื่อเพลง ผู้แต่ง arrangement หรือเสียงร้อง", "Every song on the site. Search by title, composer, arrangement or vocals.", "サイト内の全曲。曲名・作曲者・アレンジ・ボーカルで検索できます。"],
+["ค้นหาเพลง ผู้แต่ง arrangement หรือเสียงร้อง", "Search title, composer, arrangement or vocals", "曲名・作曲者・アレンジ・ボーカルで検索"],
 ["เพลงทั้งหมด", "Total songs", "全曲数"],
 ["ขอเพิ่มเพลง", "Request a song", "曲の追加をリクエスト"],
 ["แสดงเพิ่ม", "Show more", "もっと見る"],
 ["ไม่พบเพลงที่ค้นหา", "No songs found", "曲が見つかりません"],
 ["รายละเอียดเพลง", "Song details", "曲の詳細"],
 ["กลับไปคลังเพลง", "Back to library", "ライブラリへ戻る"],
-["เสียงร้อง", "Vocal", "ボーカル"],
+["เสียงร้อง", "Vocals", "ボーカル"],
 ["ผู้แต่ง", "Composer", "作曲者"],
 ["วันที่ปล่อย", "Release date", "公開日"],
 ["เริ่มเล่นที่", "Starts at", "再生開始位置"],
@@ -4022,6 +4028,7 @@ async function nwReview(id,st){
   catch(e){ alert(pk({th:'บันทึกไม่สำเร็จ (ต้องเป็นผู้ดูแลและตั้งค่า Firestore rules แล้ว)',en:'Could not save (admin only; Firestore rules must be published)',ja:'保存できませんでした（管理者のみ・ルールの公開が必要）'})); }
 }
 function nwGo(day){ const t=nwT(); if(day>t) day=t; nwDay=day; nwTagLoad(day); nwSync(day); nwLoad(); }
+new MutationObserver(()=>{ $('nwOpen').hidden=$('adminBtn').style.display==='none'; }).observe($('adminBtn'),{attributes:true,attributeFilter:['style']});
 $('nwOpen').onclick=()=>{ showScreen('newScreen'); nwGo(nwDay); };
 $('nwBack').onclick=()=>showScreen('histScreen');
 $('nwToday').onclick=()=>nwGo(nwT());
