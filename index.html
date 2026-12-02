@@ -555,7 +555,7 @@ html:not([lang=th]) .rkcols>span:first-child{font-size:0}html:not([lang=th]) .rk
 #gsBox .gsmail{margin:0 0 16px;color:var(--mute);font-weight:500;overflow-wrap:anywhere}
 #loginForm{display:flex;flex-direction:column}#loginForm #loginSubmit{margin-top:auto!important}#loginForm #loginPass{margin-bottom:10px}#loginForm #loginForgot{align-self:flex-start}
 .olname{display:flex;align-items:center;gap:8px;margin:14px 0 0;margin-left:auto}.olname label{font:600 .85rem var(--body);color:var(--mute);white-space:nowrap}.olname .tin{margin:0;width:170px;min-height:40px;padding:6px 12px}
-.olback{margin-top:6px}
+.olback{margin-top:6px;width:max-content;align-self:flex-start}
 .libbar .go{margin:0!important;align-self:center}.libbar .go.alt{background:var(--surf)}
 .rgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:min-content}
 .rc{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:104px;padding:12px 14px;border:2px solid var(--teal-d);border-radius:14px;background:var(--surf);color:var(--ink);text-align:left;cursor:pointer;font:inherit;box-shadow:0 3px 0 var(--mint2);transition:transform .12s,box-shadow .12s}
@@ -977,6 +977,18 @@ body.rail #chat{left:176px}
 .nwdetail{margin-top:8px}.nwlh{margin:8px 0 4px;font:700 1rem var(--disp);color:var(--teal,#0f766e)}
 .nwrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line,#cfe3df);cursor:pointer}.nwlh+.nwrow{border-top:0}.nwrow:hover{background:rgba(15,118,110,.06)}.nwn{width:28px;text-align:center;font:800 .95rem var(--disp);color:var(--mute);flex:none}.nwri{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.nwri b{font:700 .95rem var(--disp);line-height:1.3}.nwri span{color:var(--mute);font-size:.82rem}.nwrow .nwv{font-size:.8rem;white-space:nowrap}.nwslot .nwv{font-size:.8rem;font-weight:700;color:var(--teal,#0f766e)}.nwrow .nwlk{display:flex;gap:10px}.nwrow .nwlk a{color:var(--teal,#0f766e);font-weight:600;font-size:.8rem}
 @media(max-width:699px){#aboutScreen .libhead,#newScreen .libhead{padding-top:44px}.nwstage{gap:10px}.nwsd{margin-top:44px;width:26%}.nwcen{width:46%}.nwsd b{font-size:.7rem}.nwrow{flex-wrap:wrap}.nwrow .nwv{order:3}.nwrow .nwlk{order:4;width:100%;padding-left:40px}}
+#vqPz{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:92vw;text-align:center}#vqPz .n{background:#222;color:#fff;border:1px solid #ffd54a;border-radius:999px;padding:5px 14px;font:700 .85rem var(--disp,sans-serif)}#vqPz button{background:#ffd54a;color:#222;border:0;border-radius:999px;padding:10px 18px;font:800 .95rem var(--disp,sans-serif);box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer}#vqPz button:disabled{opacity:.6;cursor:default}
+#vqToast{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99998;background:#222;color:#fff;border:1px solid #ffd54a;padding:8px 16px;border-radius:999px;font:700 .9rem var(--disp,sans-serif);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#fbText{width:100%;box-sizing:border-box;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font:500 1rem var(--body);resize:vertical;min-height:140px;background:#fff;color:var(--ink)}
+#fbText:focus{outline:none;border-color:var(--teal-d)}
+.fbl{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.fbi{border:2px solid var(--line);border-radius:14px;padding:12px 16px;background:#fff}
+.fbi.pin{border-color:#e0a800;background:#fff9e0}
+.fbi .fh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;color:var(--mute);font:600 .85rem var(--disp);margin-bottom:6px}
+.fbi .fh b{color:var(--ink);font-size:1rem}
+.fbi .ft{white-space:pre-wrap;word-break:break-word;line-height:1.5}
+.fbi .fd{margin-top:8px;background:none;border:0;color:var(--teal-d);font:600 .85rem var(--body);cursor:pointer;text-decoration:underline;padding:0}
+#vqBanner{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.65);color:#fff;font:700 1.1rem var(--disp,sans-serif);text-align:center;padding:20px}
 @media(max-width:620px){.abgrid,.abgrid.ab4{grid-template-columns:1fr}.ablead{font-size:1.02rem}}
 /* ===== เพื่อน/คำเชิญ ===== */
 .dot{display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:var(--red);vertical-align:2px;text-decoration:none}
@@ -1002,7 +1014,10 @@ body.ingame #inviteToast{display:none}
 <div id="playModal" role="dialog" aria-modal="true" aria-labelledby="pmT" hidden><div class="pmc"><button type="button" class="pmx" id="pmX" aria-label="ปิด">✕</button><h2 id="pmT">เลือกโหมดการเล่น</h2><div class="menu">
       <button class="go" id="goBtn"><span>เล่นคนเดียว<small>ตั้งจำนวนข้อและเวลาเองได้</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="go alt" id="onlineBtn"><span>เล่นหลายคน<small>สร้างห้องได้สูงสุด 8 คน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="go alt" id="chBtn"><span>ชาเลนจ์<small>ท้าทายตัวเอง มีอันดับ</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div><div class="menu" id="chMenu" style="display:none"><div class="chh">เลือกชาเลนจ์</div>
       <button class="go alt" id="dailyBtn"><span>ชาเลนจ์ 50 เพลง<small>เล่นได้วันละครั้ง อันดับรีเซ็ตทุกวัน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="go alt chbk" id="chBack" style="min-height:48px"><span>ย้อนกลับ</span></button>
     </div></div></div>
 <div id="joinModal" role="dialog" aria-modal="true" aria-labelledby="jmT" hidden><div class="pmc"><button type="button" class="pmx" id="jmX" aria-label="ปิด">✕</button><h2 id="jmT">เข้าห้องด้วยรหัส</h2>
 <label class="fl" for="codeIn">รหัสห้อง</label>
@@ -1071,6 +1086,7 @@ body.ingame #inviteToast{display:none}
       <button type="button" class="mi" id="prAcct"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg></span><span class="tx"><b>บัญชีของฉัน</b><small>แก้ชื่อ ดูสถิติและประวัติเกม</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prFr"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.7 3.4-5.5 6.5-5.5s5.8 1.8 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18.5 14.8c1.7.8 2.7 2.4 3 5.2"/></svg></span><span class="tx"><b>เพื่อน</b><small id="prFrT"></small></span><i class="dot" id="prDot" hidden></i><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prMyReq" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><span class="tx"><b>คำร้องของฉัน</b><small>ดูเรื่องที่แจ้งไปและสถานะการแก้ไข</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="mi" id="prFb" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="tx"><b>ข้อเสนอแนะ</b><small>ส่งความคิดเห็นถึงผู้พัฒนา</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prAdmin" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="tx"><b>ผู้ดูแลระบบ</b><small>จัดการเพลง คำขอ และประวัติ</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prHist" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13v16H7a2 2 0 01-2-2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="tx"><b>จัดการประวัติ</b><small>เพิ่ม แก้ไข หรือลบรายการในหน้าประวัติ</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
@@ -1080,16 +1096,16 @@ body.ingame #inviteToast{display:none}
   </div></div></div>
 <div class="screen hide" id="hmScreen"><div class="page wide">
   <aside class="side"><button class="back" id="hmBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>จัดการประวัติ</h2>
-    <details class="admbulk hmbulk"><summary>นำเข้าประวัติเสียงร้องหลายตัวจากข้อความ</summary>
+    <details class="admbulk hmbulk"><summary>นำเข้าประวัติคลังเสียงหลายตัวจากข้อความ</summary>
       <textarea id="hmBulkTx" rows="8" spellcheck="false" placeholder="รหัส | ชื่อ | โปรแกรม | โปรแกรมอื่น (คั่นด้วย ,) | ประวัติไทย | ประวัติอังกฤษ | ประวัติญี่ปุ่น | ชื่อแหล่งข้อมูล | ลิงก์แหล่งข้อมูล&#10;ตัวอย่าง: ia | IA | vocaloid | | ข้อความไทย... | English text... | 日本語... | Wikipedia | https://en.wikipedia.org/wiki/IA_(software)&#10;1 ตัวต่อ 1 บรรทัด (ห้ามขึ้นบรรทัดใหม่กลางข้อความ) ช่องที่ 5 เป็นต้นไปเว้นว่างได้บางส่วน"></textarea>
       <button class="go alt" id="hmBulkBtn" type="button" style="max-width:300px">นำเข้า</button>
       <div class="hmmsg" id="hmBulkMsg"></div>
     </details></aside>
   <div class="panel hm">
-    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen" class="on" aria-selected="true">จัดการประวัติ</button></div>
+    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen" class="on" aria-selected="true">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button></div>
         <div class="hmh"><h3 class="rkh">ประวัติโปรแกรมเสียงสังเคราะห์</h3><button type="button" class="chip" data-hm="add:era">+ เพิ่มโปรแกรม</button></div>
     <div class="hml" id="hmEras"></div>
-    <div class="hmh"><h3 class="rkh">ประวัติเสียงร้อง</h3><button type="button" class="chip" data-hm="add:char">+ เพิ่มเสียงร้อง</button></div>
+    <div class="hmh"><h3 class="rkh">ประวัติคลังเสียง</h3><button type="button" class="chip" data-hm="add:char">+ เพิ่มเสียงร้อง</button></div>
     <div class="hml" id="hmChars"></div>
   </div></div></div>
 <div class="screen hide" id="myReqScreen"><div class="page libpage">
@@ -1139,7 +1155,7 @@ body.ingame #inviteToast{display:none}
 </div></div>
 <div class="screen hide" id="histScreen"><div class="page libpage">
   <div class="libhead"><h2>ประวัติ</h2><button type="button" class="nwopen" id="nwOpen" hidden><span>เพลงใหม่รายวัน</span><small class="nwbeta">ระบบยังทดสอบอยู่</small></button></div>
-  <div class="hbar"><div class="hseg" id="hMode"><button type="button" data-mode="soft">ประวัติโปรแกรมเสียงสังเคราะห์</button><button type="button" data-mode="voice">ประวัติเสียงร้อง</button></div>
+  <div class="hbar"><div class="hseg" id="hMode"><button type="button" data-mode="soft">ประวัติโปรแกรมเสียงสังเคราะห์</button><button type="button" data-mode="voice">ประวัติคลังเสียง</button></div>
   <button type="button" class="hpick" id="hPick" aria-haspopup="dialog"><span class="hpk">เลือกประวัติ</span><b id="hPickN"></b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div class="hadm" id="hAdm" hidden></div>
   <div class="hbox"><div class="hside" id="hSide"></div><div class="hdetail" id="hDetail"></div></div>
@@ -1193,11 +1209,26 @@ body.ingame #inviteToast{display:none}
     <div class="nwtag" id="nwTag"></div><div class="nwinfo" id="nwInfo"></div><h3 class="nwlh" id="nwHl" hidden></h3><div class="nwstage" id="nwStage"></div><div class="nwpv" id="nwPv"></div><div class="nwdetail" id="nwDetail" hidden></div>
     <div class="nwsrc">ข้อมูลจาก VocaDB · วันที่คือวันที่เพลงถูกเผยแพร่ครั้งแรก</div></div>
 </div></div>
+<div class="screen hide" id="fbScreen"><div class="page wide">
+  <aside class="side"><button class="back" id="fbBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ข้อเสนอแนะ</h2><p>บอกสิ่งที่อยากให้ปรับปรุง ปัญหาที่เจอ หรือไอเดียใหม่ๆ ผู้พัฒนาจะอ่านทุกข้อความ</p></aside>
+  <div class="panel"><div class="addbox">
+    <label class="fl" for="fbText">ข้อความ</label>
+    <textarea id="fbText" rows="8" maxlength="1000" autocomplete="off"></textarea>
+    <div class="note" id="fbCnt" style="margin:6px 0 0;text-align:right">0/1000</div>
+    <div class="row"><button class="go" id="fbSend" type="button" style="width:auto;padding:0 28px">ส่งข้อเสนอแนะ</button></div>
+    <div class="note" id="fbMsg" style="margin:10px 0 0;min-height:1.4em;font-weight:500"></div>
+  </div></div></div></div>
+<div class="screen hide" id="fbAdmScreen"><div class="page wide">
+  <aside class="side"><button class="back" id="fbAdmBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ข้อเสนอแนะ</h2><p>ข้อความที่ผู้ใช้ส่งเข้ามา ปักหมุดข้อที่น่าสนใจไว้บนสุด ที่เหลือใหม่สุดอยู่บน</p></aside>
+  <div class="panel hm">
+    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen" class="on" aria-selected="true">ข้อเสนอแนะ</button></div>
+    <div class="fbl" id="fbList"></div>
+  </div></div></div>
 <div class="screen hide" id="setupScreen"><div class="page">
   <aside class="side"><button class="back" id="setupBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ตั้งค่าเกม</h2></aside>
   <div class="panel">
     <div class="fl">จำนวนเพลง</div>
-    <div class="cnt"><span id="cnt">10</span> <small>เพลง</small></div>
+    <div class="cnt"><span id="cnt">10</span> <small>เพลง</small> <small id="cntLib"></small></div>
     <input type="range" id="range" min="1" max="50" value="10" aria-label="จำนวนเพลง">
     <div class="chips seg" id="chips"></div>
     <div class="sec"><div class="fl">เวลาฟังเพลง (วินาที)</div><div class="chips seg" id="listenChips"></div></div>
@@ -1326,7 +1357,7 @@ body.ingame #inviteToast{display:none}
     </details>
   </aside>
   <div class="panel adm">
-    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen" class="on" aria-selected="true">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button></div>    <div class="addbox" style="margin-bottom:22px"><div class="fl" style="font-size:1rem;color:var(--ink)">คำร้องที่รอตรวจ</div><div id="admReq" style="margin-top:10px"></div></div>
+    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen" class="on" aria-selected="true">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button></div>    <div class="addbox" style="margin-bottom:22px"><div class="fl" style="font-size:1rem;color:var(--ink)">คำร้องที่รอตรวจ</div><div id="admReq" style="margin-top:10px"></div></div>
     <div class="addbox">
       <div class="fl" id="admFormTitle" style="font-size:1rem;color:var(--ink)">เพิ่มเพลงใหม่</div>
       <label class="fl" for="admTitle">ชื่อเพลง</label><input id="admTitle" type="text" autocomplete="off">
@@ -1538,7 +1569,7 @@ let roundLog=[], rpFlag={};
 function showQuestion(){
   if(idx===0){ roundLog=[]; rpFlag={}; }
   resetInfo(); getInfo(order[idx]);
-  if(online){ online.picked=false; online.myChoice=null; online.rev=false; }
+  if(online){ online.picked=false; online.myChoice=null; online.rev=false; online.qAt=Date.now(); }
   clearTimers(); pause(); phase='idle';
   $('cover').classList.remove('off','warn'); $('bar').classList.remove('warn'); $('bar').style.width="0";
   $('skipBtn').style.display="none"; $('skipBtn').disabled=false;
@@ -1626,9 +1657,7 @@ function updateCount(v){
   v=Math.max(1,Math.min(MAX_ROUNDS,+v||1));
   $('range').value=v; $('cnt').textContent=v;
   document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('on',+c.dataset.n===v));
-  $('note').textContent = v>SONGS.length
-    ? "คลังมี "+SONGS.length+" เพลง เพลงจะถูกวนซ้ำ (เพิ่มเพลงใน SONGS เพื่อให้ไม่ซ้ำ)"
-    : "สุ่มจากคลัง "+SONGS.length+" เพลง";
+  $('note').textContent=""; $('cntLib').textContent=pk({th:"(เพลงในคลังทั้งหมด "+SONGS.length+" เพลง)",en:"(library total: "+SONGS.length+" songs)",ja:"（ライブラリ全体：" +SONGS.length+"曲）"});
 }
 function makeChips(id,vals,def,onPick){
   const box=$(id);
@@ -1705,38 +1734,48 @@ async function createRoom(name,opts){
   if(!online) throw new Error('สร้างห้องไม่ได้ ลองใหม่อีกครั้ง');
   online.roster.H={name,score:0,ans:false,ready:false};
   online.rname=(opts&&opts.room)||''; online.pub=!!(opts&&opts.pub);
-  online.peer.on('connection',hostAccept);
+  online.peer.on('connection',hostAccept); vqWatchHost(online.peer);
   broadcastState(); enterLobby();
 }
 function hostAccept(conn){
   conn.on('data',m=>hostMsg(conn,m));
-  conn.on('close',()=>dropPlayer(conn.peer));
-  conn.on('error',()=>dropPlayer(conn.peer));
+  const gone=()=>{ if(online&&online.conns&&online.conns[conn.peer]&&online.conns[conn.peer]!==conn) return; dropPlayer(conn.peer); };
+  conn.on('close',gone);
+  conn.on('error',gone);
 }
 function uniqueName(n){ n=(n||'ผู้เล่น').slice(0,12); const used=Object.values(online.roster).map(r=>r.name); let c=n,k=2; while(used.includes(c)) c=n+k++; return c; }
 function hostMsg(conn,m){
   if(!online||!m) return;
   const id=conn.peer, r=online.roster[id];
   if(m.t==='join'){
+    if(vqRejoin(conn,m)) return;
     const send=o=>{ try{conn.send(o);}catch(e){} };
     if(online.started){ send({t:'reject',msg:'เกมเริ่มไปแล้ว'}); setTimeout(()=>conn.close(),300); return; }
     if(Object.keys(online.roster).length>=MAXP){ send({t:'reject',msg:'ห้องเต็ม (สูงสุด 8 คน)'}); setTimeout(()=>conn.close(),300); return; }
-    online.conns[id]=conn; online.roster[id]={name:uniqueName(m.name),score:0,ans:false,ready:false};
+    online.conns[id]=conn; online.roster[id]={name:uniqueName(m.name),score:0,ans:false,ready:false,rid:(typeof m.rid==='string'?m.rid.slice(0,60):null)};
     send({t:'welcome',id,rname:online.rname,pub:online.pub}); broadcastState();
   } else if(m.t==='ans' && r){ hostAns(id,!!m.ok,m.i); }
   else if(m.t==='skip' && r){ if(r.ans && !online.rev){ r.skip=true; broadcastState(); checkSkip(); } }
   else if(m.t==='chat' && r){ hostChat(id,m.x); }
+  else if(m.t==='vote' && r){ vqPzVote(id,m.k); }
+  else if(m.t==='bye' && r){ r.rid=null; r.pid=null; dropPlayer(id); }
   else if(m.t==='ready' && r){ if(online.rev){ r.ready=true; broadcastState(); checkAdvance(); } }
 }
 function dropPlayer(id){
   if(!online||!online.host||!online.roster[id]) return;
+  const r0=online.roster[id];
+  if((r0.rid||r0.pid)&&!online.leaving){
+    if(r0.away) return;
+    r0.away=true; delete online.conns[id]; vqAwayTimer(id);
+    broadcastState(); if(online.started){ if(online.rev) checkAdvance(); else checkSkip(); } return;
+  }
   delete online.conns[id]; delete online.roster[id];
   broadcastState(); if(online.started){ if(online.rev) checkAdvance(); else checkSkip(); }
 }
-const rosterList=()=>Object.entries(online.roster).map(([id,r])=>({id,name:r.name,score:r.score,ans:r.ans,skip:!!r.skip,ready:r.ready,host:id==='H'}));
+const rosterList=()=>Object.entries(online.roster).map(([id,r])=>({id,name:r.name,score:r.score,ans:r.ans,skip:!!r.skip,ready:r.ready,host:id==='H',away:!!r.away}));
 const sendAll=o=>Object.values(online.conns).forEach(c=>{ try{ if(c.open) c.send(o); }catch(e){} });
-function broadcastState(){ const l=rosterList(); sendAll({t:'state',list:l}); applyState(l); }
-function applyState(l){ online.players=l; renderPlayers(); renderLobby(); if(online.host) pubRoom(); const me=l.find(p=>p.id===online.myId); if(me&&online.started) $('score').textContent=me.score; }
+function broadcastState(){ const l=rosterList(); sendAll({t:'state',list:l}); applyState(l); vqPzSend(); }
+function applyState(l){ online.players=l; renderPlayers(); renderLobby(); if(online.host){ pubRoom(); vqSaveHost(); } else vqSaveGuest(); const me=l.find(p=>p.id===online.myId); if(me&&online.started) $('score').textContent=me.score; }
 
 /* ----- เข้าร่วมห้อง (ผู้เล่น) ----- */
 async function joinRoom(code,name){
@@ -1748,18 +1787,18 @@ async function joinRoom(code,name){
     p.on('error',e=>fail(e.type==='peer-unavailable'?'ไม่พบห้องนี้':'เชื่อมต่อไม่ได้ ('+(e.type||e.message)+')'));
     p.on('open',()=>{
       const conn=p.connect('vq-'+code,{reliable:true,serialization:'json'});
-      online={host:false,peer:p,hostConn:conn,code,myId:null,players:[],started:false,i:0};
+      online={host:false,peer:p,hostConn:conn,code,myId:null,players:[],started:false,i:0,myName:name};
       const to=setTimeout(()=>fail('เชื่อมต่อห้องไม่สำเร็จ (หมดเวลา)'),25000);
-      conn.on('open',()=>conn.send({t:'join',name}));
+      conn.on('open',()=>conn.send({t:'join',name,rid:vqRid(),prev:vqPrev}));
       conn.on('data',m=>{
-        if(m.t==='welcome'){ clearTimeout(to); done=true; online.myId=m.id; online.rname=m.rname||''; online.pub=!!m.pub; res(); }
+        if(m.t==='welcome'){ clearTimeout(to); done=true; online.myId=m.id; online.rname=m.rname||''; online.pub=!!m.pub; online.resume=m.resume||null; vqPrev=null; vqSaveGuest(); res(); }
         else if(m.t==='reject'){ clearTimeout(to); fail(m.msg); }
         else guestMsg(m);
       });
-      conn.on('close',()=>{ clearTimeout(to); if(!done) fail('ห้องปิดการเชื่อมต่อ'); else if(online&&!online.leaving){ alert('หลุดจากห้อง (โฮสต์ออกหรือการเชื่อมต่อขาด)'); leaveRoom(); } });
+      conn.on('close',()=>{ clearTimeout(to); if(!done) fail('ห้องปิดการเชื่อมต่อ'); else if(online&&!online.leaving&&online.hostConn===conn){ vqFailover(); } });
     });
   });
-  enterLobby();
+  if(online.resume){ const rs=online.resume; online.resume=null; vqApplyResume(rs); } else enterLobby();
 }
 function guestMsg(m){
   if(!online) return;
@@ -1770,10 +1809,13 @@ function guestMsg(m){
   else if(m.t==='end') endOnline(m.list);
   else if(m.t==='lobby') backToLobby();
   else if(m.t==='chat') chatShow(m);
+  else if(m.t==='hbye') online.hostGone=true;
+  else if(m.t==='pz'){ online.pz=m.pz; vqPzRender(); }
 }
 
 /* ----- ล็อบบี้ ----- */
 function enterLobby(){
+  try{vqPzRender(true);}catch(e){}
   showScreen('lobbyScreen'); $('roomCode').textContent=online.code;
   $('lobbyTitle').textContent=online.rname||'ห้องออนไลน์'; $('lobbyVis').textContent=online.pub?'สาธารณะ':'ส่วนตัว';
   $('hostCfg').style.display=online.host?'':'none'; $('waitMsg').style.display=online.host?'none':'';
@@ -1782,7 +1824,7 @@ function enterLobby(){
 function renderLobby(){
   if(!online||!online.players) return;
   $('lobbyList').innerHTML='<div class="plt">ผู้เล่น '+online.players.length+'/'+MAXP+'</div>'+
-    '<div class="slots">'+online.players.map(p=>'<div class="pl'+(p.id===online.myId?' me':'')+'" data-pid="'+esc(p.id)+'"><span class="nm">'+(p.host?'<span class="tag">โฮสต์</span>':'')+esc(p.name)+'</span></div>').join('')+Array.from({length:Math.max(0,MAXP-online.players.length)},()=>'<div class="pl empty"><span class="nm">รอผู้เล่น</span></div>').join('')+'</div>';
+    '<div class="slots">'+online.players.map(p=>'<div class="pl'+(p.id===online.myId?' me':'')+'" data-pid="'+esc(p.id)+'"><span class="nm">'+(p.host?'<span class="tag">โฮสต์</span>':'')+esc(p.name)+(p.away?' ⏳':'')+'</span></div>').join('')+Array.from({length:Math.max(0,MAXP-online.players.length)},()=>'<div class="pl empty"><span class="nm">รอผู้เล่น</span></div>').join('')+'</div>';
 }
 function fillSel(id,vals,def){ $(id).innerHTML=vals.map(v=>'<option'+(v===def?' selected':'')+'>'+v+'</option>').join(''); }
 syncMax(); fillSel('oL',[5,10,15,20,30],15); fillSel('oG',[3,5,10,15],3);
@@ -1792,6 +1834,7 @@ function startRoom(){
   if(!online||!online.host) return;
   const n=+$('oN').value, clip=+$('oL').value, grace=+$('oG').value;
   const qs=buildOrder(n).map(s=>({song:{title:s.title,url:s.url,alt:s.alt||'',start:s.start,vocal:s.vocal||'',composer:s.composer||'',arr:s.arr||'',date:s.date||''},choices:makeChoices(s)}));
+  vqPurgeAway();
   Object.values(online.roster).forEach(r=>{ r.score=0; r.ans=false; r.ready=false; });
   online.started=true; online.i=0;
   const msg={t:'start',qs,clip,grace};
@@ -1801,7 +1844,7 @@ function beginOnline(m){
   online.started=true; online.qs=m.qs; online.i=0;
   order=m.qs.map(q=>q.song); CLIP_SECONDS=m.clip; GRACE_SECONDS=m.grace; idx=0; score=0;
   resetModal(); $('modal').style.display="none"; showScreen(null);
-  document.querySelector('.wrap').classList.add('online'); renderPlayers(); showQuestion();
+  document.querySelector('.wrap').classList.add('online'); renderPlayers(); showQuestion(); if(online.host) vqSaveHost();
 }
 function onQ(i){ online.i=i; idx=i; showQuestion(); }
 function hostQStart(){
@@ -1826,11 +1869,11 @@ function netReady(){
 }
 function checkSkip(){
   if(!online||!online.host||!online.started||online.rev) return;
-  if(Object.values(online.roster).every(r=>r.skip)) hostReveal();
+  if(Object.values(online.roster).every(r=>r.skip||r.away)) hostReveal();
 }
 function checkAdvance(){
   if(!online||!online.host||!online.started||!online.rev) return;
-  if(Object.values(online.roster).every(r=>r.ready)) advance();
+  if(Object.values(online.roster).every(r=>r.ready||r.away)) advance();
 }
 function hostReveal(){
   if(!online||!online.host||!online.started||online.rev) return;
@@ -1841,6 +1884,7 @@ function hostReveal(){
 }
 function advance(){
   clearTimeout(online.revTimer); clearTimeout(online.qTimer);
+  if(vqPzHold()) return;
   if(online.i>=online.qs.length-1){
     online.started=false; const l=rosterList(); sendAll({t:'end',list:l}); applyState(l); endOnline(l); return;
   }
@@ -1883,7 +1927,7 @@ function onlineReveal(list){
   $('skipBtn').disabled=false; $('skipBtn').textContent = idx===order.length-1 ? "ดูผลสรุป" : "ไปข้อต่อไป"; $('skipBtn').style.display="block";
 }
 function endOnline(list){
-  online.started=false; clearTimers(); pause(); stopReveal();
+  online.started=false; if(online.host) vqPurgeAway(); try{vqPzRender(true);}catch(e){} clearTimers(); pause(); stopReveal();
   const sorted=[...list].sort((a,b)=>b.score-a.score), medals=['🥇','🥈','🥉'];
   const meP=list.find(p=>p.id===online.myId); if(meP) saveResult({mode:'online',score:meP.score,rounds:online.qs.length,correct:Math.round(meP.score/POINTS)});
   $('finalLbl').textContent="อันดับผู้เล่น"; $('final').style.display="none";
@@ -1899,8 +1943,8 @@ function backToLobby(){
   online.started=false; clearTimers(); pause(); $('modal').style.display="none"; resetModal(); enterLobby(); renderPlayers();
 }
 function leaveRoom(){
-  unpubRoom();
-  if(online){ online.leaving=true; try{online.peer.destroy();}catch(e){} }
+  vqClear(); try{vqPzRender(true);}catch(e){} unpubRoom();
+  if(online){ online.leaving=true; const pe=online.peer; try{ if(online.host) sendAll({t:'hbye'}); else online.hostConn.send({t:'bye'}); }catch(e){} setTimeout(()=>{ try{pe.destroy();}catch(e){} },300); }
   online=null; clearTimers(); pause(); resetModal();
   $('modal').style.display="none"; document.querySelector('.wrap').classList.remove('online'); renderPlayers();
   showScreen('startScreen');
@@ -1911,7 +1955,7 @@ function renderPlayers(){
   const el=$('players');
   if(!online||!online.players){ el.innerHTML=''; return; }
   el.innerHTML='<div class="plt">ผู้เล่น '+online.players.length+'/'+MAXP+'</div>'+online.players.map(p=>{
-    const st=!online.started?'':(online.rev?(p.ready?'<div class="st ok">พร้อมไปต่อ</div>':'<div class="st">👀 ดูเฉลย</div>'):(p.skip?'<div class="st ok">กดข้ามแล้ว</div>':p.ans?'<div class="st ok">✓ ตอบแล้ว</div>':'<div class="st">… ยังไม่ตอบ</div>'));
+    const st=p.away?'<div class="st">⏳ กำลังเชื่อมต่อใหม่</div>':!online.started?'':(online.rev?(p.ready?'<div class="st ok">พร้อมไปต่อ</div>':'<div class="st">👀 ดูเฉลย</div>'):(p.skip?'<div class="st ok">กดข้ามแล้ว</div>':p.ans?'<div class="st ok">✓ ตอบแล้ว</div>':'<div class="st">… ยังไม่ตอบ</div>'));
     return '<div class="pl'+(p.id===online.myId?' me':'')+'" data-pid="'+esc(p.id)+'"><div><div class="nm">'+(p.host?'<span class="tag">โฮสต์</span>':'')+esc(p.name)+'</div>'+st+'</div><div class="sc">'+p.score+'</div></div>';
   }).join('')+(online.host&&online.started?'<button class="chip" id="forceBtn" style="width:100%;margin-top:4px">'+(online.rev?'ไปข้อต่อไปทันที':'ข้ามไปเฉลยทันที')+'</button>':'');
 }
@@ -2117,6 +2161,8 @@ async function dailyFinish(r){
     $('finalSub').textContent+=' · '+pk({th:'บันทึกอันดับชาเลนจ์แล้ว',en:'Challenge score saved',ja:'チャレンジの記録を保存しました'});
   }catch(e){ console.warn('daily save failed',e); $('finalSub').textContent+=' · '+pk({th:'บันทึกอันดับชาเลนจ์ไม่ได้',en:'Could not save challenge score',ja:'記録を保存できませんでした'}); }
 }
+{ const m1=$('playModal').querySelector('.menu'), m2=$('chMenu'), show=c=>{ m1.style.display=c?'none':''; m2.style.display=c?'flex':'none'; };
+  $('chBtn').onclick=()=>show(true); $('chBack').onclick=()=>show(false); $('playMain').addEventListener('click',()=>show(false)); }
 $('dailyBtn').addEventListener('click',async()=>{
   $('playModal').hidden=true;
   if(!acct){ alert(pk({th:'ต้องล็อกอินก่อนถึงเล่นชาเลนจ์ได้',en:'Please sign in to play the challenge',ja:'チャレンジにはログインが必要です'})); openLogin(); return; }
@@ -2651,7 +2697,7 @@ function prRefresh(){
   if(i){ const acc=p.rounds?Math.round(p.correct/p.rounds*100)+'%':'—';
     $('prStats').innerHTML=[['เกมที่เล่น',p.games||0],['คะแนนรวม',p.totalScore||0],['คะแนนสูงสุด/เกม',p.best||0],['ความแม่นยำ',acc]].map(([l,v])=>'<div class="prstat">'+l+'<b>'+v+'</b></div>').join(''); }
   $('prFrT').textContent=i?'ดูรายชื่อเพื่อน เพิ่มเพื่อน และตอบรับคำขอ':'ล็อกอินเพื่อเพิ่มและดูรายชื่อเพื่อน';
-  $('prAdmin').hidden=$('adminBtn').style.display==='none'; $('prMyReq').hidden=!i; $('prHist').hidden=true;
+  $('prAdmin').hidden=$('adminBtn').style.display==='none'; $('prMyReq').hidden=!i; $('prFb').hidden=!i; $('prHist').hidden=true;
   $('prFr').classList.toggle('dim',!i); $('prDot').hidden=!i||$('friendsDot').hidden;
   document.querySelectorAll('#prLang .chip').forEach(b=>b.classList.toggle('on',b.dataset.l===document.documentElement.lang));
 }
@@ -2990,10 +3036,10 @@ async function loadHist(force){
   try{ if(!await dbReady()) return; const q=await db.collection('history').get(); hOver={}; q.docs.forEach(d=>{ hOver[d.id]=d.data(); }); hLoaded=true; hBuild(); if(!$('histScreen').classList.contains('hide')) renderHist(); }catch(e){}
 }
 let hEra='vocaloid', hChar=null;
-const HL={era:{th:'โปรแกรมสังเคราะห์เสียง',en:'Software',ja:'ソフト'},ch:{th:'ตัวละคร / ตัวร้อง',en:'Characters & voices',ja:'キャラクター／ボイス'},src:{th:'แหล่งข้อมูล',en:'Sources',ja:'出典'},unv:{th:'⚠ ข้อมูลส่วนนี้ยังไม่ผ่านการตรวจสอบ',en:'⚠ This part hasn\'t been verified yet',ja:'⚠ この部分は未確認です'},pick:{th:'เลือกตัวละครเพื่อดูประวัติ',en:'Pick a character to read about',ja:'キャラクターを選んで読む'}};
+const HL={era:{th:'โปรแกรมสังเคราะห์เสียง',en:'Software',ja:'ソフト'},ch:{th:'ตัวละคร / คลังเสียง',en:'Characters & voicebanks',ja:'キャラクター／ボイスバンク'},src:{th:'แหล่งข้อมูล',en:'Sources',ja:'出典'},unv:{th:'⚠ ข้อมูลส่วนนี้ยังไม่ผ่านการตรวจสอบ',en:'⚠ This part hasn\'t been verified yet',ja:'⚠ この部分は未確認です'},pick:{th:'เลือกตัวละครเพื่อดูประวัติ',en:'Pick a character to read about',ja:'キャラクターを選んで読む'}};
 const srcHtml=a=>a&&a.length?'<div class="hsrc">'+pk(HL.src)+': '+a.map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join(' · ')+'</div>':'';
 let hMode='soft', hSel='vocaloid';
-Object.assign(HL,{pick:{th:'เลือกประวัติ',en:'Choose',ja:'選ぶ'},pickT:{th:'เลือกประวัติที่ต้องการดู',en:'Choose which history to read',ja:'読みたい歴史を選ぶ'},empty:{th:'ยังไม่มีรายการ',en:'No entries yet',ja:'項目がありません'},soft:{th:'ประวัติโปรแกรมเสียงสังเคราะห์',en:'Software history',ja:'ソフトの歴史'},voice:{th:'ประวัติเสียงร้อง',en:'Voice history',ja:'ボイスの歴史'},ov:{th:'ภาพรวม',en:'Overview',ja:'概要'},hist:{th:'ประวัติ',en:'History',ja:'歴史'}});
+Object.assign(HL,{pick:{th:'เลือกประวัติ',en:'Choose',ja:'選ぶ'},pickT:{th:'เลือกประวัติที่ต้องการดู',en:'Choose which history to read',ja:'読みたい歴史を選ぶ'},empty:{th:'ยังไม่มีรายการ',en:'No entries yet',ja:'項目がありません'},soft:{th:'ประวัติโปรแกรมเสียงสังเคราะห์',en:'Software history',ja:'ソフトの歴史'},voice:{th:'ประวัติคลังเสียง',en:'Voicebank history',ja:'ボイスバンクの歴史'},ov:{th:'ภาพรวม',en:'Overview',ja:'概要'},hist:{th:'ประวัติ',en:'History',ja:'歴史'}});
 const hAv=n=>esc(String(n).trim().charAt(0).toUpperCase());
 /* รูปโลโก้/ตัวละครของหน้าประวัติ: ใส่ได้เฉพาะรูปที่คุณมีสิทธิ์ใช้งานเท่านั้น
    วิธีใช้: อัปโหลดรูปไว้ในโฟลเดอร์ img/ ของ GitHub แล้วใส่ path ตามคีย์ด้านล่าง
@@ -3526,8 +3572,27 @@ const E=[
 ['มีเพลงนี้ในคลังแล้ว','This song is already in the library','この曲はすでにライブラリにあります'],
 ['แก้ไขเพลง','Edit song','曲を編集'],
 ['บันทึกการแก้ไข','Save changes','変更を保存'],
+["ข้อเสนอแนะ", "Feedback", "ご意見・ご要望"],
+["ส่งความคิดเห็นถึงผู้พัฒนา", "Send your thoughts to the developer", "開発者にご意見を送る"],
+["บอกสิ่งที่อยากให้ปรับปรุง ปัญหาที่เจอ หรือไอเดียใหม่ๆ ผู้พัฒนาจะอ่านทุกข้อความ", "Tell us what to improve, problems you ran into, or new ideas. Every message is read.", "改善してほしい点、見つけた問題、新しいアイデアをお知らせください。すべて目を通します。"],
+["ข้อความ", "Message", "メッセージ"],
+["ส่งข้อเสนอแนะ", "Send feedback", "送信"],
+["ข้อความที่ผู้ใช้ส่งเข้ามา ใหม่สุดอยู่บนสุด", "Messages sent by users, newest first", "ユーザーから届いたメッセージ（新しい順）"],
+["แก้ประวัติ", "Edit history", "履歴を編集"],
+["เสร็จ", "Done", "完了"],
+["คัดลอกรายการคลัง", "Copy library list", "ライブラリ一覧をコピー"],
+["รหัส | ชื่อ | โปรแกรม | โปรแกรมอื่น (คั่นด้วย ,) | ประวัติไทย | ประวัติอังกฤษ | ประวัติญี่ปุ่น | ชื่อแหล่งข้อมูล | ลิงก์แหล่งข้อมูล\nตัวอย่าง: ia | IA | vocaloid | | ข้อความไทย... | English text... | 日本語... | Wikipedia | https://en.wikipedia.org/wiki/IA_(software)\n1 ตัวต่อ 1 บรรทัด (ห้ามขึ้นบรรทัดใหม่กลางข้อความ) ช่องที่ 5 เป็นต้นไปเว้นว่างได้บางส่วน", "ID | Name | Program | Other programs (comma-separated) | Thai history | English history | Japanese history | Source name | Source link\nExample: ia | IA | vocaloid | | Thai text... | English text... | 日本語... | Wikipedia | https://en.wikipedia.org/wiki/IA_(software)\nOne character per line (no line breaks inside text). From column 5 on, some fields may be left empty", "ID | 名前 | プログラム | 他のプログラム（カンマ区切り） | タイ語の履歴 | 英語の履歴 | 日本語の履歴 | 出典名 | 出典リンク\n例: ia | IA | vocaloid | | ข้อความไทย... | English text... | 日本語... | Wikipedia | https://en.wikipedia.org/wiki/IA_(software)\n1キャラ1行（本文中の改行不可）。5列目以降は一部空欄可"],
+["ชื่อเพลง | ลิงก์ YouTube | เวลาเริ่ม | ลิงก์สำรอง | เสียงร้อง | ผู้แต่ง | Arrangement | วันที่\n1 เพลงต่อ 1 บรรทัด (ช่องที่ 3 เป็นต้นไปเว้นว่างได้)", "Title | YouTube link | Start time | Backup link | Vocals | Composer | Arrangement | Date\nOne song per line (from column 3 on, fields may be left empty)", "曲名 | YouTubeリンク | 開始時間 | 予備リンク | ボーカル | 作曲者 | Arrangement | 日付\n1曲1行（3列目以降は空欄可）"],
+["ชาเลนจ์", "Challenges", "チャレンジ"],
+["ท้าทายตัวเอง มีอันดับ", "Test yourself · ranked", "腕試し・ランキングあり"],
+["เลือกชาเลนจ์", "Choose a challenge", "チャレンジを選択"],
+["ย้อนกลับ", "Back", "戻る"],
+["โฮสต์หลุด กำลังสลับโฮสต์...", "Host disconnected. Switching host...", "ホストが切断されました。ホストを切り替えています..."],
+["⏳ กำลังเชื่อมต่อใหม่", "⏳ Reconnecting", "⏳ 再接続中"],
+["กำลังเชื่อมต่อห้องอีกครั้ง...", "Reconnecting to the room...", "ルームに再接続しています..."],
+["กลับเข้าห้องแล้ว รอเฉลยข้อนี้...", "Back in the room. Waiting for this answer...", "ルームに戻りました。この問題の答えを待っています..."],
 ["ระบบยังทดสอบอยู่", "Still in testing", "テスト中"],
-["นำเข้าประวัติเสียงร้องหลายตัวจากข้อความ", "Import multiple voicebank histories from text", "テキストから複数のボイスバンク履歴をインポート"],
+["นำเข้าประวัติคลังเสียงหลายตัวจากข้อความ", "Import multiple voicebank histories from text", "テキストから複数のボイスバンク履歴をインポート"],
 ["นำเข้าหลายเพลงจากข้อความ", "Import multiple songs from text", "テキストから複数の曲をインポート"],
 ["นำเข้า", "Import", "インポート"],
 ["เพลง Vocaloid ที่ลง YouTube ในแต่ละวัน", "Vocaloid songs posted to YouTube each day", "毎日YouTubeに投稿されるVocaloid曲"],
@@ -3710,7 +3775,7 @@ const E=[
 ["อันดับเพื่อน", "Friends", "フレンドランキング"],
 ["อันดับผู้เล่น", "Player leaderboard", "プレイヤーランキング"],
 ["ประวัติโปรแกรมเสียงสังเคราะห์", "Software history", "ソフトの歴史"],
-["ประวัติเสียงร้อง", "Voicebank history", "ボイスバンクの歴史"],
+["ประวัติคลังเสียง", "Voicebank history", "ボイスバンクの歴史"],
 ["จัดการประวัติ", "Manage history", "歴史の管理"],
 ["เพิ่ม แก้ไข หรือลบรายการในหน้าประวัติ", "Add, edit or delete entries on the History page", "歴史ページの項目を追加・編集・削除"],
 ["เพิ่ม แก้ไข หรือลบรายการในหน้าประวัติ ข้อมูลที่บันทึกจะแสดงให้ทุกคนเห็นทันที", "Add, edit or delete entries on the History page. Saved changes show to everyone immediately", "歴史ページの項目を追加・編集・削除できます。保存した内容はすぐ全員に表示されます"],
@@ -3908,6 +3973,7 @@ function setLang(l){
   try{ localStorage.setItem('vq_lang',l); }catch(e){}
   document.querySelectorAll('#langSw button').forEach(b=>{ const on=b.dataset.l===l; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
   walk(document.body,true);
+  try{ window.dispatchEvent(new Event('vqlang')); }catch(e){}
 }
 document.querySelectorAll('#langSw button').forEach(b=>{ b.onclick=()=>setLang(b.dataset.l); });
 const _ss=showScreen;
@@ -4037,6 +4103,333 @@ $('nwTag').addEventListener('click',e=>{ const rv=e.target.closest('[data-rv]');
 const nwClk=e=>{ if(e.target.closest('a')) return; const t=e.target.closest('[data-i]'); if(t) nwPlay(+t.dataset.i); };
 $('nwStage').addEventListener('click',nwClk);
 $('nwDetail').addEventListener('click',nwClk);
+/* ===== รีเฟรชแล้วยังอยู่ในห้อง ===== */
+const VQ_KEY='vq_room', VQ_RID_KEY='vq_rid', VQ_GRACE=120000, VQ_RETRY_MS=120000, VQ_MAXAGE=600000, VQ_HOST_WAIT=9000;
+const vqSleep=ms=>new Promise(r=>setTimeout(r,ms));
+function vqRid(){ try{ let r=sessionStorage.getItem(VQ_RID_KEY); if(!r){ r=Math.random().toString(36).slice(2)+Date.now().toString(36); sessionStorage.setItem(VQ_RID_KEY,r); } return r; }catch(e){ return window.__vqRid||(window.__vqRid=Math.random().toString(36).slice(2)); } }
+const vqLoad=()=>{ try{ return JSON.parse(sessionStorage.getItem(VQ_KEY)||'null'); }catch(e){ return null; } };
+const vqSave=o=>{ try{ sessionStorage.setItem(VQ_KEY,JSON.stringify(o)); }catch(e){} };
+const vqClear=()=>{ try{ sessionStorage.removeItem(VQ_KEY); }catch(e){} };
+const vqQs=qs=>(qs||[]).map(q=>({song:{title:q.song.title,url:q.song.url,alt:q.song.alt||'',start:q.song.start,vocal:q.song.vocal||'',composer:q.song.composer||'',arr:q.song.arr||'',date:q.song.date||''},choices:q.choices}));
+function vqSaveHost(){
+  if(!online||!online.host||!online.roster||!online.roster.H) return;
+  const ro={}; Object.entries(online.roster).forEach(([id,r])=>{ ro[id]={name:r.name,score:r.score,rid:r.rid||null,pid:r.pid||null}; });
+  vqSave({role:'host',code:online.code,name:online.roster.H.name,rname:online.rname||'',pub:!!online.pub,started:!!online.started,i:online.i||0,rev:!!online.rev,qs:online.started?vqQs(online.qs):null,clip:CLIP_SECONDS,grace:GRACE_SECONDS,roster:ro,ts:Date.now()});
+}
+function vqSaveGuest(){ if(!online||online.host) return; vqSave({role:'guest',code:online.code,name:online.myName||'',ts:Date.now()}); }
+function vqBanner(on){
+  let b=document.getElementById('vqBanner');
+  if(!on){ if(b) b.remove(); return; }
+  if(!b){ b=document.createElement('div'); b.id='vqBanner'; b.textContent='กำลังเชื่อมต่อห้องอีกครั้ง...'; document.body.appendChild(b); }
+}
+function vqRejoin(conn,m){
+  if(!m.rid||typeof m.rid!=='string') return false;
+  const ks=Object.keys(online.roster).filter(k=>k!=='H');
+  const oldId=ks.find(k=>online.roster[k].rid&&online.roster[k].rid===m.rid)||(m.prev?ks.find(k=>k===m.prev||online.roster[k].pid===m.prev):null);
+  if(!oldId) return false;
+  const send=o=>{ try{conn.send(o);}catch(e){} };
+  const r=online.roster[oldId], id=conn.peer, oc=online.conns[oldId];
+  clearTimeout(r.awayT); r.awayT=null; r.away=false; r.rid=m.rid; r.pid=null;
+  if(oldId!==id){ delete online.roster[oldId]; delete online.conns[oldId]; online.roster[id]=r; }
+  online.conns[id]=conn;
+  if(oc&&oc!==conn){ try{oc.close();}catch(e){} }
+  const rs={started:!!online.started,i:online.i||0,rev:!!online.rev,list:rosterList(),pz:vqPzObj()};
+  if(online.started){ rs.qs=vqQs(online.qs); rs.clip=CLIP_SECONDS; rs.grace=GRACE_SECONDS; }
+  send({t:'welcome',id,rname:online.rname,pub:online.pub,resume:rs});
+  broadcastState();
+  return true;
+}
+function vqApplyResume(rs){
+  const l=rs.list||[]; online.players=l;
+  if(!rs.started){ online.started=false; try{clearTimers();pause();}catch(e){} $('modal').style.display='none'; enterLobby(); applyState(l); return; }
+  CLIP_SECONDS=rs.clip; GRACE_SECONDS=rs.grace;
+  online.started=true; online.qs=rs.qs; online.i=rs.i; order=rs.qs.map(q=>q.song); idx=rs.i; score=0;
+  resetModal(); $('modal').style.display='none'; showScreen(null);
+  document.querySelector('.wrap').classList.add('online');
+  renderPlayers(); showQuestion();
+  const me=l.find(p=>p.id===online.myId); if(me){ score=me.score; $('score').textContent=me.score; }
+  online.pz=rs.pz||null; try{vqPzRender();}catch(e){}
+  if(rs.rev) onlineReveal(l); else { onlineTimeout(); $('hint').textContent='กลับเข้าห้องแล้ว รอเฉลยข้อนี้...'; }
+}
+let vqResuming=false;
+let vqPrev=null;
+function vqPzElig(){ return Object.keys(online.roster).filter(k=>!online.roster[k].away); }
+function vqPzObj(){
+  const z=online.pzs||(online.pzs={mode:'none',pv:[],rv:[]}), el=vqPzElig();
+  return {mode:z.mode,pv:z.pv.filter(k=>el.includes(k)),rv:z.rv.filter(k=>el.includes(k)),need:Math.floor(el.length/2)+1,anyAway:Object.values(online.roster).some(r=>r.away)};
+}
+function vqPzVote(id,k){
+  const r=online.roster[id]; if(!r||r.away||!online.started) return;
+  const z=online.pzs||(online.pzs={mode:'none',pv:[],rv:[]});
+  if(k==='pause'&&z.mode==='none'&&Object.values(online.roster).some(x=>x.away)){ if(!z.pv.includes(id)) z.pv.push(id); }
+  else if(k==='resume'&&z.mode==='hold'){ if(!z.rv.includes(id)) z.rv.push(id); }
+  else return;
+  broadcastState();
+}
+function vqPzCheck(){
+  const z=online.pzs; if(!z) return;
+  const o=vqPzObj();
+  if(z.mode==='none'){ if(!o.anyAway) z.pv=[]; else if(o.pv.length&&o.pv.length>=o.need){ z.mode='pending'; z.pv=[]; } }
+  else if(z.mode==='hold'&&o.rv.length>=o.need) vqPzResume();
+}
+function vqPzResume(){ const z=online.pzs; clearTimeout(z.holdT); z.mode='none'; z.pv=[]; z.rv=[]; advance(); }
+function vqPzHold(){
+  const z=online.pzs; if(!z||z.mode==='none') return false;
+  if(online.i>=online.qs.length-1){ z.mode='none'; return false; }
+  if(z.mode==='pending'){
+    if(!Object.values(online.roster).some(r=>r.away)){ z.mode='none'; return false; }
+    z.mode='hold'; z.rv=[];
+    z.holdT=setTimeout(()=>{ if(online&&online.host&&online.pzs&&online.pzs.mode==='hold') vqPzResume(); },60000);
+    broadcastState();
+  }
+  return true;
+}
+function vqPzSend(){
+  if(!online||!online.host) return;
+  if(!online.pzBusy){ online.pzBusy=true; try{ vqPzCheck(); }finally{ online.pzBusy=false; } }
+  const o=vqPzObj(); online.pz=o; sendAll({t:'pz',pz:o}); vqPzRender();
+}
+function vqPzRender(off){
+  let b=document.getElementById('vqPz'); const pz=online&&online.pz;
+  if(off||!online||!online.started||!pz){ if(b) b.remove(); return; }
+  const me=online.myId; let txt='', dis=false, k=null, note='';
+  if(pz.mode==='hold'){ k='resume'; dis=pz.rv.includes(me); note=pk({th:'⏸ เกมหยุดรอผู้เล่นที่หลุด',en:'⏸ Game paused for a disconnected player',ja:'⏸ 切断されたプレイヤーを待っています'}); txt=pk({th:'▶ โหวตเล่นต่อ',en:'▶ Vote to resume',ja:'▶ 再開に投票'})+' ('+pz.rv.length+'/'+pz.need+')'; }
+  else if(pz.mode==='pending'){ dis=true; txt=pk({th:'⏸ จะหยุดรอหลังเฉลยข้อนี้',en:'⏸ Will pause after this reveal',ja:'⏸ この解答の後で一時停止します'}); }
+  else if(pz.anyAway){ k='pause'; dis=pz.pv.includes(me); txt=pk({th:'⏸ โหวตหยุดรอผู้เล่นที่หลุด',en:'⏸ Vote to wait for disconnected player',ja:'⏸ 切断者を待つ投票'})+' ('+pz.pv.length+'/'+pz.need+')'; }
+  else { if(b) b.remove(); return; }
+  if(!b){ b=document.createElement('div'); b.id='vqPz'; document.body.appendChild(b); }
+  b.innerHTML=(note?'<div class="n"></div>':'')+'<button type="button"></button>';
+  if(note) b.firstChild.textContent=note;
+  const bt=b.querySelector('button'); bt.textContent=txt; bt.disabled=dis;
+  bt.onclick=()=>{ if(!k||!online) return; if(online.host) vqPzVote('H',k); else { try{ online.hostConn.send({t:'vote',k}); }catch(e){} } };
+}
+function vqToast(t){
+  let b=document.getElementById('vqToast');
+  if(!t){ if(b) b.remove(); return; }
+  if(!b){ b=document.createElement('div'); b.id='vqToast'; document.body.appendChild(b); }
+  b.textContent=t;
+}
+function vqAwayTimer(id){
+  const r=online&&online.roster[id]; if(!r) return;
+  clearTimeout(r.awayT); r.awayT=null;
+  if(online.started) return;
+  r.awayT=setTimeout(()=>{ const q=online&&online.roster[id]; if(q&&q.away){ q.rid=null; q.pid=null; dropPlayer(id); } },VQ_GRACE);
+}
+function vqPurgeAway(){
+  if(!online||!online.host||!online.roster) return;
+  if(online.pzs){ clearTimeout(online.pzs.holdT); online.pzs=null; }
+  Object.keys(online.roster).forEach(id=>{ const r=online.roster[id]; if(id!=='H'&&r.away){ clearTimeout(r.awayT); delete online.roster[id]; delete online.conns[id]; } });
+}
+function vqSilentJoin(code,name){
+  return new Promise((res,rej)=>{
+    let done=false, p=null;
+    const fail=m=>{ if(!done){ done=true; try{p.destroy();}catch(_){} rej(new Error(m)); } };
+    p=new Peer(PEER_OPTS);
+    const to=setTimeout(()=>fail('timeout'),7000);
+    p.on('error',e=>{ clearTimeout(to); fail(e.type||'error'); });
+    p.on('open',()=>{
+      const conn=p.connect('vq-'+code,{reliable:true,serialization:'json'});
+      conn.on('open',()=>conn.send({t:'join',name,rid:vqRid(),prev:vqPrev}));
+      conn.on('data',m=>{
+        if(m.t==='welcome'){ clearTimeout(to); if(done) return; done=true; res({p,conn,m}); }
+        else if(m.t==='reject'){ clearTimeout(to); fail(m.msg||'reject'); }
+        else if(done) guestMsg(m);
+      });
+      conn.on('close',()=>{ clearTimeout(to); if(!done) fail('closed'); else if(online&&!online.leaving&&!online.host&&online.hostConn===conn) vqFailover(); });
+    });
+  });
+}
+function vqAdopt(st,r){
+  const {p,conn,m}=r;
+  try{ st.peer.destroy(); }catch(e){}
+  st.peer=p; st.hostConn=conn; st.myId=m.id; st.rname=m.rname||st.rname; st.pub=!!m.pub; vqPrev=null; vqSaveGuest();
+  const rs=m.resume;
+  if(!rs) return;
+  if(rs.started&&st.started&&rs.i===st.i&&!!rs.rev===!!st.rev){
+    st.players=rs.list; applyState(rs.list); st.pz=rs.pz||st.pz; try{vqPzRender();}catch(e){}
+    if(st.picked&&!rs.rev){ try{ conn.send({t:'ans',ok:st.myChoice===order[idx].title,i:idx}); }catch(e){} }
+  } else { st.picked=false; st.myChoice=null; vqApplyResume(rs); }
+}
+async function vqPromote(st,code,name){
+  const peer=await new Promise((res,rej)=>{ let o=false; const q=new Peer('vq-'+code,PEER_OPTS); q.on('open',()=>{ o=true; res(q); }); q.on('error',e=>{ if(!o){ try{q.destroy();}catch(_){} rej(e); } else console.warn(e); }); });
+  if(online!==st||st.leaving){ try{peer.destroy();}catch(e){} throw new Error('left'); }
+  const roster={}, mk=(pl,o)=>Object.assign({name:pl.name,score:pl.score||0,ans:false,ready:false,skip:false,pend:0},o);
+  (st.players||[]).forEach(pl=>{
+    if(pl.id===st.myId) roster.H=mk(pl,{});
+    else if(pl.host){ if(!st.hostGone) roster.H0=mk(pl,{away:true,pid:pl.id}); }
+    else roster[pl.id]=mk(pl,{away:true,pid:pl.id});
+  });
+  if(!roster.H) roster.H={name,score:0,ans:false,ready:false,skip:false,pend:0};
+  if(st.started&&st.picked&&!st.rev){ roster.H.ans=true; roster.H.pend=(st.myChoice===order[idx].title)?POINTS:0; }
+  try{ st.peer.destroy(); }catch(e){}
+  online={host:true,peer,conns:{},code,myId:'H',roster,started:!!st.started,i:st.i||0,qs:st.qs,rev:!!st.rev,rname:st.rname||'',pub:false,qAt:st.qAt||Date.now(),picked:st.picked,myChoice:st.myChoice};
+  vqPrev=null;
+  peer.on('connection',hostAccept); vqWatchHost(peer);
+  Object.keys(roster).forEach(id=>{ if(roster[id].away) vqAwayTimer(id); });
+  if(online.started){
+    if(online.rev) online.revTimer=setTimeout(advance,5000);
+    else online.qTimer=setTimeout(hostReveal,Math.max(8000,online.qAt+(COUNTDOWN+CLIP_SECONDS+GRACE_SECONDS)*1000+800-Date.now()));
+  } else enterLobby();
+  vqSaveHost(); broadcastState();
+}
+async function vqFailover(){
+  if(vqResuming||!online||online.host) return;
+  vqResuming=true; vqToast('โฮสต์หลุด กำลังสลับโฮสต์...');
+  const st=online, code=st.code, name=st.myName||(vqLoad()||{}).name||'ผู้เล่น', myId=st.myId;
+  vqPrev=myId;
+  const cand=(st.players||[]).filter(p=>!p.host&&!p.away);
+  let rank=cand.findIndex(p=>p.id===myId); if(rank<0) rank=cand.length;
+  const t0=Date.now(), myTurn=t0+(st.hostGone?1200:2500)+rank*3500;
+  let ok=false, why='';
+  while(!ok&&Date.now()-t0<VQ_RETRY_MS&&online===st&&!st.leaving){
+    try{ const r=await vqSilentJoin(code,name); if(online!==st){ try{r.p.destroy();}catch(e){} break; } vqAdopt(st,r); ok=true; break; }
+    catch(e){ why=e.message||'error'; if(/เกมเริ่ม|ห้องเต็ม/.test(why)) break; }
+    if(Date.now()>=myTurn){ try{ await vqPromote(st,code,name); ok=true; break; }catch(e){ why=e.type||e.message||'error'; } }
+    await vqSleep(1200);
+  }
+  vqResuming=false; vqToast(null);
+  if(!ok&&online===st&&!st.leaving){ vqClear(); try{leaveRoom();}catch(e){} alert('หลุดจากห้อง ('+why+')'); }
+}
+function vqWatchHost(p){
+  p.on('disconnected',async()=>{
+    for(let k=0;k<100&&online&&online.host&&online.peer===p&&p.disconnected&&!p.destroyed;k++){ try{p.reconnect();}catch(e){} await vqSleep(3000); }
+  });
+  p.on('error',e=>{ if(e&&e.type==='unavailable-id'&&online&&online.host&&online.peer===p) vqDemote(); });
+}
+async function vqDemote(){
+  if(vqResuming||!online||!online.host) return;
+  const code=online.code, name=online.roster.H.name, p=online.peer;
+  online.leaving=true; vqResuming=true; vqBanner(true); vqPrev='H';
+  try{p.destroy();}catch(e){}
+  const why=await vqRejoinLoop(code,name);
+  vqResuming=false; vqBanner(false);
+  if(why){ vqClear(); try{leaveRoom();}catch(e){} alert('หลุดจากห้อง ('+why+')'); }
+}
+
+async function vqRejoinLoop(code,name){
+  const t0=Date.now(); let why='';
+  while(Date.now()-t0<VQ_RETRY_MS){
+    try{ await joinRoom(code,name); return ''; }
+    catch(e){ why=e.message||'error'; if(/เกมเริ่ม|ห้องเต็ม/.test(why)) break; await vqSleep(2500); }
+  }
+  return why||'timeout';
+}
+async function vqAutoResume(){
+  if(vqResuming||!online||online.host) return;
+  const code=online.code, name=online.myName||(vqLoad()||{}).name||'ผู้เล่น';
+  vqResuming=true; vqBanner(true); clearTimers(); try{pause();}catch(e){}
+  try{ online.peer.destroy(); }catch(e){}
+  const why=await vqRejoinLoop(code,name);
+  vqResuming=false; vqBanner(false);
+  if(why){ vqClear(); try{leaveRoom();}catch(e){} alert('หลุดจากห้อง (โฮสต์ออกหรือการเชื่อมต่อขาด)'); }
+}
+async function vqBootGuest(s){
+  vqResuming=true; vqBanner(true);
+  const why=await vqRejoinLoop(s.code,s.name);
+  vqResuming=false; vqBanner(false);
+  if(why){ vqClear(); showScreen('startScreen'); alert('กลับเข้าห้องไม่สำเร็จ ('+why+')'); }
+}
+async function vqBootHost(s){
+  vqBanner(true);
+  let peer=null, err='';
+  try{ await loadPeer(); }catch(e){ err=e.message; }
+  const t0=Date.now();
+  while(!err&&!peer&&Date.now()-t0<VQ_RETRY_MS){
+    try{
+      peer=await new Promise((res,rej)=>{ let opened=false; const p=new Peer('vq-'+s.code,PEER_OPTS); p.on('open',()=>{ opened=true; res(p); }); p.on('error',e=>{ if(!opened){ try{p.destroy();}catch(_){} rej(e); } else console.warn(e); }); });
+    }catch(e){ err='';
+      if(Date.now()-t0>10000){ try{ vqPrev='H'; await joinRoom(s.code,s.name); vqBanner(false); return; }catch(e2){} }
+      await vqSleep(2500); }
+  }
+  vqBanner(false);
+  if(!peer){ vqClear(); alert('เปิดห้องกลับมาไม่สำเร็จ ห้องถูกปิดแล้ว'); return; }
+  const roster={};
+  Object.entries(s.roster||{}).forEach(([id,r])=>{
+    if(id==='H') roster.H={name:r.name,score:r.score,ans:false,ready:false};
+    else if(r.rid||r.pid) roster[id]={name:r.name,score:r.score,ans:false,ready:false,rid:r.rid,pid:r.pid,away:true};
+  });
+  if(!roster.H) roster.H={name:s.name||'โฮสต์',score:0,ans:false,ready:false};
+  online={host:true,peer,conns:{},code:s.code,myId:'H',roster,started:!!s.started,i:s.i||0,rname:s.rname||'',pub:!!s.pub};
+  Object.keys(roster).forEach(id=>{ if(roster[id].away) vqAwayTimer(id); });
+  peer.on('connection',hostAccept); vqWatchHost(peer);
+  vqApplyResume({started:!!s.started,i:s.i||0,rev:!!s.rev,qs:s.qs,clip:s.clip,grace:s.grace,list:rosterList()});
+  if(s.started){ if(s.rev) online.revTimer=setTimeout(advance,5000); else online.qTimer=setTimeout(hostReveal,VQ_HOST_WAIT); }
+}
+function vqBoot(){
+  const s=vqLoad();
+  if(!s||!s.code||Date.now()-(s.ts||0)>VQ_MAXAGE){ vqClear(); return false; }
+  if(s.role==='guest') vqBootGuest(s); else if(s.role==='host') vqBootHost(s); else { vqClear(); return false; }
+  return true;
+}
+/* ===== รีเฟรชหน้าไหนก็อยู่หน้านั้น ===== */
+const VQ_SCR='vq_screen', VQ_SCR_FALL={songScreen:'libScreen',reqScreen:'libScreen',friendsScreen:'profScreen',accountScreen:'profScreen',histEditScreen:'hmScreen',hxSecScreen:'hmScreen',fbScreen:'profScreen',fbAdmScreen:'adminScreen'};
+const VQ_SCR_OK=['setupScreen','onlineScreen','addScreen','rankScreen','libScreen','histScreen','aboutScreen','profScreen','hmScreen','myReqScreen','adminScreen','newScreen'];
+const VQ_NEED_LOGIN=['profScreen','hmScreen','myReqScreen','adminScreen','newScreen'], VQ_NEED_ADMIN=['adminScreen','newScreen'];
+{ const _ssV=showScreen; showScreen=function(id){ _ssV(id); if(id&&id!=='lobbyScreen'){ try{ sessionStorage.setItem(VQ_SCR,VQ_SCR_FALL[id]||id); }catch(e){} } }; }
+async function vqRestoreScreen(){
+  let id=null; try{ id=sessionStorage.getItem(VQ_SCR); }catch(e){}
+  if(!id||id==='startScreen'||!VQ_SCR_OK.includes(id)) return;
+  const open={setupScreen:()=>$('goBtn').click(),onlineScreen:()=>$('onlineBtn').click(),addScreen:()=>$('addOpenBtn').click(),adminScreen:()=>openAdmin(),newScreen:()=>$('nwOpen').click()};
+  const go=()=>{ try{ (open[id]||(()=>showScreen(id)))(); }catch(e){ showScreen('startScreen'); } };
+  if(!VQ_NEED_LOGIN.includes(id)){ go(); return; }
+  if(!FB_ON) return;
+  const t0=Date.now(), need=()=>VQ_NEED_ADMIN.includes(id)?(typeof isAdmin!=='undefined'&&isAdmin):!!profile;
+  while(!need()&&Date.now()-t0<10000) await vqSleep(250);
+  const cur=[...document.querySelectorAll('.screen')].filter(e=>!e.classList.contains('hide')).map(e=>e.id);
+  if(need()&&(cur.length===0||cur.every(x=>x==='startScreen'))) go();
+}
+if(!vqBoot()) vqRestoreScreen();
+/* ===== ข้อเสนอแนะ ===== */
+const fbMsg=t=>{ $('fbMsg').textContent=t||''; };
+$('prFb').onclick=()=>{ if(!acct){ alert(pk({th:'ต้องล็อกอินก่อน',en:'Please sign in first',ja:'先にログインしてください'})); openLogin(); return; } $('fbText').value=''; $('fbCnt').textContent='0/1000'; fbMsg(''); $('fbSend').disabled=false; showScreen('fbScreen'); };
+$('fbBack').onclick=()=>showScreen('profScreen');
+$('fbText').addEventListener('input',()=>{ $('fbCnt').textContent=$('fbText').value.length+'/1000'; });
+$('fbSend').onclick=async()=>{
+  const text=$('fbText').value.trim();
+  if(!text){ fbMsg(pk({th:'พิมพ์ข้อความก่อนส่ง',en:'Please type a message first',ja:'メッセージを入力してください'})); return; }
+  if(!acct||!db){ fbMsg(pk({th:'ต้องล็อกอินก่อน',en:'Please sign in first',ja:'先にログインしてください'})); return; }
+  let last=0; try{ last=+localStorage.getItem('vq_fbts')||0; }catch(e){}
+  if(Date.now()-last<30000){ fbMsg(pk({th:'ส่งบ่อยเกินไป รอสักครู่แล้วลองใหม่',en:'Too fast. Please wait a moment and try again',ja:'送信が早すぎます。少し待ってください'})); return; }
+  $('fbSend').disabled=true; fbMsg(pk({th:'กำลังส่ง...',en:'Sending...',ja:'送信中...'}));
+  try{
+    await db.collection('feedback').add({uid:acct.uid,name:((profile&&profile.name)||'ผู้เล่น').slice(0,40),text:text.slice(0,1000),ts:firebase.firestore.FieldValue.serverTimestamp()});
+    try{ localStorage.setItem('vq_fbts',String(Date.now())); }catch(e){}
+    $('fbText').value=''; $('fbCnt').textContent='0/1000'; fbMsg(pk({th:'ส่งแล้ว ขอบคุณสำหรับข้อเสนอแนะ',en:'Sent. Thank you for your feedback!',ja:'送信しました。ご意見ありがとうございます！'}));
+  }catch(e){ console.warn(e); fbMsg(pk({th:'ส่งไม่สำเร็จ (ต้องยืนยันอีเมลก่อน หรือลองใหม่)',en:'Could not send (verify your email, or try again)',ja:'送信できませんでした（メール確認または再試行）'})); }
+  $('fbSend').disabled=false;
+};
+$('fbAdmBack').onclick=()=>showScreen('profScreen');
+let fbData=[];
+async function fbLoad(){
+  const el=$('fbList'); if(!isAdmin||!db){ el.innerHTML=''; return; }
+  el.innerHTML='<div class="note">'+esc(pk({th:'กำลังโหลด...',en:'Loading...',ja:'読み込み中...'}))+'</div>';
+  try{ const [q,qp]=await Promise.all([db.collection('feedback').orderBy('ts','desc').limit(100).get(),db.collection('feedback').where('pinned','==',true).get()]); const m=new Map(); qp.docs.concat(q.docs).forEach(d=>m.set(d.id,{id:d.id,...d.data()})); fbData=[...m.values()]; fbDraw(); }
+  catch(e){ el.innerHTML='<div class="note">'+esc(pk({th:'โหลดไม่ได้ ',en:'Could not load ',ja:'読み込めません '})+'('+(e.code||e.message)+')')+'</div>'; }
+}
+function fbDraw(){
+  const el=$('fbList');
+  if(!fbData.length){ el.innerHTML='<div class="note">'+esc(pk({th:'ยังไม่มีข้อเสนอแนะ',en:'No feedback yet',ja:'まだご意見はありません'}))+'</div>'; return; }
+  const ms=x=>x.ts&&x.ts.toMillis?x.ts.toMillis():0;
+  fbData.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||ms(b)-ms(a));
+  el.innerHTML=fbData.map(x=>{ const d=x.ts&&x.ts.toDate?x.ts.toDate().toLocaleString():''; return '<div class="fbi'+(x.pinned?' pin':'')+'"><div class="fh"><b>'+esc(x.name||'')+'</b><span>'+esc(d)+'</span></div><div class="ft">'+esc(x.text||'')+'</div><button type="button" class="fd" data-id="'+esc(x.id)+'">'+esc(x.pinned?pk({th:'📌 เลิกปักหมุด',en:'📌 Unpin',ja:'📌 ピン留め解除'}):pk({th:'📌 ปักหมุด',en:'📌 Pin',ja:'📌 ピン留め'}))+'</button></div>'; }).join('');
+}
+$('fbList').addEventListener('click',async e=>{
+  const b=e.target.closest('.fd'); if(!b||!isAdmin) return;
+  const x=fbData.find(v=>v.id===b.dataset.id); if(!x) return;
+  const nv=!x.pinned; b.disabled=true;
+  try{ await db.collection('feedback').doc(x.id).update({pinned:nv}); x.pinned=nv; fbDraw(); }catch(err){ b.disabled=false; alert(err.code||err.message); }
+});
+document.addEventListener('click',e=>{ const t=e.target.closest('.admtabs [data-go="fbAdmScreen"]'); if(t) setTimeout(fbLoad,0); });
+window.addEventListener('vqlang',()=>{ if(!$('fbAdmScreen').classList.contains('hide')) fbDraw(); });
+/* ===== สลับภาษาแล้ววาดใหม่ ===== */
+window.addEventListener('vqlang',()=>{
+  const run=f=>{ try{ f(); }catch(e){ console.warn('vqlang',e); } };
+  run(()=>{ if(!$('setupScreen').classList.contains('hide')||$('cntLib').textContent) updateCount(+$('range').value||1); });
+  run(()=>{ if(typeof dayNote==='function') dayNote(); });
+  run(()=>{ if(typeof nwSync==='function'&&!$('newScreen').classList.contains('hide')){ nwSync(nwDay); nwDraw(); if(typeof nwTagDraw==='function') nwTagDraw(nwDay); } });
+  run(()=>{ if(typeof vqPzRender==='function') vqPzRender(); });
+  run(()=>{ const s=document.querySelector('#histScreen:not(.hide)'); if(s&&typeof renderHist==='function') renderHist(); });
+});
 initFirebase();
 </script>
 </body>
