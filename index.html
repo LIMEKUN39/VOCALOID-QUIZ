@@ -468,6 +468,10 @@ html:not([lang=th]) .rkcols>span:first-child{font-size:0}html:not([lang=th]) .rk
 .libhead h2{margin:14px 0 0;font:700 clamp(2rem,7vw,2.8rem)/1.05 var(--disp);letter-spacing:-.025em}
 .libhead .note{margin:0;min-height:0}
 .libbox{display:flex;flex-direction:column;height:clamp(380px,calc(100svh - 196px),760px);border:2px solid var(--teal-d);border-radius:22px;background:var(--surf);overflow:hidden}
+.rfil{flex:none;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px 16px;border-bottom:2px solid var(--line);background:var(--mint)}
+.rfil .rchk{display:inline-flex;align-items:center;gap:6px;font:600 .9rem var(--disp);color:var(--teal-d);cursor:pointer}
+.rfil .rchk input{width:18px;height:18px;margin:0;accent-color:var(--teal-d)}
+.rfil select{margin-left:auto;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);font:600 .9rem var(--disp)}
 .libbar{flex:none;display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:2px solid var(--teal-d)}
 .libbar .tin{flex:1;margin:0;min-width:0}
 .libbar .go{flex:none;width:auto;min-height:48px;padding:8px 20px;white-space:nowrap}
@@ -823,7 +827,7 @@ button,a,[role=button],label,summary{cursor:pointer}
 .rptwo{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 #rpModal .row{margin-top:14px}#rpModal .go{max-width:240px}
 @media(max-width:520px){.rptwo{grid-template-columns:1fr}}
-/* ===== คำร้องของฉัน ===== */
+/* ===== คำร้อง ===== */
 #myReqScreen .page{align-self:flex-start;margin-top:0}
 #myReqScreen .libhead{margin-bottom:6px}
 #myReqScreen .libhead .back{flex:none;margin-right:100%;width:max-content}
@@ -932,9 +936,11 @@ html[data-theme=dark] #modal .rsmk:hover{background:rgba(255,255,255,.1)}
 .hxm .ch{flex:none;width:20px;height:20px;color:var(--mute)}
 #hxSecBody textarea{min-height:120px}
 #hxSecBody #hxEv{min-height:260px}
-#hxSecScreen .page{margin-top:0;margin-bottom:0;min-height:calc(100dvh - 150px)}
-#hxSecScreen .panel{align-self:end}
-@media(max-width:899px){#hxSecScreen .page{display:flex;flex-direction:column}#hxSecScreen .panel{margin-top:auto;align-self:stretch}}
+#hxSecScreen .panel{display:flex;flex-direction:column;min-height:calc(100dvh - 96px)}
+#hxSecScreen .addbox{flex:1;display:flex;flex-direction:column}
+#hxSecBody .hxg{flex:1;display:flex;flex-direction:column}
+#hxSecBody .hxg textarea{flex:1;min-height:120px;resize:none}
+@media(max-width:899px){#hxSecScreen .panel{min-height:calc(100dvh - 240px)}}
 /* ===== หน้าสองคอลัมน์: ฝั่งซ้ายเริ่มที่ความสูงเดียวกันเสมอ ไม่ขยับตามความสูงของกรอบขวา ===== */
 @media(min-width:900px){.screen>.page:not(.libpage){margin:48px auto auto}}
 /* ===== แท็บในหน้าผู้ดูแลระบบ ===== */
@@ -988,6 +994,32 @@ body.rail #chat{left:176px}
 .fbi .fh b{color:var(--ink);font-size:1rem}
 .fbi .ft{white-space:pre-wrap;word-break:break-word;line-height:1.5}
 .fbi .fd{margin-top:8px;background:none;border:0;color:var(--teal-d);font:600 .85rem var(--body);cursor:pointer;text-decoration:underline;padding:0}
+.hoBtn{flex:none;margin-left:8px;border:2px solid var(--line);background:#fff;border-radius:999px;min-width:34px;height:34px;padding:0 8px;font-size:1rem;cursor:pointer;line-height:1}
+.hoBtn:hover{border-color:#e0a800;background:#fff9e0}
+.tag.hb{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#ffe27a,#f2b705);color:#5a3d00;vertical-align:middle}
+.tag.hb svg{width:12px;height:12px}
+.awi{display:inline-flex;vertical-align:-3px;margin-left:6px;color:#c0392b}
+.awi svg{width:16px;height:16px;animation:awp 1.4s ease-in-out infinite}
+@keyframes awp{50%{opacity:.3}}
+.pl.away{border-color:#e6b3ac;background:#fdf1ef;color:#8a5a54}
+.pl.away .nm{opacity:.75}
+.st.awt{display:flex;align-items:center;gap:4px;color:#c0392b}
+.st.awt .awi{margin:0}
+.hoBtn{display:inline-flex;align-items:center;justify-content:center;color:#b88700}
+.hoBtn svg{width:18px;height:18px}
+.kickBtn{flex:none;margin-left:6px;border:2px solid var(--line);background:#fff;border-radius:999px;min-width:34px;height:34px;padding:0 8px;cursor:pointer;color:#c0392b;display:inline-flex;align-items:center;justify-content:center}
+.kickBtn:hover{border-color:#e6b3ac;background:#fdf1ef}
+.kickBtn svg{width:16px;height:16px}
+.owntab{display:none}
+body.siteowner .owntab{display:inline-block}
+.mgrow{display:flex;gap:10px;align-items:stretch;max-width:560px}
+.mgrow .tin{flex:1;min-width:0}
+.mgi{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff}
+.mgi .nm{flex:1;min-width:0;font:700 1rem var(--disp);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mgi .bdg{font:700 .75rem var(--disp);background:linear-gradient(#ffe27a,#f2b705);color:#5a3d00;border-radius:999px;padding:2px 10px}
+.mgi button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:700 .85rem var(--disp);color:var(--teal-d);cursor:pointer}
+.mgi button.rm{color:#c0392b}
+.mgi button:disabled{opacity:.5;cursor:default}
 #vqBanner{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.65);color:#fff;font:700 1.1rem var(--disp,sans-serif);text-align:center;padding:20px}
 @media(max-width:620px){.abgrid,.abgrid.ab4{grid-template-columns:1fr}.ablead{font-size:1.02rem}}
 /* ===== เพื่อน/คำเชิญ ===== */
@@ -1027,6 +1059,8 @@ body.ingame #inviteToast{display:none}
 <label class="fl" for="rmName">ชื่อห้อง</label><input class="tin" id="rmName" maxlength="24" placeholder="เช่น ห้องฟังเพลงยามค่ำ" autocomplete="off">
 <div class="fl" style="margin-top:14px">การมองเห็น</div>
 <div class="seg" id="rmVis"><button type="button" data-v="pub" class="on"><b>สาธารณะ</b><small>ทุกคนเห็นห้องในล็อบบี้</small></button><button type="button" data-v="priv"><b>ส่วนตัว</b><small>เข้าได้ด้วยรหัสห้องเท่านั้น</small></button></div>
+<div class="fl" style="margin-top:14px">จำนวนผู้เล่นสูงสุด</div>
+<select class="tin" id="rmMax" style="width:100%"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option></select>
 <div class="note" id="rmNote" style="margin:10px 0 0;min-height:1.3em"></div>
 <button class="go" id="rmGo" type="button" style="margin-top:8px">สร้างห้อง</button></div></div>
 <div id="gsModal" role="dialog" aria-modal="true" aria-labelledby="gsT" hidden><div class="pmc"><h2 id="gsT">คุณยังไม่มีบัญชีในเกมนี้</h2><p class="gsp">บัญชี Google นี้ยังไม่ได้สมัครเล่นเกมนี้ ต้องการสมัครตอนนี้ไหม?</p><div class="gsbtns"><button class="go alt" id="gsNo" type="button">ยกเลิก</button><button class="go" id="gsYes" type="button">สมัครสมาชิก</button></div></div></div>
@@ -1047,7 +1081,7 @@ body.ingame #inviteToast{display:none}
 <div class="screen" id="startScreen"><main class="hero">
   <div class="copy">
     <h1>Vocaloid<br>Quiz</h1>
-    <p>ฟังท่อนสั้นๆ แล้วทายชื่อเพลงให้ทัน</p>
+    <p aria-hidden="true">&nbsp;</p>
     <div class="menu"><button class="go" id="playMain" type="button"><span>เล่นเกม<small>เลือกโหมดการเล่น</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="hlinks">
       <button class="chip" id="addOpenBtn">เพิ่มเพลงเอง</button>
@@ -1083,9 +1117,9 @@ body.ingame #inviteToast{display:none}
     <div class="prhero"><div class="prwrap"><div class="prav guest" id="prAv"></div><button type="button" id="prCam" hidden aria-label="เปลี่ยนรูปโปรไฟล์"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input type="file" id="prFile" accept="image/*" hidden></div><div class="prt"><b id="prName">-</b><small id="prSub"></small><button type="button" id="prDelPh" class="prlink" hidden>ลบรูปโปรไฟล์</button><small id="prPhMsg" class="prphm"></small></div><button type="button" id="prSignin">ล็อกอิน</button></div>
     <div class="prstats" id="prStats" hidden></div>
     <div class="prmenu">
-      <button type="button" class="mi" id="prAcct"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg></span><span class="tx"><b>บัญชีของฉัน</b><small>แก้ชื่อ ดูสถิติและประวัติเกม</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="mi" id="prAcct"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg></span><span class="tx"><b>บัญชี</b><small>แก้ชื่อ ดูสถิติและประวัติเกม</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prFr"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.7 3.4-5.5 6.5-5.5s5.8 1.8 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18.5 14.8c1.7.8 2.7 2.4 3 5.2"/></svg></span><span class="tx"><b>เพื่อน</b><small id="prFrT"></small></span><i class="dot" id="prDot" hidden></i><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button type="button" class="mi" id="prMyReq" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><span class="tx"><b>คำร้องของฉัน</b><small>ดูเรื่องที่แจ้งไปและสถานะการแก้ไข</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="mi" id="prMyReq" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><span class="tx"><b>คำร้อง</b><small>ดูเรื่องที่แจ้งไปและสถานะการแก้ไข</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prFb" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="tx"><b>ข้อเสนอแนะ</b><small>ส่งความคิดเห็นถึงผู้พัฒนา</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prAdmin" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="tx"><b>ผู้ดูแลระบบ</b><small>จัดการเพลง คำขอ และประวัติ</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prHist" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13v16H7a2 2 0 01-2-2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="tx"><b>จัดการประวัติ</b><small>เพิ่ม แก้ไข หรือลบรายการในหน้าประวัติ</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1102,14 +1136,14 @@ body.ingame #inviteToast{display:none}
       <div class="hmmsg" id="hmBulkMsg"></div>
     </details></aside>
   <div class="panel hm">
-    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen" class="on" aria-selected="true">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button></div>
+    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen" class="on" aria-selected="true">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>
         <div class="hmh"><h3 class="rkh">ประวัติโปรแกรมเสียงสังเคราะห์</h3><button type="button" class="chip" data-hm="add:era">+ เพิ่มโปรแกรม</button></div>
     <div class="hml" id="hmEras"></div>
     <div class="hmh"><h3 class="rkh">ประวัติคลังเสียง</h3><button type="button" class="chip" data-hm="add:char">+ เพิ่มเสียงร้อง</button></div>
     <div class="hml" id="hmChars"></div>
   </div></div></div>
 <div class="screen hide" id="myReqScreen"><div class="page libpage">
-  <div class="libhead"><button class="back" id="mrBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>คำร้องของฉัน</h2><span class="note" id="mrCount"></span></div>
+  <div class="libhead"><button class="back" id="mrBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>คำร้อง</h2><span class="note" id="mrCount"></span></div>
   <div class="mrlist" id="mrList"></div>
 </div></div>
 <div class="screen hide" id="rankScreen"><div class="page wide">
@@ -1221,8 +1255,18 @@ body.ingame #inviteToast{display:none}
 <div class="screen hide" id="fbAdmScreen"><div class="page wide">
   <aside class="side"><button class="back" id="fbAdmBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ข้อเสนอแนะ</h2><p>ข้อความที่ผู้ใช้ส่งเข้ามา ปักหมุดข้อที่น่าสนใจไว้บนสุด ที่เหลือใหม่สุดอยู่บน</p></aside>
   <div class="panel hm">
-    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen" class="on" aria-selected="true">ข้อเสนอแนะ</button></div>
+    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen" class="on" aria-selected="true">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>
     <div class="fbl" id="fbList"></div>
+  </div></div></div>
+<div class="screen hide" id="admMgrScreen"><div class="page wide">
+  <aside class="side"><button class="back" id="mgBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ผู้ดูแล</h2><p>เจ้าของเว็บเพิ่มหรือถอดแอดมินได้ที่นี่ เฉพาะบัญชีที่สมัครเล่นเกมนี้แล้ว</p></aside>
+  <div class="panel hm">
+    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="on owntab" aria-selected="true">ผู้ดูแล</button></div>
+    <div class="fl" style="margin-top:6px">เพิ่มแอดมิน</div>
+    <div class="mgrow"><input class="tin" id="mgQ" maxlength="40" placeholder="พิมพ์ชื่อในเกม (ต้องตรงตัวอักษรต้นชื่อ)" autocomplete="off"><button class="go" id="mgFind" type="button" style="width:auto;padding:0 22px">ค้นหา</button></div>
+    <div class="fbl" id="mgRes" style="margin-top:10px"></div>
+    <div class="fl" style="margin-top:22px">แอดมินปัจจุบัน</div>
+    <div class="fbl" id="mgList"></div>
   </div></div></div>
 <div class="screen hide" id="setupScreen"><div class="page">
   <aside class="side"><button class="back" id="setupBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ตั้งค่าเกม</h2></aside>
@@ -1238,14 +1282,13 @@ body.ingame #inviteToast{display:none}
   </div>
 </div></div>
 <div class="screen hide" id="accountScreen"><div class="page">
-  <aside class="side"><button class="back" id="acctBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>บัญชีของฉัน</h2><p id="acctMail" style="word-break:break-all"></p><button class="chip" id="logoutBtn" style="margin-top:22px">ออกจากระบบ</button></aside>
+  <aside class="side"><button class="back" id="acctBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>บัญชี</h2><p id="acctMail" style="word-break:break-all"></p><button class="chip" id="logoutBtn" style="margin-top:22px">ออกจากระบบ</button></aside>
   <div class="panel">
     <label class="fl" for="acctName">ชื่อที่แสดง (ในห้องออนไลน์และตารางอันดับ)</label>
     <div class="joinrow"><input class="tin" id="acctName" maxlength="20"><button class="go" id="saveName">บันทึก</button></div>
     <div class="note" id="acctMsg" style="min-height:0;margin:8px 0 0"></div>
     <div class="stats" id="acctStats"></div>
     <div class="lobbylist" id="acctHist" style="margin:0"></div>
-    <details class="sec adet"><summary>สำหรับผู้ดูแลระบบ</summary><div class="note" style="min-height:0;margin:8px 0">รหัสผู้ใช้ (UID) ของบัญชีนี้ แตะเพื่อคัดลอก ใช้ตั้งสิทธิ์แอดมินในฐานข้อมูล</div><div class="uid" id="acctUid" role="button" tabindex="0"></div></details>
   </div>
 </div></div>
 <div class="screen hide" id="lbScreen"><div class="page">
@@ -1275,10 +1318,11 @@ body.ingame #inviteToast{display:none}
 </div></div>
 <div class="screen hide" id="onlineScreen"><div class="page libpage">
   <button class="back olback" id="onBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button>
-  <div class="libhead"><h2>ล็อบบี้ออนไลน์</h2><div class="olname"><label for="nameIn">ชื่อของคุณ</label><input class="tin" id="nameIn" maxlength="12" placeholder="ไม่เกิน 12 ตัวอักษร" autocomplete="nickname"></div></div>
+  <div class="libhead"><h2>ล็อบบี้</h2><div class="olname"><label for="nameIn">ชื่อของคุณ</label><input class="tin" id="nameIn" maxlength="12" placeholder="ไม่เกิน 12 ตัวอักษร" autocomplete="nickname"></div></div>
   <div class="note" id="onMsg" style="margin:0;min-height:1.4em;font-weight:500"></div>
   <div class="libbox">
     <div class="libbar"><input class="tin" id="roomQ" type="search" placeholder="ค้นหาชื่อห้อง" autocomplete="off"><button class="go alt" id="joinOpen" type="button">เข้าด้วยรหัส</button><button class="go" id="createBtn" type="button">สร้างห้อง</button></div>
+    <div class="rfil"><label class="rchk"><input type="checkbox" id="rfFull"><span>ซ่อนห้องเต็ม</span></label><label class="rchk"><input type="checkbox" id="rfPlay"><span>ซ่อนห้องที่กำลังเล่น</span></label><select id="rfSort" aria-label="เรียงลำดับ"><option value="new">เรียง: ล่าสุด</option><option value="open">เรียง: ที่ว่างมากสุด</option><option value="most">เรียง: คนมากสุด</option><option value="least">เรียง: คนน้อยสุด</option></select></div>
     <div class="libgrid rgrid" id="roomList"></div>
   </div>
 </div></div>
@@ -1357,7 +1401,7 @@ body.ingame #inviteToast{display:none}
     </details>
   </aside>
   <div class="panel adm">
-    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen" class="on" aria-selected="true">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button></div>    <div class="addbox" style="margin-bottom:22px"><div class="fl" style="font-size:1rem;color:var(--ink)">คำร้องที่รอตรวจ</div><div id="admReq" style="margin-top:10px"></div></div>
+    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen" class="on" aria-selected="true">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>    <div class="addbox" style="margin-bottom:22px"><div class="fl" style="font-size:1rem;color:var(--ink)">คำร้องที่รอตรวจ</div><div id="admReq" style="margin-top:10px"></div></div>
     <div class="addbox">
       <div class="fl" id="admFormTitle" style="font-size:1rem;color:var(--ink)">เพิ่มเพลงใหม่</div>
       <label class="fl" for="admTitle">ชื่อเพลง</label><input id="admTitle" type="text" autocomplete="off">
@@ -1709,7 +1753,7 @@ const COUNTDOWN=5, MAXP=8, CODE_CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 let online=null;   // {host, peer, conns, hostConn, code, myId, roster, players, started, qs, i}
 const mkCode=()=>Array.from({length:4},()=>CODE_CH[Math.random()*CODE_CH.length|0]).join('');
 const loadPeer=()=>new Promise((res,rej)=>{ if(window.Peer) return res(); const t=document.createElement('script'); t.src=PEER_SRC; t.onload=res; t.onerror=()=>rej(new Error('โหลด PeerJS ไม่ได้ (ตรวจอินเทอร์เน็ต)')); document.head.appendChild(t); });
-function showScreen(id){ ['startScreen','setupScreen','onlineScreen','lobbyScreen','addScreen','accountScreen','lbScreen','adminScreen','loginScreen','friendsScreen','rankScreen','libScreen','songScreen','reqScreen','histScreen','histEditScreen','hxSecScreen','newScreen','aboutScreen','profScreen','hmScreen','myReqScreen'].forEach(x=>$(x).classList.add('hide')); if(id) $(id).classList.remove('hide'); }
+function showScreen(id){ ['startScreen','setupScreen','onlineScreen','lobbyScreen','addScreen','accountScreen','lbScreen','adminScreen','loginScreen','friendsScreen','rankScreen','libScreen','songScreen','reqScreen','histScreen','histEditScreen','hxSecScreen','newScreen','aboutScreen','profScreen','hmScreen','myReqScreen','fbScreen','fbAdmScreen','admMgrScreen','forgotScreen','verifyScreen'].forEach(x=>$(x).classList.add('hide')); if(id) $(id).classList.remove('hide'); }
 function makeChoices(s){
   const wrong=shuffle([...new Set(DECOYS.concat(SONGS.filter(x=>x.title!==s.title).map(x=>x.title)))]).slice(0,3);
   return shuffle([s.title,...wrong]);
@@ -1726,7 +1770,7 @@ async function createRoom(name,opts){
     try{
       await new Promise((res,rej)=>{
         let opened=false; const p=new Peer('vq-'+code,PEER_OPTS);
-        p.on('open',()=>{ opened=true; online={host:true,peer:p,conns:{},code,myId:'H',roster:{},started:false,i:0}; res(); });
+        p.on('open',()=>{ opened=true; online={host:true,peer:p,conns:{},code,myId:'H',roster:{},started:false,i:0,max:Math.min(8,Math.max(2,+(opts&&opts.max)||8))}; res(); });
         p.on('error',e=>{ if(!opened){ try{p.destroy();}catch(_){} rej(e); } else console.warn(e); });
       });
     }catch(e){ if(e.type!=='unavailable-id') throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ('+(e.type||e.message)+')'); }
@@ -1748,12 +1792,13 @@ function hostMsg(conn,m){
   if(!online||!m) return;
   const id=conn.peer, r=online.roster[id];
   if(m.t==='join'){
+    if(online.banned&&m.rid&&online.banned.includes(m.rid)){ try{ conn.send({t:'reject',msg:'ถูกเชิญออกจากห้อง'}); }catch(e){} setTimeout(()=>{ try{conn.close();}catch(e){} },300); return; }
     if(vqRejoin(conn,m)) return;
     const send=o=>{ try{conn.send(o);}catch(e){} };
     if(online.started){ send({t:'reject',msg:'เกมเริ่มไปแล้ว'}); setTimeout(()=>conn.close(),300); return; }
-    if(Object.keys(online.roster).length>=MAXP){ send({t:'reject',msg:'ห้องเต็ม (สูงสุด 8 คน)'}); setTimeout(()=>conn.close(),300); return; }
+    if(Object.keys(online.roster).length>=(online.max||MAXP)){ send({t:'reject',msg:'ห้องเต็ม'}); setTimeout(()=>conn.close(),300); return; }
     online.conns[id]=conn; online.roster[id]={name:uniqueName(m.name),score:0,ans:false,ready:false,rid:(typeof m.rid==='string'?m.rid.slice(0,60):null)};
-    send({t:'welcome',id,rname:online.rname,pub:online.pub}); broadcastState();
+    send({t:'welcome',id,rname:online.rname,pub:online.pub,max:(online.max||MAXP)}); broadcastState();
   } else if(m.t==='ans' && r){ hostAns(id,!!m.ok,m.i); }
   else if(m.t==='skip' && r){ if(r.ans && !online.rev){ r.skip=true; broadcastState(); checkSkip(); } }
   else if(m.t==='chat' && r){ hostChat(id,m.x); }
@@ -1791,7 +1836,7 @@ async function joinRoom(code,name){
       const to=setTimeout(()=>fail('เชื่อมต่อห้องไม่สำเร็จ (หมดเวลา)'),25000);
       conn.on('open',()=>conn.send({t:'join',name,rid:vqRid(),prev:vqPrev}));
       conn.on('data',m=>{
-        if(m.t==='welcome'){ clearTimeout(to); done=true; online.myId=m.id; online.rname=m.rname||''; online.pub=!!m.pub; online.resume=m.resume||null; vqPrev=null; vqSaveGuest(); res(); }
+        if(m.t==='welcome'){ clearTimeout(to); done=true; online.myId=m.id; online.rname=m.rname||''; online.pub=!!m.pub; online.max=m.max||MAXP; online.resume=m.resume||null; vqPrev=null; vqSaveGuest(); res(); }
         else if(m.t==='reject'){ clearTimeout(to); fail(m.msg); }
         else guestMsg(m);
       });
@@ -1810,6 +1855,8 @@ function guestMsg(m){
   else if(m.t==='lobby') backToLobby();
   else if(m.t==='chat') chatShow(m);
   else if(m.t==='hbye') online.hostGone=true;
+  else if(m.t==='kicked'){ online.leaving=true; vqClear(); alert(pk({th:'คุณถูกเชิญออกจากห้อง',en:'You were removed from the room',ja:'ルームから退出させられました'})); leaveRoom(); }
+  else if(m.t==='ho'){ online.handTo=m.to; }
   else if(m.t==='pz'){ online.pz=m.pz; vqPzRender(); }
 }
 
@@ -1823,8 +1870,8 @@ function enterLobby(){
 }
 function renderLobby(){
   if(!online||!online.players) return;
-  $('lobbyList').innerHTML='<div class="plt">ผู้เล่น '+online.players.length+'/'+MAXP+'</div>'+
-    '<div class="slots">'+online.players.map(p=>'<div class="pl'+(p.id===online.myId?' me':'')+'" data-pid="'+esc(p.id)+'"><span class="nm">'+(p.host?'<span class="tag">โฮสต์</span>':'')+esc(p.name)+(p.away?' ⏳':'')+'</span></div>').join('')+Array.from({length:Math.max(0,MAXP-online.players.length)},()=>'<div class="pl empty"><span class="nm">รอผู้เล่น</span></div>').join('')+'</div>';
+  $('lobbyList').innerHTML='<div class="plt">ผู้เล่น '+online.players.length+'/'+(online.max||MAXP)+'</div>'+
+    '<div class="slots">'+online.players.map(p=>'<div class="pl'+(p.id===online.myId?' me':'')+(p.away?' away':'')+'" data-pid="'+esc(p.id)+'"><span class="nm">'+(p.host?'<span class="tag hb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 7l4.6 4.2L12 4.5l4.4 6.7L21 7l-1.8 11H4.8z"/><rect x="5" y="19.2" width="14" height="2" rx="1"/></svg>โฮสต์</span>':'')+esc(p.name)+(p.away?'<span class="awi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-9.5-3.7M5 12.9a10 10 0 0 1 3.4-2M19 12.9a10 10 0 0 0-4-2.4M8.5 16.4a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg></span>':'')+'</span>'+vqHoBtn(p)+vqKickBtn(p)+'</div>').join('')+Array.from({length:Math.max(0,(online.max||MAXP)-online.players.length)},()=>'<div class="pl empty"><span class="nm">รอผู้เล่น</span></div>').join('')+'</div>';
 }
 function fillSel(id,vals,def){ $(id).innerHTML=vals.map(v=>'<option'+(v===def?' selected':'')+'>'+v+'</option>').join(''); }
 syncMax(); fillSel('oL',[5,10,15,20,30],15); fillSel('oG',[3,5,10,15],3);
@@ -1931,7 +1978,7 @@ function endOnline(list){
   const sorted=[...list].sort((a,b)=>b.score-a.score), medals=['🥇','🥈','🥉'];
   const meP=list.find(p=>p.id===online.myId); if(meP) saveResult({mode:'online',score:meP.score,rounds:online.qs.length,correct:Math.round(meP.score/POINTS)});
   $('finalLbl').textContent="อันดับผู้เล่น"; $('final').style.display="none";
-  $('rank').innerHTML=sorted.map((p,k)=>'<div class="pl'+(p.id===online.myId?' me':'')+'" data-pid="'+esc(p.id)+'"><span class="nm">'+'<span class="rk">'+(k+1)+'</span>'+' '+esc(p.name)+'</span><span class="sc">'+p.score+'</span></div>').join('');
+  $('rank').innerHTML=sorted.map((p,k)=>'<div class="pl'+(p.id===online.myId?' me':'')+(p.away?' away':'')+'" data-pid="'+esc(p.id)+'"><span class="nm">'+'<span class="rk">'+(k+1)+'</span>'+' '+esc(p.name)+'</span><span class="sc">'+p.score+'</span></div>').join('');
   $('restartBtn').style.display=online.host?'':'none'; $('restartBtn').textContent="กลับห้อง (เล่นใหม่)";
   $('modal').style.display="flex"; rsRender('online',sorted);
 }
@@ -1954,9 +2001,9 @@ function leaveRoom(){
 function renderPlayers(){
   const el=$('players');
   if(!online||!online.players){ el.innerHTML=''; return; }
-  el.innerHTML='<div class="plt">ผู้เล่น '+online.players.length+'/'+MAXP+'</div>'+online.players.map(p=>{
-    const st=p.away?'<div class="st">⏳ กำลังเชื่อมต่อใหม่</div>':!online.started?'':(online.rev?(p.ready?'<div class="st ok">พร้อมไปต่อ</div>':'<div class="st">👀 ดูเฉลย</div>'):(p.skip?'<div class="st ok">กดข้ามแล้ว</div>':p.ans?'<div class="st ok">✓ ตอบแล้ว</div>':'<div class="st">… ยังไม่ตอบ</div>'));
-    return '<div class="pl'+(p.id===online.myId?' me':'')+'" data-pid="'+esc(p.id)+'"><div><div class="nm">'+(p.host?'<span class="tag">โฮสต์</span>':'')+esc(p.name)+'</div>'+st+'</div><div class="sc">'+p.score+'</div></div>';
+  el.innerHTML='<div class="plt">ผู้เล่น '+online.players.length+'/'+(online.max||MAXP)+'</div>'+online.players.map(p=>{
+    const st=p.away?'<div class="st awt"><span class="awi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-9.5-3.7M5 12.9a10 10 0 0 1 3.4-2M19 12.9a10 10 0 0 0-4-2.4M8.5 16.4a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg></span><span>กำลังเชื่อมต่อใหม่</span></div>':!online.started?'':(online.rev?(p.ready?'<div class="st ok">พร้อมไปต่อ</div>':'<div class="st">👀 ดูเฉลย</div>'):(p.skip?'<div class="st ok">กดข้ามแล้ว</div>':p.ans?'<div class="st ok">✓ ตอบแล้ว</div>':'<div class="st">… ยังไม่ตอบ</div>'));
+    return '<div class="pl'+(p.id===online.myId?' me':'')+(p.away?' away':'')+'" data-pid="'+esc(p.id)+'"><div><div class="nm">'+(p.host?'<span class="tag hb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 7l4.6 4.2L12 4.5l4.4 6.7L21 7l-1.8 11H4.8z"/><rect x="5" y="19.2" width="14" height="2" rx="1"/></svg>โฮสต์</span>':'')+esc(p.name)+'</div>'+st+'</div><div class="sc">'+p.score+'</div>'+vqHoBtn(p)+'</div>';
   }).join('')+(online.host&&online.started?'<button class="chip" id="forceBtn" style="width:100%;margin-top:4px">'+(online.rev?'ไปข้อต่อไปทันที':'ข้ามไปเฉลยทันที')+'</button>':'');
 }
 $('players').onclick=e=>{ if(e.target.id==='forceBtn') forceNext(); };
@@ -2020,7 +2067,7 @@ var roomUnsub=null, roomsCache=[], roomsErr=false;
 function pubRoom(){
   if(!online||!online.host||!online.pub||!db||!acct) return;
   const h=online.roster.H;
-  db.collection('rooms').doc(online.code).set({code:online.code,name:online.rname||'',host:h?h.name:'',hostUid:acct.uid,count:Object.keys(online.roster).length,max:MAXP,started:!!online.started,public:true,ts:Date.now()}).catch(()=>{});
+  db.collection('rooms').doc(online.code).set({code:online.code,name:online.rname||'',host:h?h.name:'',hostUid:acct.uid,count:Object.keys(online.roster).length,max:(online.max||MAXP),started:!!online.started,public:true,ts:Date.now()}).catch(()=>{});
 }
 function unpubRoom(){ if(online&&online.host&&online.pub&&db){ try{ db.collection('rooms').doc(online.code).delete().catch(()=>{}); }catch(e){} } }
 setInterval(()=>{ if(online&&online.host&&online.pub) pubRoom(); },20000);
@@ -2032,18 +2079,29 @@ function watchRooms(on){
   roomsErr=false;
   try{ roomUnsub=db.collection('rooms').where('public','==',true).onSnapshot(s=>{ roomsCache=s.docs.map(d=>d.data()); roomsErr=false; renderRooms(); },()=>{ roomsErr=true; renderRooms(); }); }catch(e){ roomsErr=true; renderRooms(); }
 }
+const rfGet=()=>{ let o={}; try{ o=JSON.parse(localStorage.getItem('vq_rf')||'{}')||{}; }catch(e){} return {full:!!o.full,play:!!o.play,sort:o.sort||'new'}; };
+function rfInit(){
+  const o=rfGet(); $('rfFull').checked=o.full; $('rfPlay').checked=o.play; $('rfSort').value=o.sort;
+  const sv=()=>{ try{ localStorage.setItem('vq_rf',JSON.stringify({full:$('rfFull').checked,play:$('rfPlay').checked,sort:$('rfSort').value})); }catch(e){} renderRooms(); };
+  ['rfFull','rfPlay','rfSort'].forEach(id=>$(id).addEventListener('change',sv));
+}
 function renderRooms(){
   const el=$('roomList'); if(!el) return;
   if(roomsErr){ el.innerHTML='<div class="empty">โหลดห้องไม่ได้</div>'; return; }
   const q=(($('roomQ')||{}).value||'').trim().toLowerCase();
-  const now=Date.now(), A=roomsCache.filter(r=>now-(r.ts||0)<120000).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const now=Date.now(), RF=rfGet(), cnt=r=>+r.count||0, mxr=r=>r.max||MAXP;
+  let A=roomsCache.filter(r=>now-(r.ts||0)<120000);
+  if(RF.full) A=A.filter(r=>cnt(r)<mxr(r));
+  if(RF.play) A=A.filter(r=>!r.started);
+  const so={new:(a,b)=>(b.ts||0)-(a.ts||0),open:(a,b)=>(mxr(b)-cnt(b))-(mxr(a)-cnt(a))||(b.ts||0)-(a.ts||0),most:(a,b)=>cnt(b)-cnt(a)||(b.ts||0)-(a.ts||0),least:(a,b)=>cnt(a)-cnt(b)||(b.ts||0)-(a.ts||0)};
+  A.sort(so[RF.sort]||so.new);
   const L=q?A.filter(r=>((r.name||'')+' '+(r.host||'')+' '+(r.code||'')).toLowerCase().includes(q)):A;
   if(!L.length){ el.innerHTML='<div class="empty">'+(A.length?'ไม่พบห้องที่ค้นหา':'ยังไม่มีห้องสาธารณะ สร้างห้องแรกได้เลย')+'</div>'; return; }
   el.innerHTML=L.map(r=>{ const mx=r.max||MAXP, full=r.count>=mx, can=!r.started&&!full;
     return '<button type="button" class="rc" data-code="'+esc(r.code)+'"'+(can?'':' disabled')+'><span><b>'+esc(r.name||r.code)+'</b><small>'+esc(r.host||'')+' · <span>'+(r.started?'กำลังเล่น':full?'ห้องเต็ม':'รอเริ่ม')+'</span></small></span><span class="rf"><span class="rn">'+(+r.count||0)+'/'+mx+'</span></span></button>'; }).join('');
 }
 setInterval(()=>{ if(!$('onlineScreen').classList.contains('hide')) renderRooms(); },15000);
-$('roomQ').oninput=renderRooms;
+$('roomQ').oninput=renderRooms; rfInit();
 const jmOpen=()=>{ if(!getName()) return; $('joinModal').hidden=false; $('codeIn').focus(); }, jmClose=()=>{ $('joinModal').hidden=true; };
 $('joinOpen').onclick=jmOpen; $('jmX').onclick=jmClose; $('joinModal').onclick=e=>{ if(e.target===$('joinModal')) jmClose(); };
 $('joinBtn').addEventListener('click',jmClose);
@@ -2057,7 +2115,7 @@ function rmOpen(){
   const canPub=!!(db&&acct);
   document.querySelector('#rmVis [data-v="pub"]').disabled=!canPub;
   rmSetVis(canPub); $('rmNote').textContent=canPub?'':'ล็อกอินเพื่อสร้างห้องสาธารณะ (ห้องส่วนตัวสร้างได้เลย)';
-  $('rmName').value=''; $('roomModal').hidden=false; $('rmName').focus();
+  $('rmName').value=''; $('rmMax').value='8'; $('roomModal').hidden=false; $('rmName').focus();
 }
 const rmClose=()=>{ $('roomModal').hidden=true; };
 $('rmX').onclick=rmClose;
@@ -2069,7 +2127,7 @@ $('rmGo').onclick=async()=>{
   const n=getName(); if(!n) return; const L=document.documentElement.lang;
   const room=($('rmName').value.trim()||(L==='ja'?n+'のルーム':L==='en'?n+"'s room":'ห้องของ '+n)).slice(0,24);
   rmClose(); onMsg('กำลังสร้างห้อง...');
-  try{ await createRoom(n,{room,pub:rmPub}); onMsg(''); }catch(e){ onMsg('⚠ '+e.message); }
+  try{ await createRoom(n,{room,pub:rmPub,max:+$('rmMax').value||8}); onMsg(''); }catch(e){ onMsg('⚠ '+e.message); }
 };
 $('onlineBtn').onclick=()=>{ try{ $('nameIn').value=(profile&&profile.name)||localStorage.getItem('vq_name')||''; }catch(e){} onMsg(''); showScreen('onlineScreen'); };
 $('onBack').onclick=()=>showScreen('startScreen');
@@ -2222,7 +2280,7 @@ async function signIn(){
 }
 async function openAccount(){
   showScreen('accountScreen'); $('acctMsg').textContent='';
-  $('acctMail').textContent=acct.email; $('acctUid').textContent=acct.uid; $('acctName').value=(profile&&profile.name)||'';
+  $('acctMail').textContent=acct.email; $('acctName').value=(profile&&profile.name)||'';
   const p=profile||{}, acc=p.rounds?Math.round(p.correct/p.rounds*100)+'%':'—';
   $('acctStats').innerHTML=[['เกมที่เล่น',p.games||0],['คะแนนรวม',p.totalScore||0],['คะแนนสูงสุด/เกม',p.best||0],['ความแม่นยำ',acc]].map(([l,v])=>'<div class="stat">'+l+'<b>'+v+'</b></div>').join('');
   $('acctHist').innerHTML='<div class="plt">10 เกมล่าสุด</div><div class="note" style="min-height:0">กำลังโหลด...</div>';
@@ -2310,7 +2368,7 @@ buildWall();
    - ถ้ายังไม่มี/โหลดไม่ได้ ใช้เพลงในไฟล์ + เพลงที่เพิ่มในเครื่องเหมือนเดิม
    - สิทธิ์แอดมิน = มีเอกสาร admins/{uid} (สร้างเองในหน้า Firestore) กฎความปลอดภัยฝั่งเซิร์ฟเวอร์เป็นตัวบังคับจริง */
 const BUILTIN=parseSongs(SONG_LIST).ok;
-let shared=null, isAdmin=false;           // shared = null (ไม่มี/โหลดไม่ได้) หรือ [{id,...เพลง}]
+let shared=null, isAdmin=false, isSiteOwn=false;           // shared = null (ไม่มี/โหลดไม่ได้) หรือ [{id,...เพลง}]
 const sharedMode=()=>Array.isArray(shared)&&shared.length>0;
 const songKey=x=>ytId(x.url);
 const pickSong=x=>({title:x.title||'',url:x.url||'',start:+x.start||0,alt:x.alt||'',vocal:x.vocal||'',composer:x.composer||'',arr:x.arr||'',date:x.date||''});
@@ -2336,7 +2394,7 @@ async function loadShared(){
 }
 async function checkAdmin(){
   isAdmin=false;
-  try{ isAdmin=(await db.collection('admins').doc(acct.uid).get()).exists; }catch(e){ isAdmin=false; }
+  try{ const _ad=await db.collection('admins').doc(acct.uid).get(); isAdmin=_ad.exists; isSiteOwn=_ad.exists&&_ad.data().owner===true; }catch(e){ isAdmin=false; isSiteOwn=false; } document.body.classList.toggle('siteowner',!!isSiteOwn);
   $('adminBtn').style.display=isAdmin?'':'none';
   applyPool();
 }
@@ -2447,7 +2505,6 @@ $('adminImport').onclick=async()=>{
     }
   },'นำเข้า '+src.length+' เพลงแล้ว');
 };
-$('acctUid').onclick=async()=>{ try{ await navigator.clipboard.writeText(acct.uid); $('acctMsg').textContent='คัดลอก UID แล้ว'; }catch(e){} };
 
 /* ===== ล็อกอินด้วยอีเมล/รหัสผ่าน (Firebase Auth: Email/Password) ===== */
 let loginMode='in';
@@ -2616,7 +2673,7 @@ function rsRender(mode,sorted){
     let prev=null, rk=0; const rks=sorted.map((p,k)=>{ if(p.score!==prev){ rk=k+1; prev=p.score; } return rk; });
     const pod=[1,0,2].filter(k=>sorted[k]).map(k=>{ const p=sorted[k]; return '<div class="pp p'+k+(p.id===online.myId?' me':'')+'" data-pid="'+esc(p.id)+'"><div class="pav">'+esc((String(p.name||'?').trim()[0]||'?').toUpperCase())+'</div><b>'+esc(p.name)+'</b><span class="psc">'+p.score+'</span><div class="ped">'+rks[k]+'</div></div>'; }).join('');
     $('rsPod').innerHTML=pod;
-    $('rank').innerHTML=sorted.slice(3).map((p,j)=>'<div class="pl'+(p.id===online.myId?' me':'')+'" data-pid="'+esc(p.id)+'"><span class="nm"><span class="rk">'+rks[j+3]+'</span> '+esc(p.name)+'</span><span class="sc">'+p.score+'</span></div>').join('');
+    $('rank').innerHTML=sorted.slice(3).map((p,j)=>'<div class="pl'+(p.id===online.myId?' me':'')+(p.away?' away':'')+'" data-pid="'+esc(p.id)+'"><span class="nm"><span class="rk">'+rks[j+3]+'</span> '+esc(p.name)+'</span><span class="sc">'+p.score+'</span></div>').join('');
     $('rsRankBox').hidden=false;
   }else{
     $('finalSub').textContent=cs;
@@ -2639,7 +2696,7 @@ function rsFlagged(){
   $('rsFlag').innerHTML=rows.map(([x,k])=>'<li class="rsi fg">'+rsCover(x)+'<span class="rtx"><b>'+esc(x.s.title)+'</b></span><button type="button" class="rsrp" data-rp="'+k+'">'+esc(pk(RSL.rp))+'</button><button type="button" class="rsmk on" data-mk="'+k+'" aria-label="✕">✕</button></li>').join('');
   $('rsFlagHint').style.display=rows.length?'none':'';
 }
-const RAIL={startScreen:'startScreen',rankScreen:'rankScreen',libScreen:'libScreen',songScreen:'libScreen',reqScreen:'libScreen',histScreen:'histScreen',histEditScreen:'histScreen',newScreen:'histScreen',hxSecScreen:'histScreen',aboutScreen:'aboutScreen',profScreen:'profScreen',hmScreen:'profScreen',myReqScreen:'profScreen',setupScreen:'startScreen',onlineScreen:'startScreen',lobbyScreen:'startScreen',addScreen:'libScreen',lbScreen:'rankScreen',accountScreen:'profScreen',adminScreen:'profScreen',friendsScreen:'profScreen',loginScreen:'profScreen',forgotScreen:'profScreen',verifyScreen:'profScreen'};
+const RAIL={startScreen:'startScreen',rankScreen:'rankScreen',libScreen:'libScreen',songScreen:'libScreen',reqScreen:'libScreen',histScreen:'histScreen',histEditScreen:'histScreen',newScreen:'histScreen',hxSecScreen:'histScreen',aboutScreen:'aboutScreen',profScreen:'profScreen',hmScreen:'profScreen',myReqScreen:'profScreen',fbScreen:'profScreen',fbAdmScreen:'profScreen',admMgrScreen:'profScreen',setupScreen:'startScreen',onlineScreen:'startScreen',lobbyScreen:'startScreen',addScreen:'libScreen',lbScreen:'rankScreen',accountScreen:'profScreen',adminScreen:'profScreen',friendsScreen:'profScreen',loginScreen:'profScreen',forgotScreen:'profScreen',verifyScreen:'profScreen'};
 const _ssR=showScreen;
 const PGO=['profScreen','startScreen','rankScreen','libScreen','aboutScreen','histScreen'];
 const ALLS=['startScreen','setupScreen','onlineScreen','lobbyScreen','addScreen','accountScreen','lbScreen','adminScreen','loginScreen','forgotScreen','verifyScreen','friendsScreen','rankScreen','libScreen','songScreen','reqScreen','histScreen','histEditScreen','hxSecScreen','newScreen','profScreen','hmScreen','myReqScreen','aboutScreen'];
@@ -2970,7 +3027,7 @@ $('admReq').onclick=async e=>{
 };
 
 
-/* ----- คำร้องของฉัน ----- */
+/* ----- คำร้อง ----- */
 const reqOld=c=>({title:c.title||'',url:c.url||'',start:c.start||0,vocal:c.vocal||'',composer:c.composer||'',arr:c.arr||'',date:c.date||''});
 async function reqAdd(doc){
   try{ return await db.collection('requests').add(doc); }
@@ -3433,7 +3490,7 @@ const E=[
 ['เวลาฟังเพลง (วินาที)','Listening time (seconds)','試聴時間（秒）'],
 ['เวลานับตอบหลังเพลงจบ (วินาที)','Answer time after the clip ends (seconds)','再生終了後の回答時間（秒）'],
 ['เริ่มเล่น','Start','スタート'],
-['บัญชีของฉัน','My account','マイアカウント'],
+['บัญชี','Account','アカウント'],
 ['ออกจากระบบ','Sign out','ログアウト'],
 ['ชื่อที่แสดง (ในห้องออนไลน์และตารางอันดับ)','Display name (shown in online rooms and the leaderboard)','表示名（オンラインルームとランキングに表示）'],
 ['บันทึก','Save','保存'],
@@ -3572,6 +3629,26 @@ const E=[
 ['มีเพลงนี้ในคลังแล้ว','This song is already in the library','この曲はすでにライブラリにあります'],
 ['แก้ไขเพลง','Edit song','曲を編集'],
 ['บันทึกการแก้ไข','Save changes','変更を保存'],
+["ล็อบบี้", "Lobby", "ロビー"],
+["ผู้ดูแล", "Admins", "管理者"],
+["เจ้าของเว็บเพิ่มหรือถอดแอดมินได้ที่นี่ เฉพาะบัญชีที่สมัครเล่นเกมนี้แล้ว", "The site owner can add or remove admins here. Only accounts registered in this game can be added.", "サイトのオーナーはここで管理者を追加・解除できます。このゲームに登録済みのアカウントのみ追加できます。"],
+["เพิ่มแอดมิน", "Add an admin", "管理者を追加"],
+["ค้นหา", "Search", "検索"],
+["พิมพ์ชื่อในเกม (ต้องตรงตัวอักษรต้นชื่อ)", "Type the in-game name (must match the start of the name)", "ゲーム内の名前を入力（先頭から一致）"],
+["แอดมินปัจจุบัน", "Current admins", "現在の管理者"],
+["ถูกเชิญออกจากห้อง", "Removed from the room", "ルームから退出させられました"],
+["คุณถูกเชิญออกจากห้อง", "You were removed from the room", "ルームから退出させられました"],
+["จำนวนผู้เล่นสูงสุด", "Max players", "最大人数"],
+["กำลังเชื่อมต่อใหม่", "Reconnecting", "再接続中"],
+["ข้อความที่ผู้ใช้ส่งเข้ามา ปักหมุดข้อที่น่าสนใจไว้บนสุด ที่เหลือใหม่สุดอยู่บน", "Messages sent by users. Pinned ones stay on top, then newest first", "ユーザーから届いたメッセージ。ピン留めが上、続いて新しい順"],
+["กำลังสลับโฮสต์...", "Switching host...", "ホストを切り替えています..."],
+["ซ่อนห้องเต็ม", "Hide full rooms", "満員のルームを隠す"],
+["ซ่อนห้องที่กำลังเล่น", "Hide rooms in play", "プレイ中のルームを隠す"],
+["เรียง: ล่าสุด", "Sort: Newest", "並び替え：新しい順"],
+["เรียง: ที่ว่างมากสุด", "Sort: Most open slots", "並び替え：空きが多い順"],
+["เรียง: คนมากสุด", "Sort: Most players", "並び替え：人数が多い順"],
+["เรียง: คนน้อยสุด", "Sort: Fewest players", "並び替え：人数が少ない順"],
+["เรียงลำดับ", "Sort", "並び替え"],
 ["ข้อเสนอแนะ", "Feedback", "ご意見・ご要望"],
 ["ส่งความคิดเห็นถึงผู้พัฒนา", "Send your thoughts to the developer", "開発者にご意見を送る"],
 ["บอกสิ่งที่อยากให้ปรับปรุง ปัญหาที่เจอ หรือไอเดียใหม่ๆ ผู้พัฒนาจะอ่านทุกข้อความ", "Tell us what to improve, problems you ran into, or new ideas. Every message is read.", "改善してほしい点、見つけた問題、新しいアイデアをお知らせください。すべて目を通します。"],
@@ -3613,7 +3690,7 @@ const E=[
 ["ข้อความแชท", "Chat message", "チャットメッセージ"],
 ["เพลงที่ต้องแจ้งแก้ข้อมูล", "Songs to report", "報告する曲"],
 ["กด ⚑ ที่เพลงเพื่อเก็บไว้แจ้งแก้ข้อมูล", "Tap ⚑ on a song to report wrong info", "曲の ⚑ を押して誤りを報告"],
-["คำร้องของฉัน", "My requests", "自分の報告"],
+["คำร้อง", "Requests", "報告"],
 ["ดูเรื่องที่แจ้งไปและสถานะการแก้ไข", "See what you reported and its status", "報告内容と対応状況を見る"],
 ["ต้องล็อกอินก่อน", "You need to sign in first", "先にログインしてください"],
 ["แจ้งข้อมูลผิด", "Report wrong info", "間違いを報告"],
@@ -4114,7 +4191,7 @@ const vqQs=qs=>(qs||[]).map(q=>({song:{title:q.song.title,url:q.song.url,alt:q.s
 function vqSaveHost(){
   if(!online||!online.host||!online.roster||!online.roster.H) return;
   const ro={}; Object.entries(online.roster).forEach(([id,r])=>{ ro[id]={name:r.name,score:r.score,rid:r.rid||null,pid:r.pid||null}; });
-  vqSave({role:'host',code:online.code,name:online.roster.H.name,rname:online.rname||'',pub:!!online.pub,started:!!online.started,i:online.i||0,rev:!!online.rev,qs:online.started?vqQs(online.qs):null,clip:CLIP_SECONDS,grace:GRACE_SECONDS,roster:ro,ts:Date.now()});
+  vqSave({role:'host',code:online.code,name:online.roster.H.name,rname:online.rname||'',pub:!!online.pub,max:online.max||MAXP,started:!!online.started,i:online.i||0,rev:!!online.rev,qs:online.started?vqQs(online.qs):null,clip:CLIP_SECONDS,grace:GRACE_SECONDS,roster:ro,ts:Date.now()});
 }
 function vqSaveGuest(){ if(!online||online.host) return; vqSave({role:'guest',code:online.code,name:online.myName||'',ts:Date.now()}); }
 function vqBanner(on){
@@ -4135,7 +4212,7 @@ function vqRejoin(conn,m){
   if(oc&&oc!==conn){ try{oc.close();}catch(e){} }
   const rs={started:!!online.started,i:online.i||0,rev:!!online.rev,list:rosterList(),pz:vqPzObj()};
   if(online.started){ rs.qs=vqQs(online.qs); rs.clip=CLIP_SECONDS; rs.grace=GRACE_SECONDS; }
-  send({t:'welcome',id,rname:online.rname,pub:online.pub,resume:rs});
+  send({t:'welcome',id,rname:online.rname,pub:online.pub,max:(online.max||MAXP),resume:rs});
   broadcastState();
   return true;
 }
@@ -4242,7 +4319,7 @@ function vqSilentJoin(code,name){
 function vqAdopt(st,r){
   const {p,conn,m}=r;
   try{ st.peer.destroy(); }catch(e){}
-  st.peer=p; st.hostConn=conn; st.myId=m.id; st.rname=m.rname||st.rname; st.pub=!!m.pub; vqPrev=null; vqSaveGuest();
+  st.peer=p; st.hostConn=conn; st.myId=m.id; st.rname=m.rname||st.rname; st.pub=!!m.pub; st.max=m.max||st.max||MAXP; st.handTo=null; vqPrev=null; vqSaveGuest();
   const rs=m.resume;
   if(!rs) return;
   if(rs.started&&st.started&&rs.i===st.i&&!!rs.rev===!!st.rev){
@@ -4262,7 +4339,7 @@ async function vqPromote(st,code,name){
   if(!roster.H) roster.H={name,score:0,ans:false,ready:false,skip:false,pend:0};
   if(st.started&&st.picked&&!st.rev){ roster.H.ans=true; roster.H.pend=(st.myChoice===order[idx].title)?POINTS:0; }
   try{ st.peer.destroy(); }catch(e){}
-  online={host:true,peer,conns:{},code,myId:'H',roster,started:!!st.started,i:st.i||0,qs:st.qs,rev:!!st.rev,rname:st.rname||'',pub:false,qAt:st.qAt||Date.now(),picked:st.picked,myChoice:st.myChoice};
+  online={host:true,peer,conns:{},code,myId:'H',roster,started:!!st.started,i:st.i||0,qs:st.qs,rev:!!st.rev,rname:st.rname||'',pub:!!st.pub,max:st.max||MAXP,qAt:st.qAt||Date.now(),picked:st.picked,myChoice:st.myChoice};
   vqPrev=null;
   peer.on('connection',hostAccept); vqWatchHost(peer);
   Object.keys(roster).forEach(id=>{ if(roster[id].away) vqAwayTimer(id); });
@@ -4270,16 +4347,17 @@ async function vqPromote(st,code,name){
     if(online.rev) online.revTimer=setTimeout(advance,5000);
     else online.qTimer=setTimeout(hostReveal,Math.max(8000,online.qAt+(COUNTDOWN+CLIP_SECONDS+GRACE_SECONDS)*1000+800-Date.now()));
   } else enterLobby();
-  vqSaveHost(); broadcastState();
+  vqSaveHost(); broadcastState(); setTimeout(()=>{ try{ pubRoom(); }catch(e){} },31000);
 }
 async function vqFailover(){
   if(vqResuming||!online||online.host) return;
-  vqResuming=true; vqToast('โฮสต์หลุด กำลังสลับโฮสต์...');
+  vqResuming=true; vqToast(online.handTo?'กำลังสลับโฮสต์...':'โฮสต์หลุด กำลังสลับโฮสต์...');
   const st=online, code=st.code, name=st.myName||(vqLoad()||{}).name||'ผู้เล่น', myId=st.myId;
   vqPrev=myId;
   const cand=(st.players||[]).filter(p=>!p.host&&!p.away);
   let rank=cand.findIndex(p=>p.id===myId); if(rank<0) rank=cand.length;
-  const t0=Date.now(), myTurn=t0+(st.hostGone?1200:2500)+rank*3500;
+  if(st.handTo) rank=(st.handTo===myId)?0:1+rank;
+  const t0=Date.now(), myTurn=t0+(st.handTo===myId?300:(st.hostGone?1200:2500))+rank*3500;
   let ok=false, why='';
   while(!ok&&Date.now()-t0<VQ_RETRY_MS&&online===st&&!st.leaving){
     try{ const r=await vqSilentJoin(code,name); if(online!==st){ try{r.p.destroy();}catch(e){} break; } vqAdopt(st,r); ok=true; break; }
@@ -4300,6 +4378,7 @@ async function vqDemote(){
   if(vqResuming||!online||!online.host) return;
   const code=online.code, name=online.roster.H.name, p=online.peer;
   online.leaving=true; vqResuming=true; vqBanner(true); vqPrev='H';
+  clearTimeout(online.qTimer); clearTimeout(online.revTimer); if(online.pzs) clearTimeout(online.pzs.holdT);
   try{p.destroy();}catch(e){}
   const why=await vqRejoinLoop(code,name);
   vqResuming=false; vqBanner(false);
@@ -4349,7 +4428,7 @@ async function vqBootHost(s){
     else if(r.rid||r.pid) roster[id]={name:r.name,score:r.score,ans:false,ready:false,rid:r.rid,pid:r.pid,away:true};
   });
   if(!roster.H) roster.H={name:s.name||'โฮสต์',score:0,ans:false,ready:false};
-  online={host:true,peer,conns:{},code:s.code,myId:'H',roster,started:!!s.started,i:s.i||0,rname:s.rname||'',pub:!!s.pub};
+  online={host:true,peer,conns:{},code:s.code,myId:'H',roster,started:!!s.started,i:s.i||0,rname:s.rname||'',pub:!!s.pub,max:s.max||MAXP};
   Object.keys(roster).forEach(id=>{ if(roster[id].away) vqAwayTimer(id); });
   peer.on('connection',hostAccept); vqWatchHost(peer);
   vqApplyResume({started:!!s.started,i:s.i||0,rev:!!s.rev,qs:s.qs,clip:s.clip,grace:s.grace,list:rosterList()});
@@ -4421,6 +4500,78 @@ $('fbList').addEventListener('click',async e=>{
 });
 document.addEventListener('click',e=>{ const t=e.target.closest('.admtabs [data-go="fbAdmScreen"]'); if(t) setTimeout(fbLoad,0); });
 window.addEventListener('vqlang',()=>{ if(!$('fbAdmScreen').classList.contains('hide')) fbDraw(); });
+/* ===== ส่งต่อโฮสต์ ===== */
+function vqHoBtn(p){
+  if(!online||!online.host||p.host||p.away||(online.started&&!online.rev)) return '';
+  return '<button type="button" class="hoBtn" data-ho="'+esc(p.id)+'" title="'+esc(pk({th:'มอบโฮสต์ให้คนนี้',en:'Make host',ja:'ホストを譲る'}))+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7l4.6 4.2L12 4.5l4.4 6.7L21 7l-1.8 11H4.8z"/><path d="M5 21h14"/></svg></button>';
+}
+function vqHandover(id){
+  if(!online||!online.host||vqResuming||(online.started&&!online.rev)) return;
+  const t=online.roster[id]; if(!t||t.away) return;
+  if(!confirm(pk({th:'มอบโฮสต์ให้ '+t.name+' ?',en:'Make '+t.name+' the host?',ja:t.name+' にホストを譲りますか？'}))) return;
+  clearTimeout(online.qTimer); clearTimeout(online.revTimer); if(online.pzs) clearTimeout(online.pzs.holdT);
+  sendAll({t:'ho',to:id});
+  setTimeout(()=>{ if(online&&online.host) vqDemote(); },400);
+}
+['lobbyList','players'].forEach(i=>{ const el=$(i); if(el) el.addEventListener('click',e=>{ const b=e.target.closest('[data-ho]'); if(b) vqHandover(b.dataset.ho); }); });
+/* ===== เตะผู้เล่น ===== */
+function vqKickBtn(p){
+  if(!online||!online.host||p.host||online.started) return '';
+  return '<button type="button" class="kickBtn" data-kick="'+esc(p.id)+'" title="'+esc(pk({th:'เชิญออกจากห้อง',en:'Remove from room',ja:'退出させる'}))+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+}
+function vqKick(id){
+  if(!online||!online.host||online.started) return;
+  const r=online.roster[id]; if(!r||id==='H') return;
+  if(!confirm(pk({th:'เชิญ '+r.name+' ออกจากห้อง?',en:'Remove '+r.name+' from the room?',ja:r.name+' を退出させますか？'}))) return;
+  (online.banned||(online.banned=[])); if(r.rid) online.banned.push(r.rid);
+  const c=online.conns[id]; try{ if(c) c.send({t:'kicked'}); }catch(e){}
+  r.rid=null; r.pid=null; clearTimeout(r.awayT);
+  dropPlayer(id);
+  setTimeout(()=>{ try{ if(c) c.close(); }catch(e){} },400);
+}
+const _kl=$('lobbyList'); if(_kl) _kl.addEventListener('click',e=>{ const b=e.target.closest('[data-kick]'); if(b) vqKick(b.dataset.kick); });
+/* ===== เจ้าของจัดการแอดมิน ===== */
+(()=>{
+  const T=(th,en,ja)=>pk({th,en,ja});
+  const nameOf=async uid=>{ try{ const s=await db.collection('profiles').doc(uid).get(); return s.exists?(s.data().name||'?'):'?'; }catch(e){ return '?'; } };
+  let admIds=new Set();
+  async function mgLoad(){
+    const el=$('mgList'); if(!isSiteOwn||!db){ el.innerHTML=''; return; }
+    el.innerHTML='<div class="note">'+esc(T('กำลังโหลด...','Loading...','読み込み中...'))+'</div>';
+    try{
+      const q=await db.collection('admins').get(); const rows=[];
+      admIds=new Set(q.docs.map(d=>d.id));
+      for(const d of q.docs) rows.push({id:d.id,owner:d.data().owner===true,name:await nameOf(d.id)});
+      rows.sort((a,b)=>(b.owner?1:0)-(a.owner?1:0)||a.name.localeCompare(b.name));
+      el.innerHTML=rows.map(r=>'<div class="mgi"><span class="nm">'+esc(r.name)+'</span>'+(r.owner?'<span class="bdg">'+esc(T('เจ้าของ','Owner','オーナー'))+'</span>':'<button type="button" class="rm" data-rm="'+esc(r.id)+'" data-nm="'+esc(r.name)+'">'+esc(T('ถอด','Remove','解除'))+'</button>')+'</div>').join('');
+    }catch(e){ el.innerHTML='<div class="note">'+esc(T('โหลดไม่ได้ ','Could not load ','読み込めません ')+'('+(e.code||e.message)+')')+'</div>'; }
+  }
+  async function mgFind(){
+    const t=$('mgQ').value.trim(), el=$('mgRes'); if(!t||!isSiteOwn) return;
+    el.innerHTML='<div class="note">'+esc(T('กำลังค้นหา...','Searching...','検索中...'))+'</div>';
+    try{
+      const q=await db.collection('profiles').where('name','>=',t).where('name','<=',t+'\uf8ff').limit(10).get();
+      if(!q.docs.length){ el.innerHTML='<div class="note">'+esc(T('ไม่พบผู้เล่นชื่อนี้','No player found','見つかりません'))+'</div>'; return; }
+      el.innerHTML=q.docs.map(d=>{ const is=admIds.has(d.id); return '<div class="mgi"><span class="nm">'+esc(d.data().name||'?')+'</span><button type="button" data-add="'+esc(d.id)+'" data-nm="'+esc(d.data().name||'?')+'"'+(is?' disabled':'')+'>'+esc(is?T('เป็นแอดมินแล้ว','Already admin','管理者です'):T('เพิ่มเป็นแอดมิน','Make admin','管理者にする'))+'</button></div>'; }).join('');
+    }catch(e){ el.innerHTML='<div class="note">'+esc('('+(e.code||e.message)+')')+'</div>'; }
+  }
+  $('mgBack').onclick=()=>showScreen('profScreen');
+  $('mgFind').onclick=mgFind;
+  $('mgQ').onkeydown=e=>{ if(e.key==='Enter') mgFind(); };
+  $('mgRes').addEventListener('click',async e=>{
+    const b=e.target.closest('[data-add]'); if(!b||!isSiteOwn||b.disabled) return;
+    if(!confirm(T('เพิ่ม '+b.dataset.nm+' เป็นแอดมิน?','Make '+b.dataset.nm+' an admin?',b.dataset.nm+' を管理者にしますか？'))) return;
+    b.disabled=true;
+    try{ await db.collection('admins').doc(b.dataset.add).set({by:acct.uid,ts:firebase.firestore.FieldValue.serverTimestamp()}); admIds.add(b.dataset.add); b.textContent=T('เป็นแอดมินแล้ว','Already admin','管理者です'); await mgLoad(); }
+    catch(err){ b.disabled=false; alert(err.code||err.message); }
+  });
+  $('mgList').addEventListener('click',async e=>{
+    const b=e.target.closest('[data-rm]'); if(!b||!isSiteOwn) return;
+    if(!confirm(T('ถอด '+b.dataset.nm+' ออกจากแอดมิน?','Remove '+b.dataset.nm+' as admin?',b.dataset.nm+' の管理者権限を解除しますか？'))) return;
+    try{ await db.collection('admins').doc(b.dataset.rm).delete(); await mgLoad(); }catch(err){ alert(err.code||err.message); }
+  });
+  document.addEventListener('click',e=>{ const t=e.target.closest('.admtabs [data-go="admMgrScreen"]'); if(t){ $('mgRes').innerHTML=''; setTimeout(mgLoad,0); } });
+})();
 /* ===== สลับภาษาแล้ววาดใหม่ ===== */
 window.addEventListener('vqlang',()=>{
   const run=f=>{ try{ f(); }catch(e){ console.warn('vqlang',e); } };
