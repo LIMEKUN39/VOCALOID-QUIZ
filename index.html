@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(localStorage.getItem('vq_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<script>try{{const t=localStorage.getItem('vq_theme'),c=localStorage.getItem('vq_char'),h=document.documentElement;if(t==='dark')h.setAttribute('data-theme','dark');if(['teto','neru','rinlen','kaito','luka','gumi'].indexOf(c)>=0)h.setAttribute('data-char',c)}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f766e">
@@ -199,6 +199,9 @@ button{-webkit-tap-highlight-color:transparent}
 /* ห้องออนไลน์ / ล็อบบี้ */
 
 .players{display:none;text-align:left}
+.frres{margin-top:12px}.frres:empty{display:none}.frres .pl .st{white-space:nowrap}
+.plst{display:block;margin-top:2px;font-size:.78rem;font-weight:600;color:var(--teal-d)}
+.ondot{display:inline-block;width:10px;height:10px;margin-left:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.22);vertical-align:middle}
 .plt{margin-bottom:8px;font:600 .9rem var(--disp);color:var(--mute)}
 .pl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;border:2px solid var(--line);border-radius:12px;background:var(--surf);font-size:.92rem}
 .pl.me{border-color:var(--teal-d);background:var(--mint)}
@@ -763,6 +766,239 @@ html[data-theme=dark] .hcard .warn,html[data-theme=dark] #histScreen .hdetail .w
 html[data-theme=dark] .chip.mini.del:hover,html[data-theme=dark] .rst.go2{background:#3a1618;color:#ffb4b4}
 html[data-theme=dark] #modal .rs .pl.me,html[data-theme=dark] .rr.me{background:var(--mint)}
 html[data-theme=dark] img{opacity:.95}
+/* ธีมเทโตะ (Kasane Teto) หลัก #FF1744 — สว่าง */
+html[data-char=teto]:not([data-theme=dark]){--ink:#2a0b12;--mute:#8a4a57;--teal:#ff1744;--teal-d:#e0103a;--deep:#2a0610;--mint:#fff0f2;--mint2:#ffd9df;--line:#ffb3c0;--paper:#fff8f9;--paper-rgb:255,248,249}
+html[data-char=teto]:not([data-theme=dark]) body,html[data-char=teto]:not([data-theme=dark]) .screen{background-image:linear-gradient(rgba(255,23,68,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,23,68,.05) 1px,transparent 1px)}
+/* เทโตะ — มืด */
+html[data-char=teto][data-theme=dark]{--ink:#ffe6eb;--mute:#c995a1;--teal:#ff1744;--teal-d:#ff3d62;--deep:#100305;--mint:#2e1218;--mint2:#47202a;--line:#5c2a35;--paper:#150a0c;--surf:#221014;--paper-rgb:21,10,12}
+html[data-char=teto][data-theme=dark] body,html[data-char=teto][data-theme=dark] .screen{background-image:linear-gradient(rgba(255,23,68,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,23,68,.05) 1px,transparent 1px)}
+html[data-char=teto][data-theme=dark] .rkbox.dim{background:#1a0d10;border-color:#4a2530}
+html[data-char=teto][data-theme=dark] .rkgate{color:#d9a9b3}
+html[data-char=teto] svg [fill="#5eead4"]{fill:#ff8fa3}
+html[data-char=teto] svg [fill="#2dd4bf"]{fill:#ff5c7a}
+html[data-char=teto] svg [fill="#14b8a6"]{fill:#ff3d62}
+html[data-char=teto] svg [fill="#0d9488"]{fill:#ff1744}
+/* ปุ่มสลับภาษามุมขวาบน: แบบตัวหนังสือ "ไทย / EN / 日本語" ตัวที่เลือกเป็นสีธีมขีดเส้นใต้ */
+html #langSw{background:rgba(var(--paper-rgb),.82)!important;border:0!important;box-shadow:none!important;padding:2px 8px!important;gap:0!important;align-items:center}
+html #langSw button{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--mute)!important;opacity:.7;min-width:0;height:auto;padding:4px 12px;font:600 .95rem/1.2 var(--body);position:relative}
+html #langSw button:hover{opacity:1}
+html #langSw button.on{color:var(--teal-d)!important;opacity:1;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--teal-d)}
+@media(max-width:699px){html #langSw{padding:2px 4px!important}html #langSw button{padding:4px 7px;font-size:.8rem}html #langSw button+button::before{left:-2px}}
+html #langSw button+button::before{content:"/";position:absolute;left:-3px;top:50%;transform:translateY(-52%);font-weight:400;color:var(--line);text-decoration:none;opacity:1}
+/* แถบแท็บหน้าประวัติ: พื้นทึบ ไม่ให้ตัวหนังสือที่เลื่อนผ่านโผล่ทะลุ (เดิมโปร่ง 3% + จางทั้งแถบ) */
+.hbar{background:linear-gradient(to bottom,var(--paper) 92%,rgba(var(--paper-rgb),0))}
+/* แถบติดบนสุดให้ชิดขอบจอจริง (เดิมเว้นตาม padding 16px ทำให้เห็นตัวหนังสือเลื่อนผ่านช่องว่างด้านบน) */
+html .hbar{top:-16px;padding-top:20px;margin-top:-16px}
+#histScreen .libhead{position:relative;z-index:6}
+@media(max-width:699px){html .hbar{top:-16px;padding-top:58px;margin-top:-56px}}
+/* ธีมไคโตะ (KAITO) หลัก #3366CC */
+html[data-char=kaito]:not([data-theme=dark]){--ink:#0b1b3a;--mute:#52678f;--teal:#3366cc;--teal-d:#2b59b8;--deep:#07142e;--mint:#eef3fd;--mint2:#d3e0f8;--line:#b7cdf3;--paper:#f7faff;--paper-rgb:247,250,255;--gd:linear-gradient(135deg,#2a56b3,#4a7fe0);--gt:linear-gradient(135deg,#3366cc,#5b8def)}
+html[data-char=kaito]:not([data-theme=dark]) body,html[data-char=kaito]:not([data-theme=dark]) .screen{background-image:linear-gradient(rgba(51,102,204,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(51,102,204,.05) 1px,transparent 1px)}
+html[data-char=kaito][data-theme=dark]{--ink:#e4edff;--mute:#93a9d6;--teal:#3366cc;--teal-d:#5b8def;--deep:#050a16;--mint:#121d36;--mint2:#1c2d52;--line:#2a4274;--paper:#0a1020;--surf:#101a30;--paper-rgb:10,16,32;--gd:linear-gradient(135deg,#3366cc,#5b8def);--gt:linear-gradient(135deg,#3366cc,#5b8def)}
+html[data-char=kaito][data-theme=dark] body,html[data-char=kaito][data-theme=dark] .screen{background-image:linear-gradient(rgba(91,141,239,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(91,141,239,.045) 1px,transparent 1px)}
+html[data-char=kaito][data-theme=dark] .rkbox.dim{background:#0d1628;border-color:#243a66}
+html[data-char=kaito][data-theme=dark] .rkgate{color:#a9bde6}
+html[data-char=kaito] svg [fill="#5eead4"]{fill:#9bbcf5}
+html[data-char=kaito] svg [fill="#2dd4bf"]{fill:#6f9aec}
+html[data-char=kaito] svg [fill="#14b8a6"]{fill:#4a7fe0}
+html[data-char=kaito] svg [fill="#0d9488"]{fill:#3366cc}
+/* ธีมลูกะ (Megurine Luka) หลัก #FFBACC — ปุ่มพื้นชมพูพาสเทลใช้ตัวอักษรเข้ม ตัวหนังสือทั่วไปใช้ชมพูกุหลาบเข้ม */
+html[data-char=luka]:not([data-theme=dark]){--ink:#3a1020;--mute:#85505f;--teal:#ffbacc;--teal-d:#b03a5c;--deep:#4a1a2a;--mint:#fff4f7;--mint2:#ffdce5;--line:#f9c3d1;--paper:#fffafb;--paper-rgb:255,250,251}
+html[data-char=luka]:not([data-theme=dark]) body,html[data-char=luka]:not([data-theme=dark]) .screen{background-image:linear-gradient(rgba(255,186,204,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,186,204,.14) 1px,transparent 1px)}
+html[data-char=luka][data-theme=dark]{--ink:#ffe8ee;--mute:#d9a3b3;--teal:#ffbacc;--teal-d:#ffbacc;--deep:#12060a;--mint:#2c1119;--mint2:#44202c;--line:#5a2d3b;--paper:#160a0e;--surf:#22121a;--paper-rgb:22,10,14}
+html[data-char=luka][data-theme=dark] body,html[data-char=luka][data-theme=dark] .screen{background-image:linear-gradient(rgba(255,186,204,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,186,204,.045) 1px,transparent 1px)}
+html[data-char=luka][data-theme=dark] .rkbox.dim{background:#1c0d13;border-color:#4a2634}
+html[data-char=luka][data-theme=dark] .rkgate{color:#e6b8c6}
+html[data-char=luka] .pill.fill,
+html[data-char=luka] .go,
+html[data-char=luka] .chip.on,
+html[data-char=luka] .tag,
+html[data-char=luka] .rk,
+html[data-char=luka] .box button,
+html[data-char=luka] #langSw button.on,
+html[data-char=luka] .hseg button.on,
+html[data-char=luka] #rmVis button.on,
+html[data-char=luka] #pfBtn.in .av,
+html[data-char=luka] #pfLang button.on,
+html[data-char=luka] .prav,
+html[data-char=luka] #prSignin,
+html[data-char=luka] .stp li::before,
+html[data-char=luka] #histScreen .hchips .chip.on,
+html[data-char=luka] #hPickModal .chip.on,
+html[data-char=luka] .pp.p0 .pav,
+html[data-char=luka] .pp.p0 .ped,
+html[data-char=luka] #rkMode button.on,
+html[data-char=luka] .nwopen:hover,
+html[data-char=luka] .nwgo:hover,
+html[data-char=luka] .nwrnk{background:linear-gradient(135deg,#ffaec3,#ffcad8);color:#4a1a2a;border-color:#ff9db6}
+html[data-char=luka] svg [fill="#5eead4"]{fill:#ffd6e0}
+html[data-char=luka] svg [fill="#2dd4bf"]{fill:#ffc4d3}
+html[data-char=luka] svg [fill="#14b8a6"]{fill:#ff9db6}
+html[data-char=luka] svg [fill="#0d9488"]{fill:#ff7fa0}
+/* ธีมกูมิ (GUMI) หลัก #77DD44 — ปุ่มเขียวสดใช้ตัวอักษรเข้ม ตัวหนังสือทั่วไปใช้เขียวเข้ม */
+html[data-char=gumi]:not([data-theme=dark]){--ink:#10240a;--mute:#52703f;--teal:#77dd44;--teal-d:#3d7a1c;--deep:#183a0a;--mint:#f3fbec;--mint2:#d9f2c6;--line:#bfe6a5;--paper:#fafff6;--paper-rgb:250,255,246}
+html[data-char=gumi]:not([data-theme=dark]) body,html[data-char=gumi]:not([data-theme=dark]) .screen{background-image:linear-gradient(rgba(119,221,68,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(119,221,68,.08) 1px,transparent 1px)}
+html[data-char=gumi][data-theme=dark]{--ink:#eaffdc;--mute:#a5cf8c;--teal:#77dd44;--teal-d:#77dd44;--deep:#060e03;--mint:#14250d;--mint2:#1f3a14;--line:#2f5420;--paper:#0b1307;--surf:#121e0c;--paper-rgb:11,19,7}
+html[data-char=gumi][data-theme=dark] body,html[data-char=gumi][data-theme=dark] .screen{background-image:linear-gradient(rgba(119,221,68,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(119,221,68,.045) 1px,transparent 1px)}
+html[data-char=gumi][data-theme=dark] .rkbox.dim{background:#0e1a09;border-color:#28461b}
+html[data-char=gumi][data-theme=dark] .rkgate{color:#b9de9f}
+html[data-char=gumi] .pill.fill,
+html[data-char=gumi] .go,
+html[data-char=gumi] .chip.on,
+html[data-char=gumi] .tag,
+html[data-char=gumi] .rk,
+html[data-char=gumi] .box button,
+html[data-char=gumi] #langSw button.on,
+html[data-char=gumi] .hseg button.on,
+html[data-char=gumi] #rmVis button.on,
+html[data-char=gumi] #pfBtn.in .av,
+html[data-char=gumi] #pfLang button.on,
+html[data-char=gumi] .prav,
+html[data-char=gumi] #prSignin,
+html[data-char=gumi] .stp li::before,
+html[data-char=gumi] #histScreen .hchips .chip.on,
+html[data-char=gumi] #hPickModal .chip.on,
+html[data-char=gumi] .pp.p0 .pav,
+html[data-char=gumi] .pp.p0 .ped,
+html[data-char=gumi] #rkMode button.on,
+html[data-char=gumi] .nwopen:hover,
+html[data-char=gumi] .nwgo:hover,
+html[data-char=gumi] .nwrnk{background:linear-gradient(135deg,#6fd23c,#9be86f);color:#14300a;border-color:#5cc22b}
+html[data-char=gumi] svg [fill="#5eead4"]{fill:#c3f2a8}
+html[data-char=gumi] svg [fill="#2dd4bf"]{fill:#9be86f}
+html[data-char=gumi] svg [fill="#14b8a6"]{fill:#77dd44}
+html[data-char=gumi] svg [fill="#0d9488"]{fill:#4fb81f}
+/* จุดบอกหน้าปัจจุบันในแถบซ้าย ใช้สีตามธีม */
+.rmark{box-sizing:border-box;background-color:var(--teal);background-image:var(--gt,none);border:3px solid var(--teal-d);box-shadow:0 0 0 5px color-mix(in srgb,var(--teal) 28%,transparent)}
+html[data-char=neru] .rmark,html[data-char=rinlen] .rmark,html[data-char=luka] .rmark,html[data-char=gumi] .rmark{background-image:none}
+/* จุดเลื่อนไปถึงปลายทางก่อน แล้วจุดปลายทางค่อยเปลี่ยน / จุดหน้าโปรไฟล์ค่อยจางหายหลังเลื่อนถึง */
+#rail button.on .d{transition:transform .15s,background .15s .4s,border-color .15s .4s}
+#pfBtn.on .av{transition:border-color .15s .4s,background .15s .4s}
+#rail.pfon .rmark{transition:transform .45s cubic-bezier(.22,.61,.36,1),left .45s cubic-bezier(.22,.61,.36,1),opacity .15s .4s}
+/* จุดที่เลื่อนอยู่ ต้องอยู่เหนือจุดวงกลวงสีขาวทุกจุด (รวมจุดล็อกอิน) */
+.rmark{z-index:3}
+@media(min-width:700px){#pf{z-index:29}#rail{pointer-events:none}#rail button{pointer-events:auto}}
+/* เส้นแถบซ้ายเริ่มใต้จุดโปรไฟล์ ไม่ให้ขีดทับจุด */
+@media(min-width:700px){html #rail::before{top:calc(50% - 242px);height:410px;border-radius:0 0 2px 2px}}
+/* ===== สีไล่ระดับของปุ่ม/ป้ายหลัก (--gd พื้นเข้ม, --gt พื้นสีหลัก) ===== */
+html{--gd:linear-gradient(135deg,#0f766e,#1fa89b);--gt:linear-gradient(135deg,#0d9488,#2dc4b4)}
+html[data-theme=dark]{--gd:linear-gradient(135deg,#0e8a80,#1fb8a8);--gt:linear-gradient(135deg,#0d9488,#2dc4b4)}
+html[data-char=teto]:not([data-theme=dark]){--gd:linear-gradient(135deg,#d00e36,#ff4466);--gt:linear-gradient(135deg,#f0103f,#ff5c7a)}
+html[data-char=teto][data-theme=dark]{--gd:linear-gradient(135deg,#e0103a,#ff4d6d);--gt:linear-gradient(135deg,#ff1744,#ff5c7a)}
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) .pill.fill,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) .go,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) .chip.on,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) .rk,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) .box button,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) .hseg button.on,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) #histScreen .hchips .chip.on,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) #hPickModal .chip.on{background-image:var(--gd)}
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) #langSw button.on,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) #rmVis button.on,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) #pfBtn.in .av,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) #pfLang button.on,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) .prav,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) #prSignin,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) .stp li::before,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) .pp.p0 .pav,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) .pp.p0 .ped,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) #rkMode button.on,
+html:not([data-char=neru]):not([data-char=rinlen]):not([data-char=luka]):not([data-char=gumi]) .nwrnk{background-image:var(--gt)}
+
+/* ธีมเนรุ (Akita Neru) หลัก #FFD543 — ปุ่ม/ป้ายสีเหลืองใช้ตัวอักษรเข้ม ตัวอักษรทั่วไปใช้ทองเข้ม */
+html[data-char=neru]:not([data-theme=dark]){--ink:#2b2200;--mute:#7a6420;--teal:#ffd543;--teal-d:#8a6500;--deep:#4a3700;--mint:#fff9e0;--mint2:#ffeeb0;--line:#f3d77a;--paper:#fffdf5;--paper-rgb:255,253,245}
+html[data-char=neru]:not([data-theme=dark]) body,html[data-char=neru]:not([data-theme=dark]) .screen{background-image:linear-gradient(rgba(255,213,67,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,213,67,.1) 1px,transparent 1px)}
+html[data-char=neru][data-theme=dark]{--ink:#fff3c4;--mute:#c9b26a;--teal:#ffd543;--teal-d:#ffd543;--deep:#0f0b00;--mint:#2a2108;--mint2:#3d3010;--line:#54431a;--paper:#14100a;--surf:#201a0d;--paper-rgb:20,16,10}
+html[data-char=neru][data-theme=dark] body,html[data-char=neru][data-theme=dark] .screen{background-image:linear-gradient(rgba(255,213,67,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,213,67,.045) 1px,transparent 1px)}
+html[data-char=neru][data-theme=dark] .rkbox.dim{background:#1a150b;border-color:#4a3c18}
+html[data-char=neru][data-theme=dark] .rkgate{color:#d9c58a}
+html[data-char=neru] .pill.fill,
+html[data-char=neru] .go,
+html[data-char=neru] .chip.on,
+html[data-char=neru] .tag,
+html[data-char=neru] .rk,
+html[data-char=neru] .box button,
+html[data-char=neru] #langSw button.on,
+html[data-char=neru] .hseg button.on,
+html[data-char=neru] #rmVis button.on,
+html[data-char=neru] #pfBtn.in .av,
+html[data-char=neru] #pfLang button.on,
+html[data-char=neru] .prav,
+html[data-char=neru] #prSignin,
+html[data-char=neru] .stp li::before,
+html[data-char=neru] #histScreen .hchips .chip.on,
+html[data-char=neru] #hPickModal .chip.on,
+html[data-char=neru] .pp.p0 .pav,
+html[data-char=neru] .pp.p0 .ped,
+html[data-char=neru] #rkMode button.on,
+html[data-char=neru] .nwopen:hover,
+html[data-char=neru] .nwgo:hover,
+html[data-char=neru] .nwrnk{background:linear-gradient(135deg,#ffc928,#ffe680);color:#3a2a00;border-color:#ffd543}
+html[data-char=neru] svg [fill="#5eead4"]{fill:#ffe48a}
+html[data-char=neru] svg [fill="#2dd4bf"]{fill:#ffd543}
+html[data-char=neru] svg [fill="#14b8a6"]{fill:#f2b705}
+html[data-char=neru] svg [fill="#0d9488"]{fill:#d9a400}
+/* ธีมรินเลน (Kagamine Rin/Len) #FFCC11 + #FFEE12 */
+html[data-char=rinlen]:not([data-theme=dark]){--ink:#2b1f00;--mute:#7a5f12;--teal:#ffcc11;--teal-d:#8a5a00;--deep:#4a3000;--mint:#fffdf0;--mint2:#fff3b8;--line:#f3e3a0;--paper:#fffff7;--paper-rgb:255,255,247}
+html[data-char=rinlen]:not([data-theme=dark]) body,html[data-char=rinlen]:not([data-theme=dark]) .screen{background-image:linear-gradient(rgba(255,204,17,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,204,17,.08) 1px,transparent 1px),linear-gradient(90deg,#fff8de 50%,#fffde3 50%);background-size:100% 30px,120px 100%,100% 100%}
+html[data-char=rinlen][data-theme=dark]{--ink:#fff6c2;--mute:#cdb766;--teal:#ffcc11;--teal-d:#ffee12;--deep:#0f0c00;--mint:#2a2306;--mint2:#3d3308;--line:#54461a;--paper:#14110a;--surf:#201b0c;--paper-rgb:20,17,10}
+html[data-char=rinlen][data-theme=dark] body,html[data-char=rinlen][data-theme=dark] .screen{background-image:linear-gradient(rgba(255,238,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,204,17,.045) 1px,transparent 1px),linear-gradient(90deg,#1d1700 50%,#1c1a05 50%);background-size:100% 30px,120px 100%,100% 100%}
+html[data-char=rinlen][data-theme=dark] .rkbox.dim{background:#1a160b;border-color:#4a3e18}
+html[data-char=rinlen][data-theme=dark] .rkgate{color:#d9c98a}
+html[data-char=rinlen] .pill.fill,
+html[data-char=rinlen] .go,
+html[data-char=rinlen] .chip.on,
+html[data-char=rinlen] .tag,
+html[data-char=rinlen] .rk,
+html[data-char=rinlen] .box button,
+html[data-char=rinlen] #langSw button.on,
+html[data-char=rinlen] .hseg button.on,
+html[data-char=rinlen] #rmVis button.on,
+html[data-char=rinlen] #pfBtn.in .av,
+html[data-char=rinlen] #pfLang button.on,
+html[data-char=rinlen] .prav,
+html[data-char=rinlen] #prSignin,
+html[data-char=rinlen] .stp li::before,
+html[data-char=rinlen] #histScreen .hchips .chip.on,
+html[data-char=rinlen] #hPickModal .chip.on,
+html[data-char=rinlen] .pp.p0 .pav,
+html[data-char=rinlen] .pp.p0 .ped,
+html[data-char=rinlen] #rkMode button.on,
+html[data-char=rinlen] .nwopen:hover,
+html[data-char=rinlen] .nwgo:hover,
+html[data-char=rinlen] .nwrnk{background:#ffee12;color:#3a2a00;border-color:#ffcc11}
+html[data-char=rinlen] .pill.fill[data-side=l],
+html[data-char=rinlen] .go[data-side=l],
+html[data-char=rinlen] .chip.on[data-side=l],
+html[data-char=rinlen] .tag[data-side=l],
+html[data-char=rinlen] .rk[data-side=l],
+html[data-char=rinlen] .box button[data-side=l],
+html[data-char=rinlen] #langSw button.on[data-side=l],
+html[data-char=rinlen] .hseg button.on[data-side=l],
+html[data-char=rinlen] #rmVis button.on[data-side=l],
+html[data-char=rinlen] #pfBtn.in .av[data-side=l],
+html[data-char=rinlen] #pfLang button.on[data-side=l],
+html[data-char=rinlen] .prav[data-side=l],
+html[data-char=rinlen] #prSignin[data-side=l],
+html[data-char=rinlen] .stp li[data-side=l]::before,
+html[data-char=rinlen] #histScreen .hchips .chip.on[data-side=l],
+html[data-char=rinlen] #hPickModal .chip.on[data-side=l],
+html[data-char=rinlen] .pp.p0 .pav[data-side=l],
+html[data-char=rinlen] .pp.p0 .ped[data-side=l],
+html[data-char=rinlen] #rkMode button.on[data-side=l],
+html[data-char=rinlen] .nwopen[data-side=l]:hover,
+html[data-char=rinlen] .nwgo[data-side=l]:hover,
+html[data-char=rinlen] .nwrnk[data-side=l]{background:#ffcc11}
+html[data-char=rinlen] svg [fill="#5eead4"]{fill:#ffee12}
+html[data-char=rinlen] svg [fill="#2dd4bf"]{fill:#ffdd12}
+html[data-char=rinlen] svg [fill="#14b8a6"]{fill:#ffcc11}
+html[data-char=rinlen] svg [fill="#0d9488"]{fill:#e6a800}
+/* รินเลน: ซ้าย = ริน (#FFCC11) / ขวา = เลน (#FFEE12) */
+html[data-char=rinlen] #rail::before{background:#ffcc11}
+/* รินเลน: แถบแท็บหน้าประวัติใช้พื้นแบ่งซ้ายขวาเดียวกับพื้นหลังหน้า (--hs = ระยะจากขอบซ้ายแถบถึงกึ่งกลางจอ ตั้งด้วยสคริปต์) */
+html[data-char=rinlen] .hbar{background:none}
+html[data-char=rinlen] .hbar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#fff8de var(--hs,50%),#fffde3 var(--hs,50%));-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+html[data-char=rinlen][data-theme=dark] .hbar::before{background:linear-gradient(90deg,#1d1700 var(--hs,50%),#1c1a05 var(--hs,50%))}
 /* ===== โปรไฟล์ไม่มีกรอบ ===== */
 #profScreen .prof{max-width:680px;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;display:flex;flex-direction:column;gap:0}
 #profScreen .prhero{padding:28px 0;border-bottom:1px solid var(--line)}
@@ -775,7 +1011,7 @@ html[data-theme=dark] img{opacity:.95}
 #profScreen .prmenu .mi:hover{background:none}
 #profScreen .prmenu .mi:hover .tx b{color:var(--teal-d)}
 #profScreen .prmenu .ic{background:none;border-radius:0;width:28px;height:28px;justify-content:start}
-#profScreen .prset{padding:16px 0;border-bottom:1px solid var(--line)}
+#profScreen .prset,#lookScreen .prset{padding:16px 0;border-bottom:1px solid var(--line)}
 #profScreen .prout{margin-top:14px;padding:0}
 @media(max-width:560px){#profScreen .prstat{padding-right:4px}}
 @media(max-width:699px){#profScreen .libhead{padding-top:44px}}
@@ -1119,13 +1355,12 @@ body.ingame #inviteToast{display:none}
     <div class="prmenu">
       <button type="button" class="mi" id="prAcct"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg></span><span class="tx"><b>บัญชี</b><small>แก้ชื่อ ดูสถิติและประวัติเกม</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prFr"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.7 3.4-5.5 6.5-5.5s5.8 1.8 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18.5 14.8c1.7.8 2.7 2.4 3 5.2"/></svg></span><span class="tx"><b>เพื่อน</b><small id="prFrT"></small></span><i class="dot" id="prDot" hidden></i><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="mi" id="prLook"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.4 0 2-.9 2-1.8 0-1.2-.9-1.5-.9-2.7 0-1 .8-1.5 1.8-1.5H17a4 4 0 004-4c0-4-4-8-9-8z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></svg></span><span class="tx"><b>ธีมและภาษา</b><small>เลือกสีธีม โหมดสว่าง/มืด และภาษา</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prMyReq" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><span class="tx"><b>คำร้อง</b><small>ดูเรื่องที่แจ้งไปและสถานะการแก้ไข</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prFb" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="tx"><b>ข้อเสนอแนะ</b><small>ส่งความคิดเห็นถึงผู้พัฒนา</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prAdmin" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="tx"><b>ผู้ดูแลระบบ</b><small>จัดการเพลง คำขอ และประวัติ</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="mi" id="prHist" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13v16H7a2 2 0 01-2-2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="tx"><b>จัดการประวัติ</b><small>เพิ่ม แก้ไข หรือลบรายการในหน้าประวัติ</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <div class="prset"><b>ธีม</b><div class="chips" id="prTheme" style="margin:0"><button type="button" class="chip" data-t="light">สว่าง</button><button type="button" class="chip" data-t="dark">มืด</button></div></div>
-    <div class="prset"><b>ภาษา</b><div class="chips" id="prLang" style="margin:0"><button type="button" class="chip" data-l="th">ไทย</button><button type="button" class="chip" data-l="en">EN</button><button type="button" class="chip" data-l="ja">日本語</button></div></div>
     <button type="button" class="prout" id="prOut" hidden>ออกจากระบบ</button>
   </div></div></div>
 <div class="screen hide" id="hmScreen"><div class="page wide">
@@ -1268,6 +1503,13 @@ body.ingame #inviteToast{display:none}
     <div class="fl" style="margin-top:22px">แอดมินปัจจุบัน</div>
     <div class="fbl" id="mgList"></div>
   </div></div></div>
+<div class="screen hide" id="lookScreen"><div class="page wide">
+  <aside class="side"><button class="back" id="lkBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ธีมและภาษา</h2><p>เลือกสีธีมของเว็บ โหมดสว่างหรือมืด และภาษาที่ใช้แสดง</p></aside>
+  <div class="panel"><div class="prof">
+    <div class="prset"><b>ธีม</b><div class="chips" id="prChar" style="margin:0"><button type="button" class="chip" data-c="miku">มิกุ</button><button type="button" class="chip" data-c="teto">เทโตะ</button><button type="button" class="chip" data-c="neru">เนรุ</button><button type="button" class="chip" data-c="rinlen">รินเลน</button><button type="button" class="chip" data-c="kaito">ไคโตะ</button><button type="button" class="chip" data-c="luka">ลูกะ</button><button type="button" class="chip" data-c="gumi">กูมิ</button></div></div>
+    <div class="prset"><b>โหมด</b><div class="chips" id="prTheme" style="margin:0"><button type="button" class="chip" data-t="light">สว่าง</button><button type="button" class="chip" data-t="dark">มืด</button></div></div>
+    <div class="prset"><b>ภาษา</b><div class="chips" id="prLang" style="margin:0"><button type="button" class="chip" data-l="th">ไทย</button><button type="button" class="chip" data-l="en">EN</button><button type="button" class="chip" data-l="ja">日本語</button></div></div>
+  </div></div></div></div>
 <div class="screen hide" id="setupScreen"><div class="page">
   <aside class="side"><button class="back" id="setupBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ตั้งค่าเกม</h2></aside>
   <div class="panel">
@@ -1386,7 +1628,9 @@ body.ingame #inviteToast{display:none}
     <div class="fl">UID ของคุณ (แตะเพื่อคัดลอก แล้วส่งให้เพื่อน)</div>
     <div class="uid" id="myUid" role="button" tabindex="0"></div>
     <label class="fl" for="frUid" style="margin-top:20px">เพิ่มเพื่อน</label>
-    <div class="joinrow"><input class="tin" id="frUid" placeholder="วาง UID ของเพื่อน" autocomplete="off" spellcheck="false"><button class="go" id="frAdd" type="button">เพิ่ม</button></div>
+    <div class="joinrow"><input class="tin" id="frUid" enterkeyhint="search" placeholder="ค้นหาชื่อ หรือวาง UID ของเพื่อน" autocomplete="off" spellcheck="false"><button class="go" id="frAdd" type="button">ค้นหา</button></div>
+    <div id="frRes" class="frres"></div>
+    <label class="prset" style="padding:0;margin:16px 0 4px;border:0;display:flex;justify-content:flex-start;align-items:center;gap:10px;cursor:pointer;text-align:left;font-size:.92rem"><input type="checkbox" id="presChk" checked style="width:20px;height:20px;accent-color:var(--teal)"><span>แสดงสถานะออนไลน์ให้เพื่อนเห็น</span></label>
     <div class="note" id="frMsg" style="margin:10px 0 14px;min-height:1.4em;font-weight:500"></div>
     <div class="lobbylist" id="frLists" style="margin:0"></div>
   </div>
@@ -1611,6 +1855,7 @@ const PH_HTML='<div class="ph"><i class="t"></i><i class="l"></i><i class="v"></
 function resetInfo(){ const el=$('info'); el.className='info empty'; el.innerHTML=PH_HTML; }
 let roundLog=[], rpFlag={};
 function showQuestion(){
+  presPlay();
   if(idx===0){ roundLog=[]; rpFlag={}; }
   resetInfo(); getInfo(order[idx]);
   if(online){ online.picked=false; online.myChoice=null; online.rev=false; online.qAt=Date.now(); }
@@ -1753,7 +1998,7 @@ const COUNTDOWN=5, MAXP=8, CODE_CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 let online=null;   // {host, peer, conns, hostConn, code, myId, roster, players, started, qs, i}
 const mkCode=()=>Array.from({length:4},()=>CODE_CH[Math.random()*CODE_CH.length|0]).join('');
 const loadPeer=()=>new Promise((res,rej)=>{ if(window.Peer) return res(); const t=document.createElement('script'); t.src=PEER_SRC; t.onload=res; t.onerror=()=>rej(new Error('โหลด PeerJS ไม่ได้ (ตรวจอินเทอร์เน็ต)')); document.head.appendChild(t); });
-function showScreen(id){ ['startScreen','setupScreen','onlineScreen','lobbyScreen','addScreen','accountScreen','lbScreen','adminScreen','loginScreen','friendsScreen','rankScreen','libScreen','songScreen','reqScreen','histScreen','histEditScreen','hxSecScreen','newScreen','aboutScreen','profScreen','hmScreen','myReqScreen','fbScreen','fbAdmScreen','admMgrScreen','forgotScreen','verifyScreen'].forEach(x=>$(x).classList.add('hide')); if(id) $(id).classList.remove('hide'); }
+function showScreen(id){ ['startScreen','setupScreen','onlineScreen','lobbyScreen','addScreen','accountScreen','lbScreen','adminScreen','loginScreen','friendsScreen','rankScreen','libScreen','songScreen','reqScreen','histScreen','histEditScreen','hxSecScreen','newScreen','aboutScreen','profScreen','hmScreen','myReqScreen','fbScreen','fbAdmScreen','admMgrScreen','lookScreen','forgotScreen','verifyScreen'].forEach(x=>$(x).classList.add('hide')); if(id) $(id).classList.remove('hide'); }
 function makeChoices(s){
   const wrong=shuffle([...new Set(DECOYS.concat(SONGS.filter(x=>x.title!==s.title).map(x=>x.title)))]).slice(0,3);
   return shuffle([s.title,...wrong]);
@@ -2696,10 +2941,12 @@ function rsFlagged(){
   $('rsFlag').innerHTML=rows.map(([x,k])=>'<li class="rsi fg">'+rsCover(x)+'<span class="rtx"><b>'+esc(x.s.title)+'</b></span><button type="button" class="rsrp" data-rp="'+k+'">'+esc(pk(RSL.rp))+'</button><button type="button" class="rsmk on" data-mk="'+k+'" aria-label="✕">✕</button></li>').join('');
   $('rsFlagHint').style.display=rows.length?'none':'';
 }
-const RAIL={startScreen:'startScreen',rankScreen:'rankScreen',libScreen:'libScreen',songScreen:'libScreen',reqScreen:'libScreen',histScreen:'histScreen',histEditScreen:'histScreen',newScreen:'histScreen',hxSecScreen:'histScreen',aboutScreen:'aboutScreen',profScreen:'profScreen',hmScreen:'profScreen',myReqScreen:'profScreen',fbScreen:'profScreen',fbAdmScreen:'profScreen',admMgrScreen:'profScreen',setupScreen:'startScreen',onlineScreen:'startScreen',lobbyScreen:'startScreen',addScreen:'libScreen',lbScreen:'rankScreen',accountScreen:'profScreen',adminScreen:'profScreen',friendsScreen:'profScreen',loginScreen:'profScreen',forgotScreen:'profScreen',verifyScreen:'profScreen'};
+const RAIL={startScreen:'startScreen',rankScreen:'rankScreen',libScreen:'libScreen',songScreen:'libScreen',reqScreen:'libScreen',histScreen:'histScreen',histEditScreen:'histScreen',newScreen:'histScreen',hxSecScreen:'histScreen',aboutScreen:'aboutScreen',profScreen:'profScreen',hmScreen:'profScreen',myReqScreen:'profScreen',fbScreen:'profScreen',fbAdmScreen:'profScreen',lookScreen:'profScreen',admMgrScreen:'profScreen',setupScreen:'startScreen',onlineScreen:'startScreen',lobbyScreen:'startScreen',addScreen:'libScreen',lbScreen:'rankScreen',accountScreen:'profScreen',adminScreen:'profScreen',friendsScreen:'profScreen',loginScreen:'profScreen',forgotScreen:'profScreen',verifyScreen:'profScreen'};
 const _ssR=showScreen;
 const PGO=['profScreen','startScreen','rankScreen','libScreen','aboutScreen','histScreen'];
-const ALLS=['startScreen','setupScreen','onlineScreen','lobbyScreen','addScreen','accountScreen','lbScreen','adminScreen','loginScreen','forgotScreen','verifyScreen','friendsScreen','rankScreen','libScreen','songScreen','reqScreen','histScreen','histEditScreen','hxSecScreen','newScreen','profScreen','hmScreen','myReqScreen','aboutScreen'];
+const ALLS=[...document.querySelectorAll('.screen')].map(e=>e.id).filter(Boolean);
+const PGTAB=['adminScreen','hmScreen','fbAdmScreen','admMgrScreen'];
+let pgSt=[];
 const PGC=['pgin-dn','pgin-up','pgout-dn','pgout-up','pgin-fw','pgin-bk','pgin-fd','pgout-fw','pgout-bk','pgout-fd'];
 let pgTimer=0, pgOld=null;
 const pgClean=()=>{ clearTimeout(pgTimer); document.querySelectorAll('.screen').forEach(e=>e.classList.remove(...PGC)); if(pgOld){ pgOld.classList.add('hide'); pgOld=null; } };
@@ -2711,7 +2958,13 @@ showScreen=function(id){
     let k; const o=$(from), n=id?$(id):null;
     if(id&&PGO.includes(id)&&PGO.includes(from)) k=PGO.indexOf(id)>PGO.indexOf(from)?['dn','dn']:['up','up'];
     else if(!id) k=['fd','fd'];
-    else{ const dp=x=>PGO.includes(x)?0:1; k=dp(id)>=dp(from)&&!(PGO.includes(from)&&PGO.includes(id))?['fw','fw']:['bk','bk']; }
+    else if(PGTAB.includes(id)&&PGTAB.includes(from)) k=['fd','fd'];
+    else{ const dp=x=>PGO.includes(x)?0:1;
+      if(dp(id)!==dp(from)) k=dp(id)>dp(from)?['fw','fw']:['bk','bk'];
+      else k=(pgSt.length>1&&pgSt[pgSt.length-2]===id)?['bk','bk']:['fw','fw']; }
+    if(!pgSt.length||pgSt[pgSt.length-1]!==from) pgSt=[from];
+    if(PGO.includes(id)) pgSt=[id]; else if(pgSt.length>1&&pgSt[pgSt.length-2]===id) pgSt.pop(); else pgSt.push(id);
+    if(pgSt.length>30) pgSt.shift();
     o.classList.remove('hide'); o.classList.add('pgout-'+k[0]); if(n) n.classList.add('pgin-'+k[1]); pgOld=o;
     pgTimer=setTimeout(pgClean,520);
   }else if(!from&&id&&!matchMedia('(prefers-reduced-motion:reduce)').matches){ $(id).classList.add('pgin-fd'); pgTimer=setTimeout(pgClean,520); }
@@ -2770,11 +3023,29 @@ $('prOut').onclick=()=>$('logoutBtn').onclick();
 $('prAdmin').onclick=()=>$('adminBtn').onclick();
 $('prHist').onclick=()=>showScreen('hmScreen');
 /* ----- ธีม ----- */
+const VQ_THEMES={
+  miku:{light:{icon:['14b8a6','0f766e'],bar:'#0f766e'},dark:{icon:['0f9f92','0a4a45'],bar:'#0a1514'}},
+  teto:{light:{icon:['ff5a7a','e0103a'],bar:'#e0103a'},dark:{icon:['ff3d62','8a0a26'],bar:'#150a0c'}},
+  gumi:{light:{icon:['9be86f','5cc22b'],ink:'14300a',bar:'#77dd44'},dark:{icon:['77dd44','3f8a1a'],ink:'14300a',bar:'#0b1307'}},
+  luka:{light:{icon:['ffcad8','ff9db6'],ink:'4a1a2a',bar:'#ffbacc'},dark:{icon:['ffbacc','d9708f'],ink:'4a1a2a',bar:'#160a0e'}},
+  kaito:{light:{icon:['5b8def','2a56b3'],bar:'#3366cc'},dark:{icon:['4a7fe0','1c3a7a'],bar:'#0a1020'}},
+  rinlen:{light:{icon:['ffee12','ffcc11'],ink:'3a2a00',bar:'#ffcc11'},dark:{icon:['ffee12','e0aa00'],ink:'3a2a00',bar:'#14110a'}},
+  neru:{light:{icon:['ffd543','e0a800'],ink:'3a2a00',bar:'#ffd543'},dark:{icon:['ffd543','b88700'],ink:'3a2a00',bar:'#14100a'}}
+  /* luka:{light:{icon:[...],bar:'...'},dark:{...}}  หรือใส่ href:'data:image/svg+xml,...' เพื่อใช้รูปโลโก้ตัวละครโดยตรง */
+};
+function vqBrand(){ try{ const h=document.documentElement, c=h.getAttribute('data-char')||'miku', m=h.getAttribute('data-theme')==='dark'?'dark':'light', th=(VQ_THEMES[c]||VQ_THEMES.miku)[m], ic=document.querySelector('link[rel=icon]');
+  if(ic){ if(!ic.dataset.l) ic.dataset.l=ic.getAttribute('href'); ic.setAttribute('href',th.href||ic.dataset.l.split('%2314b8a6').join('%23'+th.icon[0]).split('%230f766e').join('%23'+th.icon[1]).split('%23fff').join('%23'+(th.ink||'fff'))); }
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.setAttribute('content',th.bar)); }catch(e){} }
 function setTheme(t,save){ const d=t==='dark'; if(d) document.documentElement.setAttribute('data-theme','dark'); else document.documentElement.removeAttribute('data-theme');
   if(save){ try{ localStorage.setItem('vq_theme',d?'dark':'light'); }catch(e){} }
-  document.querySelectorAll('#prTheme .chip').forEach(b=>b.classList.toggle('on',b.dataset.t===(d?'dark':'light'))); }
+  document.querySelectorAll('#prTheme .chip').forEach(b=>b.classList.toggle('on',b.dataset.t===(d?'dark':'light'))); vqBrand(); }
 document.querySelectorAll('#prTheme .chip').forEach(b=>{ b.onclick=()=>setTheme(b.dataset.t,true); });
 setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light',false);
+function setChar(c,save){ const h=document.documentElement; if(c&&c!=='miku') h.setAttribute('data-char',c); else h.removeAttribute('data-char');
+  if(save){ try{ localStorage.setItem('vq_char',c||'miku'); }catch(e){} }
+  document.querySelectorAll('#prChar .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===(c||'miku'))); vqBrand(); }
+document.querySelectorAll('#prChar .chip').forEach(b=>{ b.onclick=()=>setChar(b.dataset.c,true); });
+setChar(document.documentElement.getAttribute('data-char')||'miku',false);
 /* ----- รูปโปรไฟล์: ครอปกลาง ย่อ 192px เก็บเป็น data URL ใน Firestore ----- */
 const phMsg=t=>{ $('prPhMsg').textContent=t||''; };
 function phResize(file){ return new Promise((ok,no)=>{
@@ -2800,6 +3071,8 @@ $('prDelPh').onclick=async()=>{
   catch(e){ phMsg('⚠ ลบไม่สำเร็จ ('+(e.code||e.message)+')'); }
 };
 new MutationObserver(prRefresh).observe($('adminBtn'),{attributes:true,attributeFilter:['style']});
+$('prLook').onclick=()=>{ prRefresh(); showScreen('lookScreen'); };
+$('lkBack').onclick=()=>showScreen('profScreen');
 $('prFr').onclick=()=>{ if(pfIn()) $('friendsBtn').onclick(); else openLogin(); };
 document.querySelectorAll('#prLang .chip').forEach(b=>{ b.onclick=()=>{ document.querySelector('#langSw [data-l="'+b.dataset.l+'"]').click(); prRefresh(); }; });
 new MutationObserver(pfRefresh).observe($('acctBtn'),{childList:true,characterData:true,subtree:true});
@@ -3293,6 +3566,39 @@ new MutationObserver(()=>{
               invites/{to_from} {from,fromName,to,code,ts}  (เชิญได้เฉพาะคนที่เป็นเพื่อนกันแล้ว กฎฝั่งเซิร์ฟเวอร์เป็นตัวบังคับ) */
 let frDocs=[], frUnsub=[], invMap={}, invited=new Set(), invRoom=null;
 const frNames=new Map();
+/* presence: คอลเลกชัน presence/{uid} {ts} */
+const PRES_MS=150000; let presOn=true, presTm=0, presRe=0, presUn=new Map(), presMap={}, presPm={};
+try{ presOn=localStorage.getItem('vq_pres')!=='0'; }catch(e){}
+const isOn=u=>(Date.now()-(presMap[u]||0))<PRES_MS?1:0;
+const presP=d=>{ const x=d&&d.exists?d.data().p:null; return x&&typeof x==='object'?x:null; };
+const presMs=d=>{ const t=d&&d.exists?d.data().ts:0; return t&&t.toMillis?t.toMillis():(typeof t==='number'?t:0); };
+let pPlay=null, pLast='', pLastAt=0;
+function presPlay(){ if(idx===0||!pPlay) pPlay={t0:Date.now()}; setTimeout(()=>presBeat(true),300); }
+function presInfo(){
+  if(!pPlay||!$('qNo').offsetParent||$('modal').offsetParent||!order||!order.length) return null;
+  return {m:online?'o':(daily?'d':'s'),i:Math.min(idx+1,order.length),n:order.length,t0:pPlay.t0};
+}
+function playLine(u){ const p=presPm[u]; if(!p||!p.n) return '';
+  const md={s:pk({th:'โหมดเดี่ยว',en:'Solo',ja:'ソロ'}),o:pk({th:'ออนไลน์',en:'Online',ja:'オンライン'}),d:pk({th:'รายวัน',en:'Daily',ja:'デイリー'})}[p.m]||'';
+  const sec=Math.max(0,Math.round((Date.now()-(p.t0||Date.now()))/1000)), tm=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+  return '<span class="plst">'+esc(pk({th:'กำลังเล่น',en:'Playing',ja:'プレイ中'})+' · '+md+' · '+pk({th:'ข้อ',en:'Q',ja:'問'})+' '+p.i+'/'+p.n+' · '+tm)+'</span>'; }
+function presBeat(force){ if(!db||!acct||!presOn||document.hidden) return;
+  const pi=presInfo(), key=pi?pi.m+pi.i+'/'+pi.n:'';
+  if(force!==true&&key===pLast&&Date.now()-pLastAt<55000) return;
+  pLast=key; pLastAt=Date.now();
+  const d={ts:firebase.firestore.FieldValue.serverTimestamp()}; if(pi) d.p=pi;
+  db.collection('presence').doc(acct.uid).set(d).catch(()=>{}); }
+function presGone(){ if(db&&acct) db.collection('presence').doc(acct.uid).delete().catch(()=>{}); }
+function presStart(){ presBeat(true); presTm=setInterval(presBeat,20000); presRe=setInterval(()=>{ if($('friendsScreen')&&!$('friendsScreen').classList.contains('hide')) renderFriends(); },15000); }
+function presStop(){ clearInterval(presTm); clearInterval(presRe); presUn.forEach(f=>{ try{ f(); }catch(e){} }); presUn.clear(); presMap={}; presPm={}; }
+function syncPres(){
+  const want=new Set(frDocs.filter(f=>f.status==='ok').map(f=>f.other));
+  presUn.forEach((f,u)=>{ if(!want.has(u)){ try{ f(); }catch(e){} presUn.delete(u); delete presMap[u]; delete presPm[u]; } });
+  want.forEach(u=>{ if(presUn.has(u)) return;
+    presUn.set(u,db.collection('presence').doc(u).onSnapshot(d=>{ presMap[u]=presMs(d); presPm[u]=presP(d); if(typeof renderFriends==='function'&&acct) renderFriends(); },()=>{})); });
+}
+document.addEventListener('visibilitychange',()=>{ if(!db||!acct) return; if(document.hidden) presGone(); else presBeat(); });
+addEventListener('pagehide',presGone);
 const fmsg=t=>{ $('frMsg').textContent=t||''; };
 async function nameOf(uid){
   if(frNames.has(uid)) return frNames.get(uid);
@@ -3300,16 +3606,19 @@ async function nameOf(uid){
   frNames.set(uid,n); return n;
 }
 function stopSocial(){
+  presStop();
   frUnsub.forEach(f=>{ try{ f(); }catch(e){} }); frUnsub=[]; frDocs=[]; invMap={};
   $('friendsBtn').style.display='none'; $('friendsDot').hidden=true; $('inviteToast').hidden=true; renderInviteBox();
 }
 function startSocial(){
   stopSocial(); if(!db||!acct) return;
+  presStart();
   $('friendsBtn').style.display=''; $('myUid').textContent=acct.uid;
   loadGlobalLb();   // โหลดอันดับรวมใหม่เพื่อไฮไลต์แถวของเรา
   frUnsub.push(db.collection('friendships').where('users','array-contains',acct.uid).onSnapshot(async snap=>{
     frDocs=snap.docs.map(d=>{ const x=d.data(); return {id:d.id,other:(x.users||[]).find(u=>u!==acct.uid),from:x.from,status:x.status}; }).filter(f=>f.other);
     await Promise.all(frDocs.map(f=>nameOf(f.other)));
+    syncPres();
     renderFriends();
   },e=>console.warn('friends listener',e)));
   frUnsub.push(db.collection('invites').where('to','==',acct.uid).onSnapshot(snap=>{
@@ -3321,20 +3630,19 @@ function renderFriends(){
   if(!acct) return;
   const inc=frDocs.filter(f=>f.status==='pending'&&f.from!==acct.uid), out=frDocs.filter(f=>f.status==='pending'&&f.from===acct.uid), ok=frDocs.filter(f=>f.status==='ok');
   $('friendsDot').hidden=!inc.length;
-  const nm=f=>esc(frNames.get(f.other)||'?');
+  const nm=f=>esc(frNames.get(f.other)||'?')+(f.status==='ok'&&isOn(f.other)?'<span class="ondot" title="'+esc(pk({th:'ออนไลน์',en:'Online',ja:'オンライン'}))+'"></span>'+playLine(f.other):'');
   const row=(f,btns)=>'<div class="pl" data-id="'+esc(f.id)+'"><div><div class="nm">'+nm(f)+'</div></div><div class="acts">'+btns+'</div></div>';
   const box=(title,rows)=>rows.length?'<div class="plt">'+title+'</div>'+rows.join(''):'';
   $('frLists').innerHTML=
     box('คำขอเป็นเพื่อน',inc.map(f=>row(f,'<button class="chip mini" data-a="acc">ยอมรับ</button><button class="chip mini del" data-a="del">ปฏิเสธ</button>')))+
-    box('เพื่อนของคุณ',ok.map(f=>row(f,'<button class="chip mini del" data-a="rm">ลบ</button>')))+
+    box('เพื่อนของคุณ',ok.sort((a,b)=>(isOn(b.other)-isOn(a.other))).map(f=>row(f,'<button class="chip mini del" data-a="rm">ลบ</button>')))+
     box('ส่งคำขอแล้ว (รอยอมรับ)',out.map(f=>row(f,'<button class="chip mini" data-a="del">ยกเลิก</button>')))||
     '<div class="note" style="min-height:0">ยังไม่มีเพื่อน ส่ง UID ของคุณให้เพื่อน หรือวาง UID ของเพื่อนด้านบน</div>';
   renderInviteBox();
   loadFriendsLb();
 }
 const acceptFr=f=>db.collection('friendships').doc(f.id).update({status:'ok'});
-$('frAdd').onclick=async()=>{
-  const u=$('frUid').value.trim();
+async function frSend(u){
   if(!db||!acct){ fmsg('⚠ ต้องล็อกอินก่อน'); return; }
   if(!u){ fmsg('⚠ วาง UID ของเพื่อนก่อน'); return; }
   if(!/^[A-Za-z0-9_-]{6,128}$/.test(u)){ fmsg('⚠ UID ไม่ถูกต้อง'); return; }
@@ -3354,7 +3662,42 @@ $('frAdd').onclick=async()=>{
     await db.collection('friendships').doc(pair.join('_')).set({users:pair,from:acct.uid,status:'pending',ts:firebase.firestore.FieldValue.serverTimestamp()});
     $('frUid').value=''; fmsg('ส่งคำขอถึง "'+nmv+'" แล้ว');
   }catch(e){ fmsg('⚠ ทำไม่สำเร็จ ('+(e.code||e.message)+')'); }
-};
+}
+const FT=(th,en,ja)=>pk({th,en,ja});
+function frState(uid){ const f=frDocs.find(x=>x.other===uid); if(!f) return ''; return f.status==='ok'?'ok':(f.from===acct.uid?'out':'in'); }
+function frResRender(list){
+  const el=$('frRes');
+  if(!list.length){ el.innerHTML='<div class="note" style="min-height:0">'+esc(FT('ไม่พบผู้เล่นชื่อนี้','No player found','見つかりません'))+'</div>'; return; }
+  el.innerHTML=list.map(r=>{ const s=frState(r.id);
+    const b=s==='ok'?'<span class="st ok">'+esc(FT('เป็นเพื่อนแล้ว','Friends','フレンド'))+'</span>':s==='out'?'<span class="st">'+esc(FT('ส่งคำขอแล้ว','Requested','申請済み'))+'</span>':'<button class="chip mini" type="button" data-fa="'+esc(r.id)+'">'+esc(s==='in'?FT('ยอมรับ','Accept','承認'):FT('เพิ่มเพื่อน','Add','追加'))+'</button>';
+    return '<div class="pl"><div><div class="nm">'+esc(r.name)+'</div></div><div class="acts">'+b+'</div></div>'; }).join('');
+}
+let frLast=[];
+async function frSearch(){
+  const t=$('frUid').value.trim(), el=$('frRes');
+  if(!db||!acct){ fmsg('⚠ ต้องล็อกอินก่อน'); return; }
+  if(!t){ fmsg('⚠ วาง UID ของเพื่อนก่อน'); return; }
+  if(/^[A-Za-z0-9_-]{21,128}$/.test(t)){ el.innerHTML=''; return frSend(t); }
+  fmsg(''); el.innerHTML='<div class="note" style="min-height:0">'+esc(FT('กำลังค้นหา...','Searching...','検索中...'))+'</div>';
+  try{
+    const cap=t.charAt(0).toUpperCase()+t.slice(1), low=t.toLowerCase();
+    const vs=[...new Set([t,cap,low])];
+    const qs=await Promise.all(vs.map(v=>db.collection('profiles').where('name','>=',v).where('name','<=',v+'\uf8ff').limit(10).get()));
+    const seen=new Map();
+    qs.forEach(q=>q.docs.forEach(d=>{ if(d.id!==acct.uid&&!seen.has(d.id)) seen.set(d.id,{id:d.id,name:d.data().name||'?'}); }));
+    const lt=t.toLowerCase(), rk=n=>{ const l=n.toLowerCase(); return l===lt?0:1; };
+    frLast=[...seen.values()].sort((x,y)=>rk(x.name)-rk(y.name)||x.name.length-y.name.length||x.name.localeCompare(y.name)).slice(0,10); frLast.forEach(r=>frNames.set(r.id,r.name));
+    frResRender(frLast);
+  }catch(e){ el.innerHTML='<div class="note" style="min-height:0">'+esc('⚠ ('+(e.code||e.message)+')')+'</div>'; }
+}
+$('frAdd').onclick=frSearch;
+$('frUid').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); frSearch(); } };
+let frTm=0;
+$('frUid').oninput=()=>{ clearTimeout(frTm); const v=$('frUid').value.trim();
+  if(!v){ $('frRes').innerHTML=''; frLast=[]; return; }
+  if(/^[A-Za-z0-9_-]{21,128}$/.test(v)) return;   // UID: รอกดปุ่มเอง
+  frTm=setTimeout(frSearch,250); };
+$('frRes').onclick=async e=>{ const b=e.target.closest('[data-fa]'); if(!b) return; b.disabled=true; await frSend(b.dataset.fa); frResRender(frLast); };
 $('frLists').onclick=async e=>{
   const b=e.target.closest('button[data-a]'); if(!b) return;
   const f=frDocs.find(x=>x.id===b.closest('.pl').dataset.id); if(!f) return;
@@ -3366,6 +3709,8 @@ $('frLists').onclick=async e=>{
 };
 $('myUid').onclick=async()=>{ try{ await navigator.clipboard.writeText(acct.uid); fmsg('คัดลอก UID แล้ว ส่งให้เพื่อนได้เลย'); }catch(e){ fmsg('แตะค้างที่รหัสเพื่อคัดลอก'); } };
 $('friendsBtn').onclick=()=>{ fmsg(''); renderFriends(); showScreen('friendsScreen'); };
+$('presChk').checked=presOn;
+$('presChk').onchange=()=>{ presOn=$('presChk').checked; try{ localStorage.setItem('vq_pres',presOn?'1':'0'); }catch(e){} if(presOn) presBeat(); else presGone(); };
 $('frBack').onclick=()=>showScreen('profScreen');
 
 /* ----- เชิญเพื่อนในล็อบบี้ ----- */
@@ -3629,6 +3974,19 @@ const E=[
 ['มีเพลงนี้ในคลังแล้ว','This song is already in the library','この曲はすでにライブラリにあります'],
 ['แก้ไขเพลง','Edit song','曲を編集'],
 ['บันทึกการแก้ไข','Save changes','変更を保存'],
+["แสดงสถานะออนไลน์ให้เพื่อนเห็น", "Show my online status to friends", "オンライン状態をフレンドに表示"],
+["ค้นหาชื่อ หรือวาง UID ของเพื่อน", "Search name or paste friend's UID", "名前で検索、またはフレンドのUIDを貼り付け"],
+["ธีมและภาษา", "Theme & language", "テーマと言語"],
+["เลือกสีธีม โหมดสว่าง/มืด และภาษา", "Choose a theme color, light/dark mode and language", "テーマカラー、ライト/ダークモード、言語を選択"],
+["เลือกสีธีมของเว็บ โหมดสว่างหรือมืด และภาษาที่ใช้แสดง", "Pick the site theme color, light or dark mode, and display language", "サイトのテーマカラー、ライト/ダークモード、表示言語を選択します"],
+["กูมิ", "GUMI", "グミ"],
+["ลูกะ", "Luka", "ルカ"],
+["ไคโตะ", "KAITO", "カイト"],
+["รินเลน", "Rin & Len", "リン・レン"],
+["เนรุ", "Neru", "ネル"],
+["โหมด", "Mode", "モード"],
+["มิกุ", "Miku", "ミク"],
+["เทโตะ", "Teto", "テト"],
 ["ล็อบบี้", "Lobby", "ロビー"],
 ["ผู้ดูแล", "Admins", "管理者"],
 ["เจ้าของเว็บเพิ่มหรือถอดแอดมินได้ที่นี่ เฉพาะบัญชีที่สมัครเล่นเกมนี้แล้ว", "The site owner can add or remove admins here. Only accounts registered in this game can be added.", "サイトのオーナーはここで管理者を追加・解除できます。このゲームに登録済みのアカウントのみ追加できます。"],
@@ -4581,6 +4939,12 @@ window.addEventListener('vqlang',()=>{
   run(()=>{ if(typeof vqPzRender==='function') vqPzRender(); });
   run(()=>{ const s=document.querySelector('#histScreen:not(.hide)'); if(s&&typeof renderHist==='function') renderHist(); });
 });
+/* รินเลน: ปุ่มครึ่งหน้าจอซ้ายเป็นสีริน (ส้ม) ครึ่งขวาเป็นสีเลน (เหลือง) */
+(()=>{ const SEL='#hPickModal .chip.on,#histScreen .hchips .chip.on,#langSw button.on,#pfBtn.in .av,#pfLang button.on,#prSignin,#rkMode button.on,#rmVis button.on,.box button,.chip.on,.go,.hseg button.on,.nwgo,.nwopen,.nwrnk,.pill.fill,.pp.p0 .pav,.pp.p0 .ped,.prav,.rk,.stp li,.tag';
+  const run=()=>{ if(document.documentElement.getAttribute('data-char')!=='rinlen'||document.hidden) return; const vs=[...document.querySelectorAll('.screen')].find(s=>!s.classList.contains('hide')&&s.getBoundingClientRect().width>0), vr=vs?vs.getBoundingClientRect():{left:0,width:innerWidth}, mid=vr.left+vr.width/2;
+    document.querySelectorAll('.hbar').forEach(h=>{ const r=h.getBoundingClientRect(); if(r.width) h.style.setProperty('--hs',(mid-r.left)+'px'); });
+    document.querySelectorAll(SEL).forEach(e=>{ const r=e.getBoundingClientRect(); if(!r.width) return; const s=(r.left+r.right)/2<mid?'l':'r'; if(e.dataset.side!==s) e.dataset.side=s; }); };
+  setInterval(run,250); addEventListener('resize',run); document.addEventListener('click',()=>setTimeout(run,60)); })();
 initFirebase();
 </script>
 </body>
