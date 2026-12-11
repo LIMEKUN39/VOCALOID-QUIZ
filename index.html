@@ -1779,19 +1779,67 @@ function loadClip(){
   player.loadVideoById({videoId:ytId(s.useAlt?s.alt:s.url), startSeconds:s.start});
   player.setVolume(100);
 }
-function pause(){ if(ready) try{player.pauseVideo();}catch(e){} }
+function pause(){ try{pvAudio.pause();}catch(e){} if(ready) try{player.pauseVideo();}catch(e){} }
+/* ===== เสียงตัวอย่าง (iTunes Search API, ประเทศ JP) — เก็บเฉพาะลิงก์ไว้ในหน่วยความจำ ไม่ดาวน์โหลดไฟล์ ===== */
+const pvAudio=new Audio(); pvAudio.preload='auto'; pvAudio.setAttribute('playsinline','');
+const pvCache=new Map();
+const pvNorm=t=>String(t||'').normalize('NFKC').toLowerCase().replace(/[^0-9a-z\u3040-\u30ff\u3400-\u9fff]+/g,'');
+function pvJsonp(url,ms){ return new Promise(res=>{
+  const cb='pvcb'+Math.random().toString(36).slice(2), sc=document.createElement('script'); let done=false;
+  const fin=v=>{ if(done) return; done=true; try{ delete window[cb]; }catch(e){ window[cb]=null; } sc.remove(); res(v); };
+  window[cb]=d=>fin(d); sc.onerror=()=>fin(null); setTimeout(()=>fin(null),ms||4500);
+  sc.src=url+'&callback='+cb; document.head.appendChild(sc); }); }
+async function pvFind(s){
+  const title=pvNorm(s.title); if(title.length<2) return '';
+  const who=[pvNorm(s.composer),pvNorm(s.vocal)].filter(x=>x.length>=2);
+  const q=encodeURIComponent((s.title+' '+(s.composer||'')).trim());
+  const d=await pvJsonp('https://itunes.apple.com/search?term='+q+'&country=JP&media=music&entity=song&limit=10',4500);
+  if(!d||!d.results) return '';
+  for(const r of d.results){
+    if(!r.previewUrl) continue;
+    const tn=pvNorm(r.trackName); if(!tn) continue;
+    const tOk=tn===title||(title.length>=4&&tn.includes(title));
+    if(!tOk) continue;
+    const hay=pvNorm(r.artistName+' '+r.collectionName+' '+r.trackName);
+    if(who.length?who.some(w=>hay.includes(w)):tn===title) return r.previewUrl;
+  }
+  return '';
+}
+function pvPrep(s){
+  if(!s||s._pv!==undefined||s._pvp) return;
+  const key=pvNorm(s.title)+'|'+pvNorm(s.composer);
+  if(pvCache.has(key)){ s._pv=pvCache.get(key)||false; return; }
+  s._pvp=pvFind(s).then(u=>{ pvCache.set(key,u); s._pv=u||false; }).catch(()=>{ s._pv=false; });
+}
+function listenClip(){
+  const s=order[idx];
+  if(!s._pv){ loadClip(); return; }
+  pvAudio.onloadedmetadata=()=>{ const d=pvAudio.duration||30; const off=d>CLIP_SECONDS+1?Math.random()*(d-CLIP_SECONDS-1):0; try{ pvAudio.currentTime=off; }catch(e){} };
+  pvAudio.onerror=()=>{ if(order[idx]===s&&phase==='playing'){ s._pv=false; if(ready) loadClip(); } };
+  pvAudio.src=s._pv; pvAudio.volume=1;
+  const pr=pvAudio.play(); if(pr&&pr.catch) pr.catch(()=>{ $('hint').textContent='แตะที่กรอบเพื่อเปิดเสียง'; });
+}
 function clearTimers(){ clearInterval(tick); clearInterval(revTick); tick=revTick=null; }
 
 /* เริ่มฟัง (ฟังได้ครั้งเดียว) */
 function startListen(auto){
-  if(online&&!auto){ if(phase==='playing'&&ready) try{player.playVideo();}catch(e){} return; }
+  const s=order[idx];
+  if(s&&s._pv===undefined&&phase==='idle'&&!(online&&!auto)){
+    pvPrep(s); s._pvW=s._pvW||Date.now();
+    if(Date.now()-s._pvW<2500){ $('hint').textContent='กำลังเตรียมเสียง...'; setTimeout(()=>startListen(auto),250); return; }
+    s._pv=false;
+  }
+  return startListen0(auto);
+}
+function startListen0(auto){
+  if(online&&!auto){ if(phase==='playing'){ if(order[idx]&&order[idx]._pv){ try{pvAudio.play();}catch(e){} } else if(ready) try{player.playVideo();}catch(e){} } return; }
   if(phase!=='idle') return;
-  if(!ready){ $('hint').textContent="กำลังโหลดตัวเล่น... ลองอีกครั้งในอีกสักครู่"; if(online) setTimeout(()=>{ if(online&&phase==='idle') startListen(true); },500); return; }
-  phase='playing'; loadClip();
+  if(!ready&&!(order[idx]&&order[idx]._pv)){ $('hint').textContent="กำลังโหลดตัวเล่น... ลองอีกครั้งในอีกสักครู่"; if(online) setTimeout(()=>{ if(online&&phase==='idle') startListen(true); },500); return; }
+  phase='playing'; listenClip();
   $('opts').classList.remove('wait');
   document.querySelectorAll('.opt').forEach(b=>b.disabled=false);
   $('hint').textContent="เลือกคำตอบได้เลย";
-  $('big').className=""; $('small').textContent="กำลังเล่น..."+(online?" (ไม่ได้ยินเสียง? แตะที่กรอบ)":"");
+  $('big').className=""; $('small').textContent="กำลังเล่น..."+(online?" (ไม่ได้ยินเสียง? แตะที่กรอบ)":"")+(order[idx]._pv?" · เสียงตัวอย่างจาก iTunes":"");
   let t0=Date.now();
   const loop=()=>{
     const el=(Date.now()-t0)/1000;
@@ -1875,6 +1923,7 @@ function showQuestion(){
   $('skipBtn').style.display="none"; $('skipBtn').disabled=false;
   $('big').className="icon"; $('big').textContent="▶"; $('small').textContent="แตะเพื่อเริ่มฟัง ("+CLIP_SECONDS+" วินาที ฟังได้ครั้งเดียว)";
   const s=order[idx];
+  pvPrep(s); if(order[idx+1]) setTimeout(()=>pvPrep(order[idx+1]),1500);
   $('qNo').textContent=idx+1; $('qFill').style.width=((idx+1)/order.length*100)+'%'; $('qTotal').textContent=order.length; $('score').textContent=score;
   $('hint').textContent=online?"เตรียมพร้อม! เพลงจะเริ่มพร้อมกันทุกคน":"กดที่กรอบเพื่อเริ่มฟังก่อนตอบ";
   $('opts').innerHTML=""; $('opts').classList.add('wait');
