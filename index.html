@@ -202,6 +202,12 @@ button{-webkit-tap-highlight-color:transparent}
 .frres{margin-top:12px}.frres:empty{display:none}.frres .pl .st{white-space:nowrap}
 .plst{display:block;margin-top:2px;font-size:.78rem;font-weight:600;color:var(--teal-d)}
 .ondot{display:inline-block;width:10px;height:10px;margin-left:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.22);vertical-align:middle}
+.pvl{font-size:.78rem;color:var(--mute);margin-top:6px}.pvl:empty{display:none}.pvl a{color:var(--teal-d);font-weight:700}
+html:not(#z) .go.alt{background:var(--surf);background-image:none;color:var(--teal-d);border-color:var(--teal-d);box-shadow:0 4px 0 var(--mint2);text-shadow:none}
+html:not(#z) .go.alt:hover{background:var(--mint)}
+html:not(#z) .go.alt:active{box-shadow:0 1px 0 var(--mint2)}
+html:not(#z) .go.alt small{color:var(--mute);opacity:1}
+#loginGoogle{display:flex;align-items:center;justify-content:center;gap:12px}#loginGoogle .gico{flex:none;width:22px;height:22px}
 .plt{margin-bottom:8px;font:600 .9rem var(--disp);color:var(--mute)}
 .pl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;border:2px solid var(--line);border-radius:12px;background:var(--surf);font-size:.92rem}
 .pl.me{border-color:var(--teal-d);background:var(--mint)}
@@ -322,7 +328,7 @@ button{-webkit-tap-highlight-color:transparent}
 .wall[hidden]{display:none}
 .wallin{display:flex;flex-direction:column;gap:20px;transform:skewX(-8deg)}
 .mtrack{display:flex;width:max-content;animation:mq var(--d,40s) linear infinite}
-.mtrack img{display:block;flex:none;width:var(--tw);aspect-ratio:16/9;object-fit:cover;margin-right:var(--g);border:2px solid var(--teal-d);border-radius:10px;background:var(--mint2);box-shadow:3px 3px 0 var(--mint2);user-select:none}
+.mtrack img{cursor:pointer;display:block;flex:none;width:var(--tw);aspect-ratio:16/9;object-fit:cover;margin-right:var(--g);border:2px solid var(--teal-d);border-radius:10px;background:var(--mint2);box-shadow:3px 3px 0 var(--mint2);user-select:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(max-width:899px){.wall{--tw:clamp(160px,38vw,260px)}}
 @media(max-width:560px){.wall{--g:12px}.wallin{gap:14px}}
@@ -1291,11 +1297,11 @@ body.ingame #inviteToast{display:none}
 <div id="inviteToast" role="alert" hidden><div class="t" id="invText"></div><button class="go" id="invJoin" type="button" style="width:auto;min-height:40px;padding:6px 18px">เข้าร่วม</button><button class="chip mini" id="invNo" type="button" aria-label="ปิด">✕</button><div class="note" id="invNote" style="flex:1 1 100%;min-height:0;margin:0"></div></div>
 <div id="langSw" role="group" aria-label="Language"><button data-l="th" type="button">ไทย</button><button data-l="en" type="button">EN</button><button data-l="ja" type="button">日本語</button></div>
 <div id="playModal" role="dialog" aria-modal="true" aria-labelledby="pmT" hidden><div class="pmc"><button type="button" class="pmx" id="pmX" aria-label="ปิด">✕</button><h2 id="pmT">เลือกโหมดการเล่น</h2><div class="menu">
-      <button class="go" id="goBtn"><span>เล่นคนเดียว<small>ตั้งจำนวนข้อและเวลาเองได้</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="go alt" id="onlineBtn"><span>เล่นหลายคน<small>สร้างห้องได้สูงสุด 8 คน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="go alt" id="chBtn"><span>ชาเลนจ์<small>ท้าทายตัวเอง มีอันดับ</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div><div class="menu" id="chMenu" style="display:none"><div class="chh">เลือกชาเลนจ์</div>
-      <button class="go alt" id="dailyBtn"><span>ชาเลนจ์ 50 เพลง<small>เล่นได้วันละครั้ง อันดับรีเซ็ตทุกวัน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="go alt" id="goBtn"><span>เล่นคนเดียว<small>ผู้เล่น 1 คน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="go alt" id="onlineBtn"><span>เล่นหลายคน<small>ผู้เล่น 2–8 คน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="go alt" id="chBtn"><span>ชาเลน</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div><div class="menu" id="chMenu" style="display:none"><div class="chh">เลือกชาเลน</div>
+      <button class="go alt" id="dailyBtn"><span>ชาเลน 50 เพลง<small>เล่นได้วันละครั้ง อันดับรีเซ็ตทุกวัน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="go alt chbk" id="chBack" style="min-height:48px"><span>ย้อนกลับ</span></button>
     </div></div></div>
 <div id="joinModal" role="dialog" aria-modal="true" aria-labelledby="jmT" hidden><div class="pmc"><button type="button" class="pmx" id="jmX" aria-label="ปิด">✕</button><h2 id="jmT">เข้าห้องด้วยรหัส</h2>
@@ -1394,7 +1400,7 @@ body.ingame #inviteToast{display:none}
 </div></div>
 <div class="screen hide" id="rankScreen"><div class="page wide">
   <aside class="side"><h2>อันดับ</h2></aside>
-  <div class="panel"><div class="rkmode" id="rkMode"><button type="button" data-m="rounds" class="on">เพลงที่เล่น</button><button type="button" data-m="totalScore">คะแนน</button><button type="button" data-m="daily">ชาเลนจ์ 50 เพลง</button></div><div class="rkday" id="rkDayNote"></div><div class="rkgrid">
+  <div class="panel"><div class="rkmode" id="rkMode"><button type="button" data-m="rounds" class="on">เพลงที่เล่น</button><button type="button" data-m="totalScore">คะแนน</button><button type="button" data-m="daily">ชาเลน 50 เพลง</button></div><div class="rkday" id="rkDayNote"></div><div class="rkgrid">
     <section><h3 class="rkh">อันดับรวม</h3><div class="rkbox"><div class="rkcols"><span>อันดับ</span><span>ชื่อ</span><span><b class="mR">เพลงที่เล่น</b><b class="mS">คะแนน</b></span></div><div class="rklist" id="rkAll">กำลังโหลด...</div><div class="rkme" id="rkAllMe"></div></div></section>
     <section><h3 class="rkh">อันดับเพื่อน</h3><div class="rkbox"><div class="rkcols"><span>อันดับ</span><span>ชื่อ</span><span><b class="mR">เพลงที่เล่น</b><b class="mS">คะแนน</b></span></div><div class="rklist" id="rkFr">กำลังโหลด...</div><div class="rkme" id="rkFrMe"></div></div></section>
   </div></div>
@@ -1602,7 +1608,7 @@ body.ingame #inviteToast{display:none}
     <div class="chips seg" id="loginTabs"><button type="button" class="chip on" data-m="in">เข้าสู่ระบบ</button><button type="button" class="chip" data-m="up">สมัครสมาชิก</button></div>
     <form id="loginForm" style="margin-top:20px" novalidate>
       <label class="fl" for="loginEmail">อีเมล</label>
-      <input class="tin" id="loginEmail" type="email" autocomplete="email" inputmode="email">
+      <input class="tin" id="loginEmail" type="email" autocomplete="email" inputmode="email" placeholder="กรอกอีเมลของคุณ">
       <div id="loginNameBox" style="display:none"><label class="fl" for="loginName">ชื่อที่แสดงในเกม</label><input class="tin" id="loginName" maxlength="20" autocomplete="nickname" placeholder="ไม่เกิน 20 ตัวอักษร" disabled></div>
       <label class="fl" for="loginPass">รหัสผ่าน</label>
       <input class="tin" id="loginPass" type="password" autocomplete="current-password" placeholder="อย่างน้อย 8 ตัวอักษร">
@@ -1611,7 +1617,7 @@ body.ingame #inviteToast{display:none}
       <button class="chip quiet" id="loginForgot" type="button" style="padding-left:0">ลืมรหัสผ่าน?</button>
     </form>
     <div class="or">หรือ</div>
-    <button class="go alt" id="loginGoogle" type="button">ดำเนินการต่อด้วย Google</button>
+    <button class="go alt" id="loginGoogle" type="button"><svg class="gico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>ดำเนินการต่อด้วย Google</span></button>
   </div>
 </div></div>
 <div class="screen hide" id="verifyScreen"><div class="page libpage">
@@ -1628,7 +1634,7 @@ body.ingame #inviteToast{display:none}
   <aside class="side"><button class="back" id="fpBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ลืมรหัสผ่าน</h2></aside>
   <div class="panel">
     <label class="fl" for="fpEmail">อีเมล</label>
-    <input class="tin" id="fpEmail" type="email" autocomplete="email" inputmode="email">
+    <input class="tin" id="fpEmail" type="email" autocomplete="email" inputmode="email" placeholder="กรอกอีเมลของคุณ">
     <button class="go" id="fpSend" type="button" style="margin-top:6px">ส่งลิงก์ตั้งรหัสผ่านใหม่</button>
     <div class="note" id="fpMsg" style="margin:12px 0 0;min-height:1.4em;font-weight:500"></div>
   </div>
@@ -1696,6 +1702,7 @@ body.ingame #inviteToast{display:none}
     <div class="progress" id="bar"></div>
   </div>
   <div class="hint" id="hint" aria-live="polite"></div>
+  <div class="pvl" id="pvLink"></div>
   <div class="opts" id="opts"></div>
   </div>
   <aside class="info empty" id="info"><div class="ph"><i class="t"></i><i class="l"></i><i class="v"></i><i class="l"></i><i class="v"></i><i class="l"></i><i class="v"></i><i class="l"></i><i class="v"></i></div><div class="phc">ข้อมูลเพลงจะแสดงที่นี่หลังตอบ</div></aside>
@@ -1790,26 +1797,26 @@ function pvJsonp(url,ms){ return new Promise(res=>{
   window[cb]=d=>fin(d); sc.onerror=()=>fin(null); setTimeout(()=>fin(null),ms||4500);
   sc.src=url+'&callback='+cb; document.head.appendChild(sc); }); }
 async function pvFind(s){
-  const title=pvNorm(s.title); if(title.length<2) return '';
+  const title=pvNorm(s.title); if(title.length<2) return null;
   const who=[pvNorm(s.composer),pvNorm(s.vocal)].filter(x=>x.length>=2);
   const q=encodeURIComponent((s.title+' '+(s.composer||'')).trim());
   const d=await pvJsonp('https://itunes.apple.com/search?term='+q+'&country=JP&media=music&entity=song&limit=10',4500);
-  if(!d||!d.results) return '';
+  if(!d||!d.results) return null;
   for(const r of d.results){
     if(!r.previewUrl) continue;
     const tn=pvNorm(r.trackName); if(!tn) continue;
     const tOk=tn===title||(title.length>=4&&tn.includes(title));
     if(!tOk) continue;
     const hay=pvNorm(r.artistName+' '+r.collectionName+' '+r.trackName);
-    if(who.length?who.some(w=>hay.includes(w)):tn===title) return r.previewUrl;
+    if(who.length&&who.some(w=>hay.includes(w))) return {u:r.previewUrl,l:r.trackViewUrl||''};
   }
-  return '';
+  return null;
 }
 function pvPrep(s){
   if(!s||s._pv!==undefined||s._pvp) return;
   const key=pvNorm(s.title)+'|'+pvNorm(s.composer);
-  if(pvCache.has(key)){ s._pv=pvCache.get(key)||false; return; }
-  s._pvp=pvFind(s).then(u=>{ pvCache.set(key,u); s._pv=u||false; }).catch(()=>{ s._pv=false; });
+  if(pvCache.has(key)){ const c=pvCache.get(key); s._pv=c?c.u:false; s._pvl=c?c.l:''; return; }
+  s._pvp=pvFind(s).then(c=>{ pvCache.set(key,c); s._pv=c?c.u:false; s._pvl=c?c.l:''; }).catch(()=>{ s._pv=false; });
 }
 function listenClip(){
   const s=order[idx];
@@ -1839,7 +1846,7 @@ function startListen0(auto){
   $('opts').classList.remove('wait');
   document.querySelectorAll('.opt').forEach(b=>b.disabled=false);
   $('hint').textContent="เลือกคำตอบได้เลย";
-  $('big').className=""; $('small').textContent="กำลังเล่น..."+(online?" (ไม่ได้ยินเสียง? แตะที่กรอบ)":"")+(order[idx]._pv?" · เสียงตัวอย่างจาก iTunes":"");
+  $('big').className=""; $('small').textContent="กำลังเล่น..."+(online?" (ไม่ได้ยินเสียง? แตะที่กรอบ)":"")+(order[idx]._pv?" · Preview provided courtesy of iTunes":"");
   let t0=Date.now();
   const loop=()=>{
     const el=(Date.now()-t0)/1000;
@@ -1918,7 +1925,7 @@ function showQuestion(){
   if(idx===0){ roundLog=[]; rpFlag={}; }
   resetInfo(); getInfo(order[idx]);
   if(online){ online.picked=false; online.myChoice=null; online.rev=false; online.qAt=Date.now(); }
-  clearTimers(); pause(); phase='idle';
+  clearTimers(); pause(); phase='idle'; $('pvLink').innerHTML='';
   $('cover').classList.remove('off','warn'); $('bar').classList.remove('warn'); $('bar').style.width="0";
   $('skipBtn').style.display="none"; $('skipBtn').disabled=false;
   $('big').className="icon"; $('big').textContent="▶"; $('small').textContent="แตะเพื่อเริ่มฟัง ("+CLIP_SECONDS+" วินาที ฟังได้ครั้งเดียว)";
@@ -1954,6 +1961,7 @@ function answer(btn,choice){
 
 /* เฉลย: เล่นช่วงที่ทายซ้ำอีกรอบให้ครบ มีปุ่มข้ามทางขวา */
 function reveal(){
+  { const s=order[idx], el=$('pvLink'); el.innerHTML=(s&&s._pv&&s._pvl)?'<a href="'+esc(s._pvl)+'" target="_blank" rel="noopener">Download on iTunes</a> · Preview provided courtesy of iTunes':''; }
   $('cover').classList.add('off'); $('cover').classList.remove('warn'); $('bar').classList.remove('warn'); $('bar').style.width="0";
   if(!ready) return;
   loadClip();
@@ -2521,18 +2529,18 @@ async function dailyFinish(r){
   const dd=daily; daily=null; if(!dd||!db||!acct) return;
   try{
     await dayCol().doc(acct.uid).update({score:r.score,correct:r.correct,done:true,fin:firebase.firestore.FieldValue.serverTimestamp()});
-    $('finalSub').textContent+=' · '+pk({th:'บันทึกอันดับชาเลนจ์แล้ว',en:'Challenge score saved',ja:'チャレンジの記録を保存しました'});
-  }catch(e){ console.warn('daily save failed',e); $('finalSub').textContent+=' · '+pk({th:'บันทึกอันดับชาเลนจ์ไม่ได้',en:'Could not save challenge score',ja:'記録を保存できませんでした'}); }
+    $('finalSub').textContent+=' · '+pk({th:'บันทึกอันดับชาเลนแล้ว',en:'Challenge score saved',ja:'チャレンジの記録を保存しました'});
+  }catch(e){ console.warn('daily save failed',e); $('finalSub').textContent+=' · '+pk({th:'บันทึกอันดับชาเลนไม่ได้',en:'Could not save challenge score',ja:'記録を保存できませんでした'}); }
 }
 { const m1=$('playModal').querySelector('.menu'), m2=$('chMenu'), show=c=>{ m1.style.display=c?'none':''; m2.style.display=c?'flex':'none'; };
   $('chBtn').onclick=()=>show(true); $('chBack').onclick=()=>show(false); $('playMain').addEventListener('click',()=>show(false)); }
 $('dailyBtn').addEventListener('click',async()=>{
   $('playModal').hidden=true;
-  if(!acct){ alert(pk({th:'ต้องล็อกอินก่อนถึงเล่นชาเลนจ์ได้',en:'Please sign in to play the challenge',ja:'チャレンジにはログインが必要です'})); openLogin(); return; }
+  if(!acct){ alert(pk({th:'ต้องล็อกอินก่อนถึงเล่นชาเลนได้',en:'Please sign in to play the challenge',ja:'チャレンジにはログインが必要です'})); openLogin(); return; }
   if(!await dbReady()) return;
   try{
     const ref=dayCol().doc(acct.uid), s=await ref.get();
-    if(s.exists){ const x=s.data(); alert(pk({th:'วันนี้คุณเล่นชาเลนจ์ไปแล้ว'+(x.done?' (ได้ '+x.score+' คะแนน)':'')+' กลับมาเล่นใหม่ได้พรุ่งนี้',en:'You already played today'+(x.done?' ('+x.score+' pts)':'')+'. Come back tomorrow!',ja:'今日はすでにプレイ済みです'+(x.done?'（'+x.score+'点）':'')+'。また明日！'}));
+    if(s.exists){ const x=s.data(); alert(pk({th:'วันนี้คุณเล่นชาเลนไปแล้ว'+(x.done?' (ได้ '+x.score+' คะแนน)':'')+' กลับมาเล่นใหม่ได้พรุ่งนี้',en:'You already played today'+(x.done?' ('+x.score+' pts)':'')+'. Come back tomorrow!',ja:'今日はすでにプレイ済みです'+(x.done?'（'+x.score+'点）':'')+'。また明日！'}));
       RKM='daily'; $('rkMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m==='daily')); $('rankScreen').classList.add('rkS'); dayNote(); $('rkAll').dataset.ok=''; showScreen('rankScreen'); return; }
     let pool=[]; try{ const q=await db.collection('songs').get(); pool=q.docs.map(d=>({id:d.id,...d.data()})).filter(s=>!s.off); }catch(e){ pool=[]; }
     if(!pool.length) pool=BUILTIN.slice();
@@ -2542,10 +2550,10 @@ $('dailyBtn').addEventListener('click',async()=>{
     for(let i=pool.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
     const dOrder=pool.slice(0,50), n=dOrder.length;
     if(n<1){ alert(pk({th:'ยังไม่มีเพลงในคลัง',en:'No songs in the library yet',ja:'ライブラリに曲がありません'})); return; }
-    if(!confirm(pk({th:'ชาเลนจ์ '+n+' เพลง เล่นได้วันละครั้งเท่านั้น เริ่มแล้วจะนับว่าเล่นแล้วแม้ออกกลางคัน เริ่มเลยไหม?',en:n+'-song challenge: one try per day. Leaving midway still counts. Start?',ja:n+'曲チャレンジは1日1回。途中で抜けても1回に数えます。始めますか？'}))) return;
+    if(!confirm(pk({th:'ชาเลน '+n+' เพลง เล่นได้วันละครั้งเท่านั้น เริ่มแล้วจะนับว่าเล่นแล้วแม้ออกกลางคัน เริ่มเลยไหม?',en:n+'-song challenge: one try per day. Leaving midway still counts. Start?',ja:n+'曲チャレンジは1日1回。途中で抜けても1回に数えます。始めますか？'}))) return;
     await ref.set({name:((profile&&profile.name)||'ผู้เล่น').slice(0,40),score:0,correct:0,rounds:n,done:false,ts:firebase.firestore.FieldValue.serverTimestamp()});
     CLIP_SECONDS=15; GRACE_SECONDS=3; lastN=n; showScreen(null); start(n,{key:dayKey(),order:dOrder});
-  }catch(e){ console.warn(e); alert(pk({th:'เริ่มชาเลนจ์ไม่ได้ (ต้องยืนยันอีเมลก่อน หรือลองใหม่)',en:'Could not start the challenge (verify your email, or try again)',ja:'開始できませんでした（メール確認または再試行）'})); }
+  }catch(e){ console.warn(e); alert(pk({th:'เริ่มชาเลนไม่ได้ (ต้องยืนยันอีเมลก่อน หรือลองใหม่)',en:'Could not start the challenge (verify your email, or try again)',ja:'開始できませんでした（メール確認または再試行）'})); }
 });
 async function saveResult(r){
   if(daily&&r.mode==='solo') return dailyFinish(r);
@@ -2653,18 +2661,19 @@ async function buildWall(){
   const secPerTile=[7.5,6,8.5];
   wall.innerHTML='<div class="wallin">'+rows.map((r,i)=>{
     let list=r.slice(0,12); while(list.length<7) list=list.concat(r.slice(0,12));
-    const tiles=list.map(s=>s?'<img src="'+s+'" alt="" draggable="false">':'<i class="blk"></i>').join('');
+    const tiles=list.map(s=>s?'<img src="'+s.src+'" data-k="'+esc(s.k)+'" alt="" draggable="false">':'<i class="blk"></i>').join('');
     return '<div class="mtrack" style="--d:'+(list.length*secPerTile[i])+'s;animation-delay:-'+(i*3.7)+'s;animation-direction:'+(i===1?'reverse':'normal')+'">'+tiles+tiles+'</div>';
   }).join('')+'</div>';
   wall.hidden=false;
   requestAnimationFrame(()=>wall.classList.add('on'));
   };
   if(wall.hidden) paint(new Array(21).fill(''));   // ระหว่างรอโหลด: กรอบว่างขยับไปก่อน
-  const srcs=(await Promise.all(shuffle(SONGS).slice(0,36).map(thumbFor))).filter(Boolean);
+  const srcs=(await Promise.all(shuffle(SONGS).slice(0,36).map(async s=>{ const src=await thumbFor(s); return src?{src,k:songKey(s)}:null; }))).filter(Boolean);
   if(wallKey!==key) return;
   if(srcs.length<3){ wallKey=''; return; }     // โหลดปกไม่ได้: คงกรอบว่างไว้ ลองใหม่ตอนกลับหน้าแรก
   paint(srcs);
 }
+$('wall').onclick=e=>{ const im=e.target.closest('img[data-k]'); if(im) openSong(im.dataset.k); };
 { const _ss=showScreen; showScreen=function(id){ _ss(id); if(id==='startScreen') buildWall(); }; }
 buildWall();
 
@@ -3201,7 +3210,7 @@ async function pinMe(el,rows,full){
 let rkBusy=false, frBusy=false, frAgain=false, RKM='rounds';
 const dayKey=()=>{ const d=new Date(Date.now()+7*3600*1000); return String(d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate()); };
 const dayCol=()=>db.collection('daily').doc(dayKey()).collection('entries');
-const dayNote=()=>{ $('rkDayNote').textContent=RKM==='daily'?pk({th:'ชาเลนจ์ 50 เพลง · เล่นได้วันละครั้ง · รีเซ็ตทุกวัน 00:00 น. (เวลาไทย)',en:'50-song challenge · once a day · resets daily at 00:00 (Thai time)',ja:'50曲チャレンジ・1日1回・毎日0:00（タイ時間）にリセット'}):''; };
+const dayNote=()=>{ $('rkDayNote').textContent=RKM==='daily'?pk({th:'ชาเลน 50 เพลง · เล่นได้วันละครั้ง · รีเซ็ตทุกวัน 00:00 น. (เวลาไทย)',en:'50-song challenge · once a day · resets daily at 00:00 (Thai time)',ja:'50曲チャレンジ・1日1回・毎日0:00（タイ時間）にリセット'}):''; };
 const dayRow=d=>{ const x=d.data(); return {id:d.id,x:{...x,daily:x.score||0},done:x.done}; };
 async function loadGlobalLb(){
   if(!FB_ON||!rankOpen()||rkBusy) return;
@@ -4035,6 +4044,9 @@ const E=[
 ['มีเพลงนี้ในคลังแล้ว','This song is already in the library','この曲はすでにライブラリにあります'],
 ['แก้ไขเพลง','Edit song','曲を編集'],
 ['บันทึกการแก้ไข','Save changes','変更を保存'],
+["กรอกอีเมลของคุณ", "Enter your email", "メールアドレスを入力"],
+["ผู้เล่น 1 คน", "1 player", "1人"],
+["ผู้เล่น 2–8 คน", "2–8 players", "2〜8人"],
 ["UI", "UI", "UI"],
 ["แสดงสถานะออนไลน์ให้เพื่อนเห็น", "Show my online status to friends", "オンライン状態をフレンドに表示"],
 ["ค้นหาชื่อ หรือวาง UID ของเพื่อน", "Search name or paste friend's UID", "名前で検索、またはフレンドのUIDを貼り付け"],
@@ -4080,9 +4092,9 @@ const E=[
 ["คัดลอกรายการคลัง", "Copy library list", "ライブラリ一覧をコピー"],
 ["รหัส | ชื่อ | โปรแกรม | โปรแกรมอื่น (คั่นด้วย ,) | ประวัติไทย | ประวัติอังกฤษ | ประวัติญี่ปุ่น | ชื่อแหล่งข้อมูล | ลิงก์แหล่งข้อมูล\nตัวอย่าง: ia | IA | vocaloid | | ข้อความไทย... | English text... | 日本語... | Wikipedia | https://en.wikipedia.org/wiki/IA_(software)\n1 ตัวต่อ 1 บรรทัด (ห้ามขึ้นบรรทัดใหม่กลางข้อความ) ช่องที่ 5 เป็นต้นไปเว้นว่างได้บางส่วน", "ID | Name | Program | Other programs (comma-separated) | Thai history | English history | Japanese history | Source name | Source link\nExample: ia | IA | vocaloid | | Thai text... | English text... | 日本語... | Wikipedia | https://en.wikipedia.org/wiki/IA_(software)\nOne character per line (no line breaks inside text). From column 5 on, some fields may be left empty", "ID | 名前 | プログラム | 他のプログラム（カンマ区切り） | タイ語の履歴 | 英語の履歴 | 日本語の履歴 | 出典名 | 出典リンク\n例: ia | IA | vocaloid | | ข้อความไทย... | English text... | 日本語... | Wikipedia | https://en.wikipedia.org/wiki/IA_(software)\n1キャラ1行（本文中の改行不可）。5列目以降は一部空欄可"],
 ["ชื่อเพลง | ลิงก์ YouTube | เวลาเริ่ม | ลิงก์สำรอง | เสียงร้อง | ผู้แต่ง | Arrangement | วันที่\n1 เพลงต่อ 1 บรรทัด (ช่องที่ 3 เป็นต้นไปเว้นว่างได้)", "Title | YouTube link | Start time | Backup link | Vocals | Composer | Arrangement | Date\nOne song per line (from column 3 on, fields may be left empty)", "曲名 | YouTubeリンク | 開始時間 | 予備リンク | ボーカル | 作曲者 | Arrangement | 日付\n1曲1行（3列目以降は空欄可）"],
-["ชาเลนจ์", "Challenges", "チャレンジ"],
+["ชาเลน", "Challenges", "チャレンジ"],
 ["ท้าทายตัวเอง มีอันดับ", "Test yourself · ranked", "腕試し・ランキングあり"],
-["เลือกชาเลนจ์", "Choose a challenge", "チャレンジを選択"],
+["เลือกชาเลน", "Choose a challenge", "チャレンジを選択"],
 ["ย้อนกลับ", "Back", "戻る"],
 ["โฮสต์หลุด กำลังสลับโฮสต์...", "Host disconnected. Switching host...", "ホストが切断されました。ホストを切り替えています..."],
 ["⏳ กำลังเชื่อมต่อใหม่", "⏳ Reconnecting", "⏳ 再接続中"],
@@ -4097,7 +4109,7 @@ const E=[
 ["วันนี้", "Today", "今日"],
 ["โหลดเพิ่ม", "Load more", "もっと見る"],
 ["ข้อมูลจาก VocaDB · วันที่คือวันที่เพลงถูกเผยแพร่ครั้งแรก", "Data from VocaDB · the date is when the song was first published", "データ提供: VocaDB ・ 日付は曲が最初に公開された日"],
-["ชาเลนจ์ 50 เพลง", "50-song challenge", "50曲チャレンジ"],
+["ชาเลน 50 เพลง", "50-song challenge", "50曲チャレンジ"],
 ["เล่นได้วันละครั้ง อันดับรีเซ็ตทุกวัน", "Once a day, ranking resets daily", "1日1回・ランキングは毎日リセット"],
 ["เพลงที่เล่น", "Songs played", "プレイ曲数"],
 ["กลับไปหน้าเข้าสู่ระบบ", "Back to sign in", "ログインに戻る"],
