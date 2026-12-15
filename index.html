@@ -1393,6 +1393,8 @@ body.ingame #inviteToast{display:none}
   </div></div></div>
 <div class="screen hide" id="hmScreen"><div class="page wide">
   <aside class="side"><button class="back" id="hmBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>จัดการประวัติ</h2>
+    <button class="go alt" id="hmCopyBtn" type="button" style="max-width:300px;margin-bottom:10px">คัดลอกข้อมูลประวัติทั้งหมด</button>
+    <div class="hmmsg" id="hmCopyMsg"></div>
     <details class="admbulk hmbulk"><summary>นำเข้าประวัติคลังเสียงหลายตัวจากข้อความ</summary>
       <textarea id="hmBulkTx" rows="8" spellcheck="false" placeholder="รหัส | ชื่อ | โปรแกรม | โปรแกรมอื่น (คั่นด้วย ,) | ประวัติไทย | ประวัติอังกฤษ | ประวัติญี่ปุ่น | ชื่อแหล่งข้อมูล | ลิงก์แหล่งข้อมูล&#10;ตัวอย่าง: ia | IA | vocaloid | | ข้อความไทย... | English text... | 日本語... | Wikipedia | https://en.wikipedia.org/wiki/IA_(software)&#10;1 ตัวต่อ 1 บรรทัด (ห้ามขึ้นบรรทัดใหม่กลางข้อความ) ช่องที่ 5 เป็นต้นไปเว้นว่างได้บางส่วน"></textarea>
       <button class="go alt" id="hmBulkBtn" type="button" style="max-width:300px">นำเข้า</button>
@@ -1506,7 +1508,9 @@ body.ingame #inviteToast{display:none}
       <div class="hxg" data-t="หมายเหตุท้ายหน้า (日本語)"><div class="xe"><label class="fl" for="hxNoteJa">หมายเหตุท้ายหน้า (日本語) (ไม่บังคับ)</label><textarea id="hxNoteJa"></textarea></div></div>
       <div class="hxg" data-t="แหล่งข้อมูล"><label class="fl" for="hxSrc">แหล่งข้อมูล (บรรทัดละ 1 แหล่ง: ชื่อ | ลิงก์ https://...)</label><textarea id="hxSrc" rows="5"></textarea></div>
       <div class="hxg" data-t="รูปภาพ"><label class="fl" for="hxImg">รูปฝั่งซ้าย (ลิงก์หรือ path เช่น img/miku.png ใส่เฉพาะรูปที่มีสิทธิ์ใช้)</label><input id="hxImg" type="text" autocomplete="off">
-        <label class="fl" for="hxImgC">เครดิตรูป (ไม่บังคับ)</label><input id="hxImgC" type="text" autocomplete="off"></div>
+        <label class="fl" for="hxImgC">เครดิตรูป – English (ไม่บังคับ ถ้าไม่กรอกภาษาอื่น จะใช้ข้อความนี้ทุกภาษา)</label><input id="hxImgC" type="text" autocomplete="off">
+        <label class="fl" for="hxImgCTh">เครดิตรูป – ไทย (ไม่บังคับ)</label><input id="hxImgCTh" type="text" autocomplete="off">
+        <label class="fl" for="hxImgCJa">เครดิตรูป – 日本語 (ไม่บังคับ)</label><input id="hxImgCJa" type="text" autocomplete="off"></div>
       <div class="hxg" data-t="สถานะการตรวจสอบ"><div id="hxUnvRow"><label class="chk"><input id="hxUnv" type="checkbox"> ข้อมูลยังไม่ผ่านการตรวจสอบ (แสดงป้ายเตือน)</label></div></div>
     </div>
   </div></div>
@@ -3502,7 +3506,7 @@ const HIST_LOGO_CRED={
   cevio:{th:'โลโก้ CeVIO AI โดย CeVIO Project / Techno-Speech, Inc.',en:'CeVIO AI logo by CeVIO Project / Techno-Speech, Inc.',ja:'CeVIO AIロゴ © CeVIO Project / 株式会社テクノスピーチ'}
 };
 function hPic(key,name,fallback,sub){
-  const ov=hOver[key]&&hOver[key].img?[hOver[key].img,hOver[key].imgc||'']:null; const v=ov||HIST_IMG[key]; const u=Array.isArray(v)?v[0]:v; let cr=Array.isArray(v)?v[1]:'', full='';
+  const _o=hOver[key]||{}, ov=_o.img?[_o.img,(_o.imgc||_o.imgcTh||_o.imgcJa)?pk({th:_o.imgcTh||_o.imgc||_o.imgcJa||'',en:_o.imgc||_o.imgcTh||_o.imgcJa||'',ja:_o.imgcJa||_o.imgc||_o.imgcTh||''}):'']:null; const v=ov||HIST_IMG[key]; const u=Array.isArray(v)?v[0]:v; let cr=Array.isArray(v)?v[1]:'', full='';
   if(u&&!cr&&!ov){ if(HIST_LOGO_CRED[key]) full=pk(HIST_LOGO_CRED[key]); else if(HIST_CRED[key]) cr=HIST_CRED[key]; }
   const ph='<div class="bigav">'+fallback+'</div>';
   const cap='<div class="hcap"><b>'+esc(name)+'</b><i>'+esc(sub)+'</i>'+(full?'<small>'+esc(full)+'</small>':(cr?'<small>'+esc(pk({th:'เครดิตรูป: ',en:'Image credit: ',ja:'画像: '}))+esc(cr)+'</small>':''))+'</div>';
@@ -3561,7 +3565,7 @@ function openHx(mode){
     $('hxName').value=item?item.n:''; if(item) $('hxEra').value=item.era; $('hxAlso').value=item?(item.also||[]).join(', '):''; $('hxUnv').checked=!!(item&&item.unv);
   }
   $('hxSrc').value=(item?item.src:[]).map(x=>x[0]+' | '+x[1]).join('\n');
-  const o=hOver[hSel]||{}; $('hxImg').value=mode==='edit'?(o.img||''):''; $('hxImgC').value=mode==='edit'?(o.imgc||''):'';
+  const o=hOver[hSel]||{}; $('hxImg').value=mode==='edit'?(o.img||''):''; $('hxImgC').value=mode==='edit'?(o.imgc||''):''; $('hxImgCTh').value=mode==='edit'?(o.imgcTh||''):''; $('hxImgCJa').value=mode==='edit'?(o.imgcJa||''):'';
   hxMenu(); showScreen('histEditScreen');
 }
 async function saveHx(){
@@ -3572,7 +3576,7 @@ async function saveHx(){
   if(hxMode==='add'&&(exists||HX.E[key]||HX.C[key])){ msg('⚠ รหัสนี้มีอยู่แล้ว'); return; }
   const tri=ids=>({th:hxv(ids[0]),en:hxv(ids[1]),ja:hxv(ids[2])});
   const src=hxv('hxSrc').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]||a[1]).map(a=>({l:a[1]?a[0]:a[1]||a[0],u:a[1]||a[0]})).filter(x=>/^https?:\/\//i.test(x.u));
-  const d={kind,t_:0,img:hxv('hxImg'),imgc:hxv('hxImgC'),src,ts:Date.now()}; delete d.t_;
+  const d={kind,t_:0,img:hxv('hxImg'),imgc:hxv('hxImgC'),imgcTh:hxv('hxImgCTh'),imgcJa:hxv('hxImgCJa'),src,ts:Date.now()}; delete d.t_;
   if(kind==='era'){
     const n=tri(['hxNTh','hxNEn','hxNJa']); if(!(n.th||n.en||n.ja)){ msg('⚠ กรอกชื่อก่อน'); return; }
     d.n=n; d.s=tri(['hxTTh','hxTEn','hxTJa']); d.note=tri(['hxNoteTh','hxNoteEn','hxNoteJa']);
@@ -3598,6 +3602,22 @@ function renderHM(){
   $('hmChars').innerHTML=(Object.keys(HX.C).map(k=>row(k,'char',HX.C[k].n)).join('')+gone('char'))||'<div class="empty">'+esc(pk(HL.empty))+'</div>';
 }
 $('hmBack').onclick=()=>showScreen('profScreen');
+$('hmCopyBtn').onclick=async()=>{
+  const msg=t=>{ $('hmCopyMsg').textContent=t; };
+  const one=s=>String(s||'').replace(/\s*\n\s*/g,' ').trim(), L=o=>[(o&&o.th)||'',(o&&o.en)||'',(o&&o.ja)||''];
+  const ks=Object.keys(HX.C), es=Object.keys(HX.E);
+  const out=['# สรุปความยาว (จำนวนตัวอักษร)  คลังเสียง: รหัส | ชื่อ | ไทย | อังกฤษ | ญี่ปุ่น | จำนวนแหล่งข้อมูล | ยังไม่ยืนยัน'];
+  ks.forEach(k=>{ const c=HX.C[k], t=L(c.t); out.push('# '+[k,c.n,t[0].length,t[1].length,t[2].length,(c.src||[]).length,c.unv?'ใช่':'-'].join(' | ')); });
+  out.push('# โปรแกรม: รหัส | ชื่อ | ความยาวคำอธิบาย ไทย/อังกฤษ/ญี่ปุ่น | จำนวนเหตุการณ์');
+  es.forEach(k=>{ const e=HX.E[k], s=L(e.s); out.push('# '+[k,(e.n&&e.n.en)||k,s.map(x=>x.length).join('/'),(e.ev||[]).length].join(' | ')); });
+  out.push('', '# ---- ข้อมูลคลังเสียง (รูปแบบเดียวกับนำเข้า): รหัส | ชื่อ | โปรแกรม | โปรแกรมอื่น | ไทย | อังกฤษ | ญี่ปุ่น | ชื่อแหล่งข้อมูล | ลิงก์ ----');
+  ks.forEach(k=>{ const c=HX.C[k], t=L(c.t), s=(c.src&&c.src[0])||['','']; out.push([k,c.n,c.era,(c.also||[]).join(','),one(t[0]),one(t[1]),one(t[2]),s[0]||'',s[1]||''].join(' | ')); });
+  out.push('', '# ---- ข้อมูลโปรแกรม: รหัส | ชื่อ | คำอธิบาย (ไทย) | เหตุการณ์ (วันที่: ไทย) ----');
+  es.forEach(k=>{ const e=HX.E[k]; out.push([k,(e.n&&e.n.th)||k,one(L(e.s)[0]),(e.ev||[]).map(x=>(x[0]||'')+': '+one((x[1]&&x[1].th)||'')).join(' ; ')].join(' | ')); });
+  const tx=out.join('\n');
+  try{ await navigator.clipboard.writeText(tx); msg('คัดลอกแล้ว: คลังเสียง '+ks.length+' ตัว, โปรแกรม '+es.length+' รายการ'); }
+  catch(e){ $('hmBulkTx').value=tx; document.querySelector('.hmbulk').open=true; $('hmBulkTx').select(); msg('คัดลอกอัตโนมัติไม่ได้ ใส่ไว้ในช่องข้อความด้านล่างแล้ว กดคัดลอกเอง'); }
+};
 $('hmBulkBtn').onclick=async()=>{
   const msg=t=>{ $('hmBulkMsg').textContent=t; };
   if(!isAdmin||!db){ msg('⚠ ต้องเป็นแอดมินและล็อกอินก่อน'); return; }
@@ -4450,6 +4470,10 @@ const E=[
 ["ลิงก์ Apple Music (ถ้ามี)", "Apple Music link (optional)", "Apple Musicリンク（任意）"],
 ["⚠ ลิงก์ Apple Music ต้องขึ้นต้นด้วย https://music.apple.com/", "⚠ The Apple Music link must start with https://music.apple.com/", "⚠ Apple Musicのリンクは https://music.apple.com/ で始めてください"],
 ["ลิงก์ Apple Music", "Apple Music link", "Apple Musicリンク"],
+["คัดลอกข้อมูลประวัติทั้งหมด", "Copy all history data", "履歴データをすべてコピー"],
+["เครดิตรูป – English (ไม่บังคับ ถ้าไม่กรอกภาษาอื่น จะใช้ข้อความนี้ทุกภาษา)", "Image credit – English (optional; used for every language if the others are blank)", "画像クレジット – English（任意。他の言語が空欄の場合は全言語でこの文を使用）"],
+["เครดิตรูป – ไทย (ไม่บังคับ)", "Image credit – Thai (optional)", "画像クレジット – タイ語（任意）"],
+["เครดิตรูป – 日本語 (ไม่บังคับ)", "Image credit – Japanese (optional)", "画像クレジット – 日本語（任意）"],
 ["ลองฟังบน YouTube", "Listen on YouTube", "YouTubeで聴く"],
 ["แจ้งข้อมูลผิด", "Report wrong info", "間違いを報告"],
 ["แก้ข้อมูลที่ผิดแล้วส่งเรื่อง แอดมินจะตรวจสอบก่อนแก้ในเว็บ", "Fix the wrong info and submit. An admin will review it before it changes on the site.", "間違いを直して送信してください。管理者が確認してからサイトに反映します。"],
