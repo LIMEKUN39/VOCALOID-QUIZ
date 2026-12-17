@@ -565,10 +565,10 @@ html:not([lang=th]) .rkcols>span:first-child{font-size:0}html:not([lang=th]) .rk
 #startScreen .hlinks{display:none!important}
 #playModal{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:16px;background:rgba(10,30,28,.5)}
 #playModal[hidden]{display:none}
-#roomModal,#joinModal,#gsModal{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:16px;background:rgba(10,30,28,.5)}
-#roomModal[hidden],#joinModal[hidden],#gsModal[hidden],#gsBox[hidden]{display:none}
-#roomModal .pmc,#joinModal .pmc,#gsModal .pmc{position:relative;width:min(440px,100%);padding:26px 22px 22px;background:var(--surf);border:2px solid var(--teal-d);border-radius:18px;box-shadow:6px 6px 0 var(--mint2);animation:pmin .22s cubic-bezier(.22,.61,.36,1)}
-#roomModal h2,#joinModal h2,#gsModal h2{margin:0 0 16px;font:700 1.35rem var(--disp);color:var(--ink)}
+#roomModal,#joinModal,#gsModal,#gxModal{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:16px;background:rgba(10,30,28,.5)}
+#roomModal[hidden],#joinModal[hidden],#gsModal[hidden],#gxModal[hidden],#gsBox[hidden]{display:none}
+#roomModal .pmc,#joinModal .pmc,#gsModal .pmc,#gxModal .pmc{position:relative;width:min(440px,100%);padding:26px 22px 22px;background:var(--surf);border:2px solid var(--teal-d);border-radius:18px;box-shadow:6px 6px 0 var(--mint2);animation:pmin .22s cubic-bezier(.22,.61,.36,1)}
+#roomModal h2,#joinModal h2,#gsModal h2,#gxModal h2{margin:0 0 16px;font:700 1.35rem var(--disp);color:var(--ink)}
 #rmVis{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;border-radius:0;overflow:visible;background:transparent}
 #rmVis button{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:10px 12px;border:2px solid var(--mint2);border-radius:12px;background:var(--surf);color:var(--teal-d);text-align:left;cursor:pointer;font:inherit}
 #rmVis button b{font:700 .95rem var(--disp)}#rmVis button small{font-size:.74rem;color:var(--mute);line-height:1.3}
@@ -1326,6 +1326,7 @@ body.ingame #inviteToast{display:none}
 <select class="tin" id="rmMax" style="width:100%"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option></select>
 <div class="note" id="rmNote" style="margin:10px 0 0;min-height:1.3em"></div>
 <button class="go" id="rmGo" type="button" style="margin-top:8px">สร้างห้อง</button></div></div>
+<div id="gxModal" role="dialog" aria-modal="true" aria-labelledby="gxT" hidden><div class="pmc"><h2 id="gxT">อีเมลนี้มีบัญชีอยู่แล้ว</h2><p class="gsp">บัญชี Google นี้สมัครเล่นเกมนี้ไว้แล้ว ต้องการเข้าสู่ระบบไหม?</p><div class="gsbtns"><button class="go alt" id="gxNo" type="button">ยกเลิก</button><button class="go" id="gxYes" type="button">เข้าสู่ระบบ</button></div></div></div>
 <div id="gsModal" role="dialog" aria-modal="true" aria-labelledby="gsT" hidden><div class="pmc"><h2 id="gsT">คุณยังไม่มีบัญชีในเกมนี้</h2><p class="gsp">บัญชี Google นี้ยังไม่ได้สมัครเล่นเกมนี้ ต้องการสมัครตอนนี้ไหม?</p><div class="gsbtns"><button class="go alt" id="gsNo" type="button">ยกเลิก</button><button class="go" id="gsYes" type="button">สมัครสมาชิก</button></div></div></div>
 <div id="rpModal" role="dialog" aria-modal="true" aria-labelledby="rpT" hidden><div class="pmc"><button type="button" class="pmx" id="rpX" aria-label="ปิด">✕</button><h2 id="rpT">แจ้งข้อมูลผิด</h2><div class="rpsong" id="rpSong"></div>
 <label class="fl" for="rpTitle">ชื่อเพลง</label><input class="tin" id="rpTitle" type="text" autocomplete="off">
@@ -1467,8 +1468,20 @@ body.ingame #inviteToast{display:none}
     <div class="note" id="rqMsg" role="status"></div>
   </div></div>
 </div></div>
+<div class="screen hide" id="hrScreen"><div class="page wide">
+  <aside class="side"><button class="back" id="hrBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ขอเพิ่มประวัติ</h2><p>กรอกข้อมูลประวัติแล้วส่งเรื่อง แอดมินจะตรวจสอบก่อนเพิ่มในเว็บ</p>
+  <div class="panel"><div class="addbox">
+    <label class="fl" for="hrName">ชื่อคลังเสียงหรือโปรแกรม</label><input id="hrName" type="text" maxlength="60" autocomplete="off">
+    <label class="fl" for="hrProg">โปรแกรมที่ใช้ (ถ้าทราบ)</label><input id="hrProg" type="text" maxlength="60" autocomplete="off">
+    <label class="fl" for="hrText">ข้อมูลประวัติ</label><textarea id="hrText" rows="7" maxlength="2000"></textarea>
+    <label class="fl" for="hrSrc">ลิงก์แหล่งข้อมูล</label><input id="hrSrc" type="url" placeholder="https://..." autocomplete="off">
+    <label class="fl" for="hrNote">หมายเหตุถึงแอดมิน (ไม่บังคับ)</label><textarea id="hrNote" maxlength="500"></textarea>
+    <div class="row"><button class="go" id="hrSend" type="button" style="max-width:260px">ส่งเรื่อง</button></div>
+    <div class="note" id="hrMsg" role="status"></div>
+  </div></div>
+</div></div>
 <div class="screen hide" id="histScreen"><div class="page libpage">
-  <div class="libhead"><h2>ประวัติ</h2><button type="button" class="nwopen" id="nwOpen" hidden><span>เพลงใหม่รายวัน</span><small class="nwbeta">ระบบยังทดสอบอยู่</small></button></div>
+  <div class="libhead"><h2>ประวัติ</h2><button class="go alt" id="hrOpen" type="button" style="max-width:220px;margin-left:auto">ขอเพิ่มประวัติ</button><button type="button" class="nwopen" id="nwOpen" hidden><span>เพลงใหม่รายวัน</span><small class="nwbeta">ระบบยังทดสอบอยู่</small></button></div>
   <div class="hbar"><div class="hseg" id="hMode"><button type="button" data-mode="soft">ประวัติโปรแกรมเสียงสังเคราะห์</button><button type="button" data-mode="voice">ประวัติคลังเสียง</button></div>
   <button type="button" class="hpick" id="hPick" aria-haspopup="dialog"><span class="hpk">เลือกประวัติ</span><b id="hPickN"></b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div class="hadm" id="hAdm" hidden></div>
@@ -1647,7 +1660,8 @@ body.ingame #inviteToast{display:none}
       <button class="chip quiet" id="loginForgot" type="button" style="padding-left:0">ลืมรหัสผ่าน?</button>
     </form>
     <div class="or">หรือ</div>
-    <button class="go alt" id="loginGoogle" type="button"><svg class="gico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>ดำเนินการต่อด้วย Google</span></button>
+    <div class="note" id="loginWait" hidden style="margin:0 0 8px">กำลังเปิดหน้าต่าง Google... อาจใช้เวลาสักครู่ ไม่ต้องกดซ้ำ</div>
+    <button class="go alt" id="loginGoogle" type="button"><svg class="gico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="loginGT">เข้าสู่ระบบด้วย Google</span></button>
   </div>
 </div></div>
 <div class="screen hide" id="verifyScreen"><div class="page libpage">
@@ -2099,7 +2113,7 @@ const COUNTDOWN=5, MAXP=8, CODE_CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 let online=null;   // {host, peer, conns, hostConn, code, myId, roster, players, started, qs, i}
 const mkCode=()=>Array.from({length:4},()=>CODE_CH[Math.random()*CODE_CH.length|0]).join('');
 const loadPeer=()=>new Promise((res,rej)=>{ if(window.Peer) return res(); const t=document.createElement('script'); t.src=PEER_SRC; t.onload=res; t.onerror=()=>rej(new Error('โหลด PeerJS ไม่ได้ (ตรวจอินเทอร์เน็ต)')); document.head.appendChild(t); });
-function showScreen(id){ ['startScreen','setupScreen','onlineScreen','lobbyScreen','addScreen','accountScreen','lbScreen','adminScreen','loginScreen','friendsScreen','rankScreen','libScreen','songScreen','reqScreen','histScreen','histEditScreen','hxSecScreen','newScreen','aboutScreen','profScreen','hmScreen','myReqScreen','fbScreen','fbAdmScreen','admMgrScreen','lookScreen','forgotScreen','verifyScreen','chIntroScreen'].forEach(x=>$(x).classList.add('hide')); if(id) $(id).classList.remove('hide'); }
+function showScreen(id){ ['startScreen','setupScreen','onlineScreen','lobbyScreen','addScreen','accountScreen','lbScreen','adminScreen','loginScreen','friendsScreen','rankScreen','libScreen','songScreen','reqScreen','histScreen','histEditScreen','hxSecScreen','hrScreen','newScreen','aboutScreen','profScreen','hmScreen','myReqScreen','fbScreen','fbAdmScreen','admMgrScreen','lookScreen','forgotScreen','verifyScreen','chIntroScreen'].forEach(x=>$(x).classList.add('hide')); if(id) $(id).classList.remove('hide'); }
 function makeChoices(s){
   const wrong=shuffle([...new Set(DECOYS.concat(SONGS.filter(x=>x.title!==s.title).map(x=>x.title)))]).slice(0,3);
   return shuffle([s.title,...wrong]);
@@ -2531,7 +2545,7 @@ const VERIFY_FROM=Date.parse('2026-11-19T08:00:00Z');
 const needVerify=u=>(u.providerData||[]).some(p=>p.providerId==='password')&&!(u.providerData||[]).some(p=>p.providerId==='google.com')&&!u.emailVerified&&Date.parse((u.metadata&&u.metadata.creationTime)||'')>=VERIFY_FROM;
 function lgLock(){ const f=$('loginForm'), nb=$('loginNameBox'); if(!f) return; const d=nb.style.display; f.style.minHeight=''; nb.style.display='block'; const h=f.offsetHeight; nb.style.display=d; if(h) f.style.minHeight=h+'px'; }
 const isG=u=>(u.providerData||[]).some(p=>p.providerId==='google.com');
-function gsOpen(u){ pendingG=u; acct=null; profile=null; renderAcct(); $('gsModal').hidden=false; }
+function gsOpen(u){ pendingG=u; acct=null; profile=null; renderAcct(); if(loginMode==='up'&&!$('loginScreen').classList.contains('hide')){ $('gsYes').onclick(); return; } $('gsModal').hidden=false; }
 async function onAuth(user){
   if(!user){ acct=null; profile=null; stopSocial(); renderAcct(); return; }
   if(needVerify(user)){ acct=null; profile=null; if(!authBusy){ try{ await auth.signOut(); }catch(e){} } renderAcct(); return; }
@@ -2616,6 +2630,10 @@ function authErrMsg(e){
   return 'ล็อกอินไม่สำเร็จ ('+(c||(e&&e.message)||'unknown')+')';
 }
 async function signIn(){
+  const _w=$('loginWait'), _b=$('loginGoogle'); if(_w) _w.hidden=false; if(_b) _b.disabled=true;
+  try{ return await signIn0(); } finally{ if(_w) _w.hidden=true; if(_b) _b.disabled=false; }
+}
+async function signIn0(){
   if(!auth){ alert('ระบบบัญชียังโหลดไม่เสร็จ ลองอีกครั้ง'); return; }
   if(IN_APP){ alert('Google ไม่อนุญาตให้ล็อกอินในเบราว์เซอร์ของแอปนี้ (LINE/Facebook/Instagram ฯลฯ)\nกรุณาเปิดลิงก์ใน Safari หรือ Chrome หรือใช้ล็อกอินด้วยอีเมลแทน'); return; }
   const prov=new firebase.auth.GoogleAuthProvider();
@@ -2869,7 +2887,7 @@ function setLoginMode(m){
   document.querySelectorAll('#loginTabs .chip').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
   $('loginSubmit').textContent=m==='in'?'เข้าสู่ระบบ':'สมัครสมาชิก';
   $('loginPass').autocomplete=m==='in'?'current-password':'new-password';
-  $('loginForgot').style.visibility=m==='in'?'':'hidden'; $('loginTitle').textContent=m==='in'?'เข้าสู่ระบบ':'สมัครสมาชิก'; $('loginNameBox').style.display=m==='up'?'block':'none'; $('loginName').disabled=m!=='up'; lmsg('');
+  $('loginForgot').style.visibility=m==='in'?'':'hidden'; $('loginGT').textContent=m==='in'?'เข้าสู่ระบบด้วย Google':'สมัครด้วย Google'; $('loginTitle').textContent=m==='in'?'เข้าสู่ระบบ':'สมัครสมาชิก'; $('loginNameBox').style.display=m==='up'?'block':'none'; $('loginName').disabled=m!=='up'; lmsg('');
 }
 function openLogin(){ if(pendingG) gsCancel(); gsMode(false); setLoginMode('in'); $('loginPass').value=''; showScreen('loginScreen'); }
 function authMsg(e){
@@ -2922,6 +2940,7 @@ $('loginForgot').onclick=async()=>{
 $('loginGoogle').onclick=async()=>{
   await signIn(); const u=auth&&auth.currentUser; if(!u) return;
   let ex=true; try{ ex=(await db.collection('profiles').doc(u.uid).get()).exists; }catch(e){}
+  if(ex&&loginMode==='up'&&isG(u)){ $('gxModal').hidden=false; return; }
   if(ex||!isG(u)) showScreen('startScreen'); else if(!pendingG) gsOpen(u);
 };
 /* ----- หน้ากรุณายืนยันอีเมล ----- */
@@ -2952,6 +2971,8 @@ $('fpSend').onclick=async()=>{
 /* ----- Google ครั้งแรก: ถามก่อนว่าจะสมัครไหม ----- */
 function gsMode(on){ $('loginTitle').textContent=(on||loginMode==='up')?'สมัครสมาชิก':'เข้าสู่ระบบ'; ['loginTabs','loginForm','loginGoogle'].forEach(i=>{ $(i).style.display=on?'none':''; }); document.querySelector('#loginScreen .or').style.display=on?'none':''; $('gsBox').hidden=!on; }
 async function gsCancel(){ pendingG=null; $('gsModal').hidden=true; gsMode(false); try{ await auth.signOut(); }catch(e){} }
+$('gxYes').onclick=()=>{ $('gxModal').hidden=true; showScreen('startScreen'); };
+$('gxNo').onclick=async()=>{ $('gxModal').hidden=true; try{ await auth.signOut(); }catch(e){} };
 $('gsNo').onclick=gsCancel; $('gsCancel').onclick=async()=>{ await gsCancel(); showScreen('startScreen'); };
 $('gsYes').onclick=()=>{ if(!pendingG) return; $('gsPass').value=''; $('gsModal').hidden=true; $('gsName').value=(pendingG.displayName||String(pendingG.email||'').split('@')[0]||'').slice(0,20); $('gsMail').textContent=pendingG.email||''; $('gsMsg').textContent=''; gsMode(true); showScreen('loginScreen'); $('gsName').focus(); };
 $('gsName').onkeydown=e=>{ if(e.key==='Enter') $('gsOk').click(); };
@@ -3052,7 +3073,7 @@ function rsFlagged(){
   $('rsFlag').innerHTML=rows.map(([x,k])=>'<li class="rsi fg">'+rsCover(x)+'<span class="rtx"><b>'+esc(x.s.title)+'</b></span><button type="button" class="rsrp" data-rp="'+k+'">'+esc(pk(RSL.rp))+'</button><button type="button" class="rsmk on" data-mk="'+k+'" aria-label="✕">✕</button></li>').join('');
   $('rsFlagHint').style.display=rows.length?'none':'';
 }
-const RAIL={startScreen:'startScreen',rankScreen:'rankScreen',libScreen:'libScreen',songScreen:'libScreen',reqScreen:'libScreen',histScreen:'histScreen',histEditScreen:'histScreen',newScreen:'histScreen',hxSecScreen:'histScreen',aboutScreen:'aboutScreen',profScreen:'profScreen',hmScreen:'profScreen',myReqScreen:'profScreen',fbScreen:'profScreen',fbAdmScreen:'profScreen',lookScreen:'profScreen',admMgrScreen:'profScreen',setupScreen:'startScreen',onlineScreen:'startScreen',lobbyScreen:'startScreen',addScreen:'libScreen',lbScreen:'rankScreen',accountScreen:'profScreen',adminScreen:'profScreen',friendsScreen:'profScreen',loginScreen:'profScreen',forgotScreen:'profScreen',chIntroScreen:'startScreen',verifyScreen:'profScreen'};
+const RAIL={startScreen:'startScreen',rankScreen:'rankScreen',libScreen:'libScreen',songScreen:'libScreen',reqScreen:'libScreen',hrScreen:'histScreen',histScreen:'histScreen',histEditScreen:'histScreen',newScreen:'histScreen',hxSecScreen:'histScreen',aboutScreen:'aboutScreen',profScreen:'profScreen',hmScreen:'profScreen',myReqScreen:'profScreen',fbScreen:'profScreen',fbAdmScreen:'profScreen',lookScreen:'profScreen',admMgrScreen:'profScreen',setupScreen:'startScreen',onlineScreen:'startScreen',lobbyScreen:'startScreen',addScreen:'libScreen',lbScreen:'rankScreen',accountScreen:'profScreen',adminScreen:'profScreen',friendsScreen:'profScreen',loginScreen:'profScreen',forgotScreen:'profScreen',chIntroScreen:'startScreen',verifyScreen:'profScreen'};
 const _ssR=showScreen;
 const PGO=['profScreen','startScreen','rankScreen','libScreen','aboutScreen','histScreen'];
 const ALLS=[...document.querySelectorAll('.screen')].map(e=>e.id).filter(Boolean);
@@ -3369,6 +3390,28 @@ $('rqSend').onclick=async()=>{
   }catch(err){ rqMsg('⚠ ส่งไม่สำเร็จ ('+(err.code||err.message)+') ตรวจกฎ Firestore ของคำร้อง'); $('rqSend').disabled=false; }
 };
 
+
+/* ----- ขอเพิ่มประวัติ ----- */
+$('hrOpen').onclick=()=>{
+  if(!FB_ON||!db){ alert('ระบบยังไม่พร้อม ลองอีกครั้ง'); return; }
+  if(!acct){ alert('ต้องล็อกอินก่อน'); openLogin(); return; }
+  ['hrName','hrProg','hrText','hrSrc','hrNote'].forEach(i=>{ $(i).value=''; }); $('hrMsg').textContent=''; $('hrSend').disabled=false; showScreen('hrScreen');
+};
+$('hrBack').onclick=()=>showScreen('histScreen');
+$('hrSend').onclick=async()=>{
+  const m=t=>{ $('hrMsg').textContent=t||''; }, v=i=>$(i).value.trim();
+  if(!acct||!db){ m('⚠ ต้องล็อกอินก่อน'); return; }
+  const name=v('hrName'), text=v('hrText'), src=v('hrSrc');
+  if(!name){ m('⚠ กรอกชื่อก่อน'); return; }
+  if(text.length<20){ m('⚠ กรอกข้อมูลประวัติให้มากกว่านี้'); return; }
+  if(!/^https?:\/\/\S+$/i.test(src)){ m('⚠ ใส่ลิงก์แหล่งข้อมูลที่ขึ้นต้นด้วย https://'); return; }
+  const doc={old:null,type:'hist',uid:acct.uid,name:String((profile&&profile.name)||'').slice(0,40),songId:'',songKey:'',songTitle:'',data:{name:name.slice(0,60),program:v('hrProg').slice(0,60),text:text.slice(0,2000),src:src.slice(0,300)},note:v('hrNote').slice(0,500),status:'pending',ts:firebase.firestore.FieldValue.serverTimestamp()};
+  m('กำลังส่ง...'); $('hrSend').disabled=true;
+  try{ await reqAdd(doc); m('✓ ส่งเรื่องแล้ว แอดมินจะตรวจสอบก่อนเพิ่มในเว็บ ขอบคุณที่ช่วยกัน'); setTimeout(()=>{ if(!$('hrScreen').classList.contains('hide')) showScreen('histScreen'); },1800); }
+  catch(err){ m('⚠ ส่งไม่สำเร็จ ('+(err.code||err.message)+') ตรวจกฎ Firestore ของคำร้อง'); $('hrSend').disabled=false; }
+};
+const HRL=d=>{ d=d||{}; const l=(k,x)=>x?'<div class="mrdf"><span class="k">'+esc(k)+'</span><b>'+esc(x)+'</b></div>':''; return l('โปรแกรม',d.program)+l('ข้อมูล',String(d.text||'').slice(0,300))+l('แหล่งข้อมูล',d.src); };
+
 /* ----- แอดมิน: ตรวจคำร้อง ----- */
 let reqList=[];
 const RQL={title:'ชื่อเพลง',url:'ลิงก์ YouTube',start:'เวลาเริ่มเล่น',vocal:'เสียงร้อง',composer:'ผู้แต่ง',arr:'Arrangement',date:'วันที่ปล่อย',itunes:'ลิงก์ Apple Music'};
@@ -3388,6 +3431,7 @@ async function loadReqs(){
 }
 function renderReqs(){
   $('admReq').innerHTML=reqList.map(r=>{
+    if(r.type==='hist'){ const h=r.data||{}; return '<div class="rq" data-id="'+esc(r.id)+'"><span class="tag">ขอเพิ่มประวัติ</span> <span class="st">'+esc(r.name||'?')+'</span><div class="rqt">'+esc(h.name||'')+'</div>'+(h.program?'<div class="df"><span class="k">โปรแกรม</span>: <b>'+esc(h.program)+'</b></div>':'')+'<div class="df"><span class="k">ข้อมูล</span>: '+esc(h.text||'')+'</div><div class="df"><span class="k">แหล่งข้อมูล</span>: <a href="'+esc(h.src||'#')+'" target="_blank" rel="noopener noreferrer">'+esc(h.src||'')+'</a></div>'+(r.note?'<div class="note">'+esc(r.note)+'</div>':'')+'<div class="acts" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="chip mini" data-a="hopen">นำไปกรอกในฟอร์มประวัติ</button><button type="button" class="chip mini" data-a="ok">ปิดเรื่อง (ทำแล้ว)</button><button type="button" class="chip mini del" data-a="no">ปฏิเสธ</button></div></div>'; }
     const d=cleanReq(r.data), t=r.type==='edit'?reqTarget(r):null;
     const fv=(k,o)=>k==='start'?fmtT(o[k]||0):String(o[k]||'');
     const lines=Object.keys(RQL).filter(k=>r.type==='add'?fv(k,d):(t?fv(k,d)!==fv(k,t):true)).map(k=>'<div class="df"><span class="k">'+RQL[k]+'</span>: '+(r.type==='edit'&&t&&fv(k,t)?'<s>'+esc(fv(k,t))+'</s> → ':'')+'<b>'+esc(fv(k,d)||'—')+'</b></div>').join('');
@@ -3399,9 +3443,11 @@ $('admReq').onclick=async e=>{
   const card=b.closest('[data-id]'), r=reqList.find(x=>x.id===card.dataset.id); if(!r) return;
   b.disabled=true;
   const done=(st,m)=>db.collection('requests').doc(r.id).update({status:st,by:acct.uid,decidedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>m);
+  if(r.type==='hist'&&b.dataset.a==='hopen'){ b.disabled=false; const h=r.data||{}; hMode='voice'; openHx('add'); $('hxName').value=h.name||''; $('hxTTh').value=h.text||''; $('hxSrc').value=h.src?'ผู้เสนอ | '+h.src:''; hxMenu(); return; }
   try{
     let msg;
-    if(b.dataset.a==='ok'){
+    if(b.dataset.a==='ok'&&r.type==='hist') msg=await done('approved','ปิดเรื่องแล้ว');
+    else if(b.dataset.a==='ok'){
       if(!sharedMode()){ admMsg('⚠ กดนำเข้าเพลงที่มีอยู่ก่อน แล้วค่อยอนุมัติ'); b.disabled=false; return; }
       const d=cleanReq(r.data);
       if(!ytId(d.url)||!d.title){ admMsg('⚠ ลิงก์ YouTube ไม่ถูกต้อง'); b.disabled=false; return; }
@@ -3429,6 +3475,7 @@ async function reqAdd(doc){
 const MRL={pending:{th:'รอตรวจ',en:'Pending',ja:'確認待ち'},approved:{th:'แก้ให้แล้ว',en:'Fixed',ja:'修正済み'},rejected:{th:'ปฏิเสธ',en:'Declined',ja:'却下'},add:{th:'ขอเพิ่มเพลง',en:'Song request',ja:'曲の追加依頼'},edit:{th:'แจ้งข้อมูลผิด',en:'Error report',ja:'誤りの報告'},empty:{th:'ยังไม่เคยแจ้งอะไร',en:'You have not reported anything yet',ja:'まだ報告はありません'},cur:{th:'ค่าที่แจ้ง',en:'You reported',ja:'報告内容'},note:{th:'หมายเหตุของคุณ',en:'Your note',ja:'あなたのメモ'},dec:{th:'แอดมินตรวจเมื่อ',en:'Reviewed on',ja:'確認日'},cnt:{th:'ทั้งหมด',en:'Total',ja:'合計'}};
 const mrFmt=t=>{ try{ const d=t&&t.toDate?t.toDate():null; return d?d.toLocaleString(({th:'th-TH',en:'en-US',ja:'ja-JP'})[LANG]||'th-TH',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}):''; }catch(e){ return ''; } };
 let mrData=null;
+MRL.hist={th:'ขอเพิ่มประวัติ',en:'History request',ja:'歴史の追加依頼'};
 async function loadMyReqs(){
   const el=$('mrList'); if(!el) return;
   if(!acct||!db){ el.innerHTML='<div class="note">ต้องล็อกอินก่อน</div>'; return; }
@@ -3447,10 +3494,10 @@ function mrRender(){
   el.innerHTML=mrData.map(r=>{
     const d=cleanReq(r.data), st=MRL[r.status]?r.status:'pending', old=r.old||(r.status==='pending'&&r.type==='edit'?reqTarget(r):null);
     const keys=Object.keys(RQL).filter(k=>r.type==='add'?fv(k,d):(old?fv(k,d)!==fv(k,old):false));
-    const lines=keys.map(k=>'<div class="mrdf"><span class="k">'+esc(RQL[k])+'</span>'+(old&&r.type==='edit'&&fv(k,old)?'<s>'+esc(fv(k,old))+'</s> → ':'')+'<b>'+esc(fv(k,d)||'—')+'</b></div>').join('');
+    const lines=r.type==='hist'?HRL(r.data):keys.map(k=>'<div class="mrdf"><span class="k">'+esc(RQL[k])+'</span>'+(old&&r.type==='edit'&&fv(k,old)?'<s>'+esc(fv(k,old))+'</s> → ':'')+'<b>'+esc(fv(k,d)||'—')+'</b></div>').join('');
     const dec=r.decidedAt&&st!=='pending'?'<div class="mrmeta">'+esc(pk(MRL.dec))+' '+esc(mrFmt(r.decidedAt))+'</div>':'';
-    return '<article class="mri '+st+'"><div class="mrh"><span class="mrt">'+esc(pk(MRL[r.type==='add'?'add':'edit']))+'</span><span class="mrs">'+esc(pk(MRL[st]))+'</span></div>'
-      +'<h3>'+esc(r.type==='edit'?(r.songTitle||d.title):d.title)+'</h3><div class="mrmeta">'+esc(mrFmt(r.ts))+'</div>'
+    return '<article class="mri '+st+'"><div class="mrh"><span class="mrt">'+esc(pk(MRL[r.type==='hist'?'hist':(r.type==='add'?'add':'edit')]))+'</span><span class="mrs">'+esc(pk(MRL[st]))+'</span></div>'
+      +'<h3>'+esc(r.type==='hist'?((r.data&&r.data.name)||''):(r.type==='edit'?(r.songTitle||d.title):d.title))+'</h3><div class="mrmeta">'+esc(mrFmt(r.ts))+'</div>'
       +(lines?'<div class="mrch">'+lines+'</div>':'')
       +(r.note?'<div class="mrnote"><span class="k">'+esc(pk(MRL.note))+'</span> '+esc(r.note)+'</div>':'')+dec+'</article>';
   }).join('');
@@ -3462,15 +3509,17 @@ new MutationObserver(()=>{ if(!$('myReqScreen').classList.contains('hide')) mrRe
 /* ----- ประวัติ ----- */
 const HD={"ERAS": {"vocaloid": {"n": {"th": "Vocaloid", "en": "Vocaloid", "ja": "Vocaloid"}, "s": {"th": "ซอฟต์แวร์สังเคราะห์เสียงร้องของ Yamaha พัฒนาร่วมกับมหาวิทยาลัยปอมเปว ฟาบรา (บาร์เซโลนา) ผู้ใช้ใส่เนื้อร้องกับทำนอง โปรแกรมจะร้องออกมาด้วยคลังเสียง (voicebank) ที่สร้างจากเสียงของนักร้องจริง", "en": "Yamaha's singing-voice synthesizer, developed with Pompeu Fabra University in Barcelona. You enter lyrics and a melody and the software sings them using a voicebank built from a real singer's voice.", "ja": "ヤマハが開発した歌声合成ソフト。バルセロナのポンペウ・ファブラ大学と共同開発。歌詞とメロディを入力すると、実在の歌手の声から作ったボイスバンクで歌ってくれる。"}, "ev": [["2000-03", {"th": "Yamaha เริ่มพัฒนา โดยทำงานด้านประมวลผลสัญญาณร่วมกับกลุ่ม Music Technology Group ของมหาวิทยาลัยปอมเปว ฟาบรา", "en": "Yamaha begins development, with signal processing done jointly with the Music Technology Group at Pompeu Fabra University.", "ja": "ヤマハが開発を開始。信号処理はポンペウ・ファブラ大学の音楽技術グループと共同で行った。"}], ["2004-01-15", {"th": "วางขายครั้งแรก พร้อมคลังเสียงภาษาอังกฤษชุดแรก Leon, Lola และ Miriam (ผลิตโดย Zero-G)", "en": "First commercial release, with the first English voicebanks Leon, Lola and Miriam (by Zero-G).", "ja": "初の商用リリース。最初の英語ボイスバンク Leon、Lola、Miriam（Zero-G製）が登場。"}], ["2004", {"th": "MEIKO คลังเสียงภาษาญี่ปุ่นชุดแรก (Yamaha ผลิต Crypton จำหน่าย)", "en": "MEIKO, one of the first Japanese voicebanks (made by Yamaha, sold by Crypton).", "ja": "最初の日本語ボイスバンクのひとつ MEIKO（ヤマハ製、クリプトン販売）。"}], ["2006-02-17", {"th": "KAITO วางจำหน่ายโดย Crypton", "en": "KAITO is distributed by Crypton.", "ja": "KAITO がクリプトンから発売。"}], ["2007-08-31", {"th": "Hatsune Miku (Vocaloid 2)", "en": "Hatsune Miku (Vocaloid 2).", "ja": "初音ミク（Vocaloid 2）発売。"}], ["2007-12-27", {"th": "Kagamine Rin/Len", "en": "Kagamine Rin/Len.", "ja": "鏡音リン・レン発売。"}], ["2011-10-21", {"th": "Vocaloid 3", "en": "Vocaloid 3 launches.", "ja": "Vocaloid 3 発売。"}], ["2018-07-12", {"th": "Vocaloid 5", "en": "Vocaloid 5 is released.", "ja": "Vocaloid 5 発売。"}], ["2022-10-13", {"th": "Vocaloid 6", "en": "Vocaloid 6 is released.", "ja": "Vocaloid 6 発売。"}]], "src": [["Wikipedia: Vocaloid", "https://en.wikipedia.org/wiki/Vocaloid"], ["Wikipedia: KAITO", "https://en.wikipedia.org/wiki/Kaito_(software)"]]}, "utau": {"n": {"th": "UTAU", "en": "UTAU", "ja": "UTAU"}, "s": {"th": "โปรแกรมสังเคราะห์เสียงร้องแบบแชร์แวร์ (รับบริจาค) สร้างโดยโปรแกรมเมอร์ชื่อ Ameya/Ayame ใช้ไฟล์เสียง WAV ที่ผู้ใช้อัดเองมาต่อกันเป็นเสียงร้อง (concatenative) คลังเสียงส่วนใหญ่ผู้สร้างแจกฟรี จึงมีตัวร้องจากแฟนๆ จำนวนมาก", "en": "A shareware (donation-supported) singing synthesizer by a programmer known as Ameya/Ayame. It strings together WAV recordings supplied by the user (concatenative synthesis). Most voicebanks are given away free by their creators, so there are a huge number of fan-made voices.", "ja": "Ameya/Ayame 氏が作った、寄付で支えられるシェアウェアの歌声合成ソフト。ユーザーが用意したWAV音源をつなげて歌わせる方式。音源の多くは作者が無料配布しており、ファン制作の歌声が数多くある。"}, "ev": [["2008-01-11", {"th": "ประกาศเครื่องมือบน Nico Nico Douga", "en": "The tool is announced on Nico Nico Douga.", "ja": "ニコニコ動画でツールが発表される。"}], ["2008-03-15", {"th": "เปลี่ยนชื่อเป็น UTAU", "en": "Renamed UTAU.", "ja": "「UTAU」に改名。"}], ["2011-05-27", {"th": "ออกเวอร์ชัน Mac (UTAU-Synth)", "en": "Mac version (UTAU-Synth) released.", "ja": "Mac版（UTAU-Synth）公開。"}]], "src": [["Wikipedia: UTAU", "https://en.wikipedia.org/wiki/Utau"]]}, "synthv": {"n": {"th": "Synthesizer V", "en": "Synthesizer V", "ja": "Synthesizer V"}, "s": {"th": "ซอฟต์แวร์สังเคราะห์เสียงร้องของ Dreamtonics มีเวอร์ชันฟรี (Basic) และคลังเสียงแบบ AI ที่ให้เสียงเป็นธรรมชาติ", "en": "A singing synthesizer from Dreamtonics, with a free Basic edition and AI voicebanks that sound natural.", "ja": "Dreamtonics の歌声合成ソフト。無料のBasic版と、自然な歌声のAIボイスがある。"}, "ev": [["2020-06", {"th": "เปิดตัว Synthesizer V Studio", "en": "Synthesizer V Studio is unveiled.", "ja": "Synthesizer V Studio 発表。"}], ["2020-07-31", {"th": "เวอร์ชัน Basic ฟรีเปิดให้ใช้", "en": "The free Basic edition is released.", "ja": "無料のBasic版を公開。"}], ["2023-04-27", {"th": "Kasane Teto ออกเสียงแบบ Synthesizer V AI", "en": "Kasane Teto's Synthesizer V AI voice is released.", "ja": "重音テトの Synthesizer V AI ボイスが発売。"}]], "src": [["Synthesizer V (Vocaloid Wiki)", "https://vocalsynth.fandom.com/wiki/Synthesizer_V_Studio"], ["Wikipedia: UTAU", "https://en.wikipedia.org/wiki/Utau"]]}, "cevio": {"n": {"th": "CeVIO / VoiSona", "en": "CeVIO / VoiSona", "ja": "CeVIO / VoiSona"}, "s": {"th": "ซอฟต์แวร์สังเคราะห์เสียงของ Techno-Speech ปัจจุบัน VoiSona (ชื่อเดิม CeVIO Pro) คือเทคโนโลยีรุ่นถัดไปของ CeVIO", "en": "Voice-synthesis software by Techno-Speech. VoiSona (formerly CeVIO Pro) is the next generation of CeVIO technology.", "ja": "Techno-Speech の音声合成ソフト。VoiSona（旧 CeVIO Pro）は CeVIO の次世代技術。"}, "ev": [["2021-07-07", {"th": "วางขาย KAFU คลังเสียงร้องของ CeVIO AI จาก KAMITSUBAKI STUDIO", "en": "KAFU, a CeVIO AI singing voicebank from KAMITSUBAKI STUDIO, is released.", "ja": "KAMITSUBAKI STUDIO の CeVIO AI 歌唱ボイス KAFU が発売。"}], ["2022-02-19", {"th": "เปิดตัว Chis-A ซึ่งเป็นตัวร้องของ CeVIO Pro/VoiSona", "en": "Chis-A, the voice of CeVIO Pro/VoiSona, is revealed.", "ja": "CeVIO Pro/VoiSona の歌声 Chis-A が公開。"}], ["2022-02-24", {"th": "เปิดให้ใช้ CeVIO Pro เวอร์ชันอัลฟาฟรี", "en": "The CeVIO Pro alpha is released for free.", "ja": "CeVIO Pro のアルファ版を無料公開。"}]], "note": {"th": "ประวัติช่วงก่อนหน้านี้ของ CeVIO ยังไม่ได้ตรวจสอบกับแหล่งข้อมูล จึงยังไม่ใส่", "en": "Earlier CeVIO history hasn't been checked against sources yet, so it is not included.", "ja": "CeVIO のそれ以前の歴史は出典未確認のため、まだ載せていません。"}, "src": [["VoiSona (Vocaloid Wiki)", "https://vocalsynth.fandom.com/wiki/VoiSona"], ["Chis-A (Vocaloid Wiki)", "https://vocalsynth.fandom.com/wiki/Chis-A"], ["Wikipedia: CeVIO", "https://en.wikipedia.org/wiki/CeVIO"]]}, "others": {"n": {"th": "อื่นๆ", "en": "Others", "ja": "その他"}, "s": {"th": "เรื่องราวอื่นๆ ในวงการเสียงสังเคราะห์ เช่น ตัวละครที่แฟนๆ สร้างขึ้นและโปรแกรมอื่นๆ", "en": "Other stories from the synthesized-voice scene, such as fan-made characters and other software.", "ja": "合成音声の世界のその他の話題。ファンが生んだキャラクターや他のソフトなど。"}, "ev": [["2007-11-01", {"th": "ภาพวาดแรกของ Akita Neru ตัวละครที่แฟนๆ สร้างขึ้นจากมิกุ", "en": "The first illustration of Akita Neru, a fan-made character derived from Miku.", "ja": "ミクから生まれたファン制作キャラ・亜北ネルの最初のイラスト。"}], ["2008-04-15", {"th": "Crypton อนุญาตให้ Neru เป็นตัวละครที่ดัดแปลงจากมิกุอย่างเป็นทางการ", "en": "Crypton licenses Neru as a Miku derivative.", "ja": "クリプトンがネルをミクの派生キャラとして許諾。"}]], "src": [["Know Your Meme: Akita Neru", "https://knowyourmeme.com/memes/akita-neru"], ["Wikipedia: UTAU", "https://en.wikipedia.org/wiki/Utau"]]}}, "CH": {"miku": {"n": "Hatsune Miku", "era": "vocaloid", "unv": false, "t": {"th": "ตัวละครหลักของ Crypton Future Media ใช้เสียงของ Saki Fujita วางขายครั้งแรกบน Vocaloid 2 เมื่อ 31 สิงหาคม 2007 ชื่อแปลว่า \"เสียงแรกของอนาคต\" ตั้งค่าเป็นสาวอายุ 16 ปี ผมทวินเทลสีเขียวน้ำเงิน รหัส CV01 ต่อมามีเวอร์ชัน Append (2010) และ Piapro Studio NT (27 พฤศจิกายน 2020)", "en": "Crypton Future Media's flagship character, voiced by Saki Fujita and first released on Vocaloid 2 on 31 August 2007. Her name means \"first sound of the future\". She is officially a 16-year-old with turquoise twintails, code CV01. Later versions include Append (2010) and Piapro Studio NT (27 November 2020).", "ja": "クリプトンの看板キャラ。声は藤田咲、2007年8月31日に Vocaloid 2 で発売。名前は「初めての未来の音」の意。16歳、ターコイズのツインテール、コード名CV01。のちにAppend（2010年）やPiapro Studio NT（2020年11月27日）が登場。"}, "src": [["Wikipedia: Hatsune Miku", "https://en.wikipedia.org/wiki/Hatsune_Miku"]]}, "neru": {"n": "Akita Neru", "era": "others", "unv": false, "t": {"th": "ตัวละครที่แฟนๆ สร้างขึ้นจากมิกุ ภาพวาดแรกปรากฏ 1 พฤศจิกายน 2007 จากชุมชน 2channel ภาพลักษณ์คือสาวอารมณ์ไม่ดีที่ติดมือถือ ผมหางม้าข้างสีเหลือง ต่อมา Crypton อนุญาตให้เป็นตัวละครดัดแปลงของมิกุอย่างเป็นทางการเมื่อ 15 เมษายน 2008", "en": "A fan-made character derived from Miku. The first illustration appeared on 1 November 2007 on 2channel. She is known as a moody girl glued to her phone, with a yellow side ponytail. Crypton licensed her as a Miku derivative on 15 April 2008.", "ja": "ミクから生まれたファン制作キャラ。最初のイラストは2007年11月1日に2ちゃんねるで登場。携帯電話を手放さない不機嫌な少女で、黄色のサイドテール。2008年4月15日にクリプトンが派生キャラとして許諾。"}, "src": [["Know Your Meme: Akita Neru", "https://knowyourmeme.com/memes/akita-neru"]]}, "teto": {"n": "Kasane Teto", "era": "utau", "unv": false, "t": {"th": "ตัวละคร UTAU ที่เริ่มถูกโปรโมตในปี 2008 ในรูปแบบมุกวันเอพริลฟูล ต่อมามีเสียงแบบ Synthesizer V AI วางขายเมื่อ 27 เมษายน 2023", "en": "A UTAU character first promoted in 2008 as an April Fools' joke. A Synthesizer V AI voice was released on 27 April 2023.", "ja": "2008年にエイプリルフールのネタとして登場したUTAUキャラ。2023年4月27日に Synthesizer V AI 版が発売。"}, "src": [["Wikipedia: UTAU", "https://en.wikipedia.org/wiki/Utau"]]}, "kaito": {"n": "KAITO", "era": "vocaloid", "unv": false, "t": {"th": "Yamaha ผลิตและ Crypton จำหน่าย วางขาย 17 กุมภาพันธ์ 2006 ใช้เสียงของ Naoto Fuga จุดเด่นคือผมสั้นสีน้ำเงินกับผ้าพันคอ ภาพลักษณ์ตัวละครแบบปัจจุบันมาจากการออกแบบใหม่ของ iXima สำหรับ Vocaloid 3 (15 กุมภาพันธ์ 2013)", "en": "Made by Yamaha and distributed by Crypton, released 17 February 2006, voiced by Naoto Fuga. Known for short blue hair and a scarf. His current look is iXima's redesign for Vocaloid 3 (15 February 2013).", "ja": "ヤマハ製、クリプトン販売。2006年2月17日発売、声は風雅なおと。青い短髪とマフラーが特徴。現在の姿はVocaloid 3版（2013年2月15日）でのiXima氏による再デザイン。"}, "src": [["Wikipedia: KAITO", "https://en.wikipedia.org/wiki/Kaito_(software)"]]}, "meiko": {"n": "MEIKO", "era": "vocaloid", "unv": false, "t": {"th": "หนึ่งในคลังเสียงภาษาญี่ปุ่นชุดแรกของ Vocaloid ปี 2004 (Yamaha ผลิต Crypton จำหน่าย) เสียงร้องโดย Meiko Haigo", "en": "One of the first Japanese Vocaloid voicebanks, from 2004 (made by Yamaha, sold by Crypton). Voice provider: Meiko Haigo.", "ja": "2004年発売の、最初期の日本語Vocaloid音源のひとつ（ヤマハ製、クリプトン販売）。声は拝郷メイコ。"}, "src": [["Wikipedia: Vocaloid", "https://en.wikipedia.org/wiki/Vocaloid"]]}, "luka": {"n": "Megurine Luka", "era": "vocaloid", "unv": false, "t": {"th": "Crypton Future Media วางขาย 30 มกราคม 2009 เสียงร้องโดย Yu Asakawa เป็น Vocaloid ตัวแรกที่รองรับทั้งภาษาญี่ปุ่นและอังกฤษเต็มรูปแบบ รหัส CV03 และเป็นตัวละครแรกของซีรีส์ที่ตั้งค่าเป็นผู้ใหญ่ (อายุ 20 ปี)", "en": "Crypton Future Media, released 30 January 2009, voiced by Yu Asakawa. The first Vocaloid to fully support both Japanese and English. Code CV03, and the first adult character in the series (officially 20).", "ja": "クリプトン、2009年1月30日発売。声は浅川悠。日本語と英語を完全にサポートした初のVocaloid。コード名CV03で、シリーズ初の大人キャラ（公式20歳）。"}, "src": [["Wikipedia: Megurine Luka", "https://en.wikipedia.org/wiki/Megurine_Luka"]]}, "rin": {"n": "Kagamine Rin/Len", "era": "vocaloid", "unv": false, "t": {"th": "Crypton Future Media วางขายเมื่อ 27 ธันวาคม 2007 เป็นคลังเสียงคู่ Rin และ Len เสียงร้องโดย Asami Shimoda ชุด Append (ธันวาคม 2010) ของ Rin มีแบบ Power, Warm และ Sweet ส่วนของ Len มีแบบ Power, Cold และ Serious", "en": "Released by Crypton Future Media on 27 December 2007 as the paired voicebanks Rin and Len, voiced by Asami Shimoda. Rin's Append (December 2010) adds Power, Warm and Sweet; Len's adds Power, Cold and Serious.", "ja": "2007年12月27日にクリプトンから発売されたリンとレンのペアのボイスバンク。声は下田麻美。Append（2010年12月）はリンがPower・Warm・Sweet、レンがPower・Cold・Seriousを収録。"}, "src": [["Wikipedia: Kagamine Rin/Len", "https://en.wikipedia.org/wiki/Kagamine_Rin/Len"]]}, "gumi": {"n": "GUMI (Megpoid)", "era": "vocaloid", "unv": true, "t": {"th": "Megpoid (GUMI) ผลิตโดย Internet Co. วางขายปี 2009 เสียงร้องโดย Megumi Nakajima", "en": "Megpoid (GUMI) by Internet Co., released in 2009, voiced by Megumi Nakajima.", "ja": "Internet社のMegpoid（GUMI）。2009年発売、声は中島愛。"}, "src": []}, "yixi": {"n": "Yi Xi", "era": "synthv", "unv": true, "t": {"th": "ตัวร้องของ Synthesizer V (Dreamtonics) รายละเอียดเช่นวันวางขายและผู้ให้เสียงยังไม่ได้ตรวจสอบ", "en": "A Synthesizer V voice (Dreamtonics). Details such as release date and voice provider haven't been verified yet.", "ja": "Synthesizer V（Dreamtonics）のボイス。発売日や声の提供者などの詳細は未確認。"}, "src": []}, "ui": {"n": "Ui", "era": "cevio", "unv": true, "t": {"th": "เข้าใจว่าเป็นตัวร้องในสาย VoiSona/CeVIO แต่ยังตรวจสอบข้อมูลไม่ได้ จึงยังไม่ใส่รายละเอียด", "en": "Believed to be a voice in the VoiSona/CeVIO family, but it couldn't be verified, so no details are given yet.", "ja": "VoiSona/CeVIO系のボイスと思われるが確認できていないため、詳細はまだ載せていません。"}, "src": []}, "chisa": {"n": "Chis-A", "era": "cevio", "unv": false, "t": {"th": "ตัวร้องภาษาญี่ปุ่นของ VoiSona (CeVIO Pro) จาก Techno-Speech เปิดตัว 19 กุมภาพันธ์ 2022 เป็นคลังเสียงเริ่มต้นของ CeVIO Pro ซึ่งประกาศว่าฟรี ไม่ใช่ Vocaloid", "en": "A Japanese VoiSona (CeVIO Pro) voice from Techno-Speech, revealed 19 February 2022. It is CeVIO Pro's default library, announced as free. Not a Vocaloid.", "ja": "Techno-Speech の日本語VoiSona（CeVIO Pro）ボイス。2022年2月19日公開。CeVIO Pro の標準ライブラリで無料と発表。Vocaloidではない。"}, "src": [["Chis-A (Vocaloid Wiki)", "https://vocalsynth.fandom.com/wiki/Chis-A"]]}, "kafu": {"n": "KAFU", "era": "cevio", "unv": false, "t": {"th": "คลังเสียงร้องของ CeVIO AI (ภาษาญี่ปุ่น ร้องเพลงได้อย่างเดียว) พัฒนาโดย KAMITSUBAKI STUDIO ร่วมกับ CeVIO Project สร้างจากเสียงของ Kaf (花譜) VTuber/นักร้องของค่าย วางขาย 7 กรกฎาคม 2021 (เลื่อนจากกำหนดเดิม 31 พฤษภาคม 2021) เป็นคลังเสียงแรกของซีรีส์คลังเสียงร้องของ KAMITSUBAKI STUDIO ไม่ใช่ Vocaloid", "en": "A Japanese CeVIO AI singing-only voicebank developed by KAMITSUBAKI STUDIO with the CeVIO Project, built from the voice of Kaf (花譜), the studio's VTuber/singer. Released 7 July 2021 (delayed from the original 31 May 2021). It is the first in the studio's series of singing voicebanks. Not a Vocaloid.", "ja": "KAMITSUBAKI STUDIO が CeVIO Project と開発した CeVIO AI の歌唱専用ボイス（日本語）。同スタジオのVTuber／歌い手・花譜の声が元。2021年7月7日発売（当初予定は5月31日）。同スタジオの歌声ボイスバンクシリーズ第1弾。Vocaloidではない。"}, "src": [["Wikipedia: CeVIO", "https://en.wikipedia.org/wiki/CeVIO"], ["CeVIO AI KAFU (Vocasphere)", "https://vocasphere.net/2021/03/cevio-ai-kafu-now-available-for-pre-order"]]}, "kaai": {"n": "Kaai Yuki", "era": "vocaloid", "unv": true, "t": {"th": "คลังเสียงที่รู้จักในวงการ Vocaloid แต่ยังไม่ได้ตรวจสอบรายละเอียด จึงยังไม่ใส่ข้อมูล", "en": "A voicebank known in the Vocaloid scene, but details haven't been verified yet, so none are given.", "ja": "Vocaloidシーンで知られるボイスだが、詳細は未確認のためまだ載せていません。"}, "src": []}}};
 HD.CH.teto.also=['synthv'];   // Teto มีทั้งคลังเสียง UTAU และ Synthesizer V AI
-let hOver={}, hLoaded=false, HX={E:HD.ERAS,C:HD.CH};
+let hOver={}, hLoaded=false, HX={E:HD.ERAS,C:HD.CH}, hHid=new Set();
 const hEraName=k=>HX.E[k]?pk(HX.E[k].n):k;
 const hEras=c=>[c.era].concat(c.also||[]).filter(k=>k!=='others').map(hEraName).join(' · ');
 const hTri=o=>({th:(o&&o.th)||'',en:(o&&o.en)||'',ja:(o&&o.ja)||''});
 function hBuild(){
-  const E={},C={};
+  const E={},C={}; hHid=new Set();
   Object.keys(HD.ERAS).forEach(k=>E[k]=HD.ERAS[k]); Object.keys(HD.CH).forEach(k=>C[k]=HD.CH[k]);
   Object.keys(hOver).forEach(k=>{
     const o=hOver[k], src=(o.src||[]).filter(x=>x&&x.u).map(x=>[x.l||x.u,x.u]);
+    if(o.hidden&&!o.deleted) hHid.add(k);
+    if(o.hidden&&!o.deleted&&!o.n&&!o.t&&!o.s) return;
     if(o.kind==='era'){
       if(o.deleted) delete E[k];
       else E[k]={n:hTri(o.n),s:hTri(o.s),ev:(o.ev||[]).map(x=>[x.d||'',hTri(x)]),note:(o.note&&(o.note.th||o.note.en||o.note.ja))?hTri(o.note):null,src};
@@ -3514,12 +3563,13 @@ function hPic(key,name,fallback,sub){
   return '<div class="hfill">'+inner+'</div>'+cap;
 }
 function renderHist(){
-  const E=HX.E, C=HX.C;
+  const _vis=o=>{ if(isAdmin) return o; const r={}; Object.keys(o).forEach(k=>{ if(!hHid.has(k)) r[k]=o[k]; }); return r; };
+  const E=_vis(HX.E), C=_vis(HX.C);
   { const pool=hMode==='soft'?E:C; if(!pool[hSel]) hSel=Object.keys(pool)[0]||''; }
   document.querySelectorAll('#hMode button').forEach(b=>{ b.classList.toggle('on',b.dataset.mode===hMode); b.textContent=pk(b.dataset.mode==='soft'?HL.soft:HL.voice); });
   { const _p=hMode==='soft'?E[hSel]:C[hSel]; $('hPickN').textContent=_p?(hMode==='soft'?pk(_p.n):_p.n):''; }
   $('hpT').textContent=pk(HL.pickT); $('hPick').querySelector('.hpk').textContent=pk(HL.pick);
-  $('hEras').innerHTML=(hMode==='soft'?Object.keys(E).filter(k=>k!=='others').map(k=>[k,pk(E[k].n)]):Object.keys(C).map(k=>[k,C[k].n])).map(a=>'<button type="button" class="chip'+(a[0]===hSel?' on':'')+'" data-sel="'+a[0]+'">'+esc(a[1])+'</button>').join('');
+  $('hEras').innerHTML=(hMode==='soft'?Object.keys(E).filter(k=>k!=='others').map(k=>[k,pk(E[k].n)]):Object.keys(C).map(k=>[k,C[k].n])).map(a=>'<button type="button" class="chip'+(a[0]===hSel?' on':'')+'" data-sel="'+a[0]+'">'+esc(a[1])+(hHid.has(a[0])?' <small>'+esc('(ซ่อนอยู่)')+'</small>':'')+'</button>').join('');
   let side, det;
   if(!hSel){ side=''; det='<p>'+esc(pk(HL.empty))+'</p>'; }
   else if(hMode==='soft'){
@@ -3542,7 +3592,7 @@ function renderHAdm(){
   const kind=hMode==='soft'?'era':'char', ov=hSel&&hOver[hSel]&&hOver[hSel].kind===kind&&!hOver[hSel].deleted;
   el.innerHTML='<button type="button" data-ha="add">+ '+(kind==='era'?'เพิ่มโปรแกรม':'เพิ่มเสียงร้อง')+'</button>'
     +(hSel?'<button type="button" data-ha="edit">แก้ไขรายการนี้</button><button type="button" class="dng" data-ha="del">ลบรายการนี้</button>':'')
-    +(hSel&&ov&&hBuiltin(hSel,kind)?'<button type="button" data-ha="reset">คืนค่าเดิม</button>':'');
+    +(hSel?'<button type="button" data-ha="hide">'+(hHid.has(hSel)?'แสดงประวัติ':'ซ่อนประวัติ')+'</button>':'');
 }
 const hxv=id=>$(id).value.trim();
 let hxMode='add';
@@ -3588,6 +3638,7 @@ async function saveHx(){
   }
   msg('กำลังบันทึก...'); $('hxSave').disabled=true;
   try{
+    if(hHid.has(key)) d.hidden=true;
     await db.collection('history').doc(key).set(d);
     await loadHist(true); hSel=key; showScreen('hmScreen');
   }catch(e){ msg('⚠ บันทึกไม่สำเร็จ ('+(e.code||e.message)+') ตรวจกฎ Firestore ของ history'); }
@@ -3596,7 +3647,7 @@ async function saveHx(){
 $('hxSave').onclick=saveHx;
 function renderHM(){
   const row=(k,kind,name)=>{ const ov=hOver[k]&&!hOver[k].deleted, bi=hBuiltin(k,kind);
-    return '<div class="r"><b>'+esc(name)+'</b><button type="button" data-hm="edit:'+kind+':'+k+'">แก้ไข</button>'+(ov&&bi?'<button type="button" data-hm="reset:'+kind+':'+k+'">คืนค่าเดิม</button>':'')+'<button type="button" class="dng" data-hm="del:'+kind+':'+k+'">ลบ</button></div>'; };
+    return '<div class="r"><b>'+esc(name)+'</b>'+(hHid.has(k)?'<small class="hhid">'+esc('(ซ่อนอยู่)')+'</small>':'')+'<button type="button" data-hm="edit:'+kind+':'+k+'">แก้ไข</button>'+'<button type="button" data-hm="hide:'+kind+':'+k+'">'+(hHid.has(k)?'แสดงประวัติ':'ซ่อนประวัติ')+'</button>'+'<button type="button" class="dng" data-hm="del:'+kind+':'+k+'">ลบ</button></div>'; };
   const gone=kind=>Object.keys(hOver).filter(k=>hOver[k].deleted&&hOver[k].kind===kind&&hBuiltin(k,kind)).map(k=>'<div class="r del"><b>'+esc(kind==='era'?pk(HD.ERAS[k].n):HD.CH[k].n)+'</b><button type="button" data-hm="reset:'+kind+':'+k+'">คืนค่าเดิม</button></div>').join('');
   $('hmEras').innerHTML=(Object.keys(HX.E).filter(k=>k!=='others').map(k=>row(k,'era',pk(HX.E[k].n))).join('')+gone('era'))||'<div class="empty">'+esc(pk(HL.empty))+'</div>';
   $('hmChars').innerHTML=(Object.keys(HX.C).map(k=>row(k,'char',HX.C[k].n)).join('')+gone('char'))||'<div class="empty">'+esc(pk(HL.empty))+'</div>';
@@ -3682,6 +3733,10 @@ async function hAct(a){
       if(!confirm('ลบรายการนี้ใช่ไหม?')) return;
       if(hBuiltin(hSel,kind)) await db.collection('history').doc(hSel).set({kind,deleted:true,ts:Date.now()});
       else await db.collection('history').doc(hSel).delete();
+    }else if(a==='hide'){
+      const ref=db.collection('history').doc(hSel), o=hOver[hSel];
+      if(hHid.has(hSel)){ if(o&&(o.n||o.t||o.s)) await ref.update({hidden:firebase.firestore.FieldValue.delete()}); else await ref.delete(); }
+      else if(o) await ref.update({hidden:true}); else await ref.set({kind,hidden:true,ts:Date.now()});
     }else if(a==='reset'){
       if(!confirm('คืนค่าเดิมของรายการนี้ใช่ไหม?')) return;
       await db.collection('history').doc(hSel).delete();
@@ -4474,6 +4529,27 @@ const E=[
 ["เครดิตรูป – English (ไม่บังคับ ถ้าไม่กรอกภาษาอื่น จะใช้ข้อความนี้ทุกภาษา)", "Image credit – English (optional; used for every language if the others are blank)", "画像クレジット – English（任意。他の言語が空欄の場合は全言語でこの文を使用）"],
 ["เครดิตรูป – ไทย (ไม่บังคับ)", "Image credit – Thai (optional)", "画像クレジット – タイ語（任意）"],
 ["เครดิตรูป – 日本語 (ไม่บังคับ)", "Image credit – Japanese (optional)", "画像クレジット – 日本語（任意）"],
+["เข้าสู่ระบบด้วย Google", "Sign in with Google", "Googleでログイン"],
+["สมัครด้วย Google", "Sign up with Google", "Googleで登録"],
+["อีเมลนี้มีบัญชีอยู่แล้ว", "This email already has an account", "このメールアドレスは登録済みです"],
+["บัญชี Google นี้สมัครเล่นเกมนี้ไว้แล้ว ต้องการเข้าสู่ระบบไหม?", "This Google account is already registered. Do you want to sign in?", "このGoogleアカウントは登録済みです。ログインしますか？"],
+["กำลังเปิดหน้าต่าง Google... อาจใช้เวลาสักครู่ ไม่ต้องกดซ้ำ", "Opening the Google window... this may take a moment, no need to click again", "Googleのウィンドウを開いています…少し時間がかかる場合があります。再度押す必要はありません"],
+["ซ่อนประวัติ", "Hide history", "履歴を非表示"],
+["แสดงประวัติ", "Show history", "履歴を表示"],
+["(ซ่อนอยู่)", "(hidden)", "（非表示）"],
+["ขอเพิ่มประวัติ", "Request a history entry", "歴史の追加を依頼"],
+["กรอกข้อมูลประวัติแล้วส่งเรื่อง แอดมินจะตรวจสอบก่อนเพิ่มในเว็บ", "Fill in the history details and submit. An admin will review before adding it to the site.", "歴史の情報を入力して送信してください。管理者が確認してからサイトに追加します。"],
+["ชื่อคลังเสียงหรือโปรแกรม", "Voicebank or software name", "ボイスバンクまたはソフトの名前"],
+["โปรแกรมที่ใช้ (ถ้าทราบ)", "Software used (if known)", "使用ソフト（わかれば）"],
+["ข้อมูลประวัติ", "History details", "歴史の情報"],
+["ลิงก์แหล่งข้อมูล", "Source link", "出典リンク"],
+["⚠ กรอกชื่อก่อน", "⚠ Enter a name first", "⚠ 先に名前を入力してください"],
+["⚠ กรอกข้อมูลประวัติให้มากกว่านี้", "⚠ Please add more history details", "⚠ 歴史の情報をもう少し入力してください"],
+["⚠ ใส่ลิงก์แหล่งข้อมูลที่ขึ้นต้นด้วย https://", "⚠ Enter a source link starting with https://", "⚠ https:// で始まる出典リンクを入力してください"],
+["✓ ส่งเรื่องแล้ว แอดมินจะตรวจสอบก่อนเพิ่มในเว็บ ขอบคุณที่ช่วยกัน", "✓ Sent. An admin will review it before adding it to the site. Thank you!", "✓ 送信しました。管理者が確認してからサイトに追加します。ご協力ありがとうございます"],
+["นำไปกรอกในฟอร์มประวัติ", "Fill into history form", "歴史フォームに入力"],
+["ปิดเรื่อง (ทำแล้ว)", "Close (done)", "完了として閉じる"],
+["ปิดเรื่องแล้ว", "Closed", "閉じました"],
 ["ลองฟังบน YouTube", "Listen on YouTube", "YouTubeで聴く"],
 ["แจ้งข้อมูลผิด", "Report wrong info", "間違いを報告"],
 ["แก้ข้อมูลที่ผิดแล้วส่งเรื่อง แอดมินจะตรวจสอบก่อนแก้ในเว็บ", "Fix the wrong info and submit. An admin will review it before it changes on the site.", "間違いを直して送信してください。管理者が確認してからサイトに反映します。"],
@@ -5026,7 +5102,7 @@ function vqBoot(){
   return true;
 }
 /* ===== รีเฟรชหน้าไหนก็อยู่หน้านั้น ===== */
-const VQ_SCR='vq_screen', VQ_SCR_FALL={songScreen:'libScreen',reqScreen:'libScreen',friendsScreen:'profScreen',accountScreen:'profScreen',histEditScreen:'hmScreen',hxSecScreen:'hmScreen',fbScreen:'profScreen',fbAdmScreen:'adminScreen',chIntroScreen:'startScreen'};
+const VQ_SCR='vq_screen', VQ_SCR_FALL={hrScreen:'histScreen',songScreen:'libScreen',reqScreen:'libScreen',friendsScreen:'profScreen',accountScreen:'profScreen',histEditScreen:'hmScreen',hxSecScreen:'hmScreen',fbScreen:'profScreen',fbAdmScreen:'adminScreen',chIntroScreen:'startScreen'};
 const VQ_SCR_OK=['setupScreen','onlineScreen','addScreen','rankScreen','libScreen','histScreen','aboutScreen','profScreen','hmScreen','myReqScreen','adminScreen','newScreen'];
 const VQ_NEED_LOGIN=['profScreen','hmScreen','myReqScreen','adminScreen','newScreen'], VQ_NEED_ADMIN=['adminScreen','newScreen'];
 { const _ssV=showScreen; showScreen=function(id){ _ssV(id); if(id&&id!=='lobbyScreen'){ try{ sessionStorage.setItem(VQ_SCR,VQ_SCR_FALL[id]||id); }catch(e){} } }; }
