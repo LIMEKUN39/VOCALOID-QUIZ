@@ -1189,6 +1189,37 @@ html[data-theme=dark] #modal .rsmk:hover{background:rgba(255,255,255,.1)}
 #verifyScreen .gsmail{font:600 1.05rem var(--body);overflow-wrap:anywhere}
 #verifyScreen .vflink{display:block;margin:14px auto 0;padding:6px;border:0;background:none;color:var(--mute);font:600 .9rem var(--body);text-decoration:underline;cursor:pointer}
 /* ===== หน้าแก้ประวัติแบบปุ่ม ===== */
+.lnone{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:48px 20px}
+.lnone .lni{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--mint);color:var(--teal-d);margin-bottom:6px}
+.lnone .lni svg{width:64px;height:64px}
+.lnone b{font:700 1.3rem var(--disp);color:var(--ink)}
+.lnone p{margin:0;max-width:420px;color:var(--mute);line-height:1.55}
+.lnone .go{max-width:220px;margin:0}
+.nwhome{vertical-align:middle;margin:0 0 0 14px;text-align:left;line-height:1.2}
+
+.hcb{position:relative;max-width:560px;margin:14px 0}
+.hcin{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border:2px solid var(--teal-d);border-radius:16px;background:var(--surf);cursor:text;transition:box-shadow .15s}
+.hcb.open .hcin{box-shadow:0 0 0 4px var(--mint2)}
+.hcin .hcs{flex:none;width:20px;height:20px;color:var(--teal-d)}
+.hcin .hcc{flex:none;width:20px;height:20px;color:var(--mute);transition:transform .15s;cursor:pointer}
+.hcb.open .hcc{transform:rotate(180deg)}
+.hcin input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:600 1rem var(--disp);padding:12px 0}
+.hcin input::placeholder{color:var(--teal-d);opacity:1;font-weight:600}
+.hcpop{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;background:var(--surf);border:2px solid var(--teal-d);border-radius:16px;box-shadow:5px 5px 0 var(--mint2);overflow:hidden}
+.hchd{touch-action:none;padding:12px 16px;background:var(--mint);color:var(--mute);font:600 .85rem var(--disp);border-bottom:1px solid var(--line)}
+.hcls{max-height:min(46vh,360px);overflow-y:auto;overscroll-behavior:contain}
+.hcpop{overscroll-behavior:contain}
+.hci{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;font-family:var(--body);color:var(--ink)}
+.hci:last-child{border-bottom:0}
+.hci:hover,.hci.act{background:var(--mint)}
+.hci .ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--mint);color:var(--teal-d)}
+.hci .ic svg{width:20px;height:20px}
+.hci.on{background:var(--mint)}
+.hci.on b{color:var(--teal-d)}
+.hci .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hci b{font:700 1rem var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hci small{color:var(--mute);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hcno{padding:22px 16px;color:var(--mute);text-align:center}
 .hxmenu{display:flex;flex-direction:column;margin-bottom:18px}
 .hxm{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-align:left;cursor:pointer;box-shadow:none;font-family:var(--body)}
 .hxm:hover{background:var(--mint)}
@@ -1345,7 +1376,7 @@ body.ingame #inviteToast{display:none}
 <form id="chatForm" autocomplete="off"><button type="button" id="chatTog" class="ctog" aria-label="แชท" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><i id="chatBadge" hidden>0</i></button><input class="tin" id="chatIn" type="text" maxlength="100" placeholder="พิมพ์ข้อความ..." aria-label="ข้อความแชท"><button class="go" type="submit" id="chatSend">ส่ง</button></form></div>
 <div class="screen" id="startScreen"><main class="hero">
   <div class="copy">
-    <h1>Vocaloid<br>Quiz</h1>
+    <h1>Vocaloid<br>Quiz<button type="button" class="nwopen nwhome" id="nwOpen" hidden><span>เพลงใหม่รายวัน</span><small class="nwbeta">ระบบยังทดสอบอยู่</small></button></h1>
     <p aria-hidden="true">&nbsp;</p>
     <div class="menu"><button class="go" id="playMain" type="button"><span>เล่นเกม<small>เลือกโหมดการเล่น</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="hlinks">
@@ -1469,21 +1500,25 @@ body.ingame #inviteToast{display:none}
   </div></div>
 </div></div>
 <div class="screen hide" id="hrScreen"><div class="page wide">
-  <aside class="side"><button class="back" id="hrBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ขอเพิ่มประวัติ</h2><p>กรอกข้อมูลประวัติแล้วส่งเรื่อง แอดมินจะตรวจสอบก่อนเพิ่มในเว็บ</p>
-  <div class="panel"><div class="addbox">
-    <label class="fl" for="hrName">ชื่อคลังเสียงหรือโปรแกรม</label><input id="hrName" type="text" maxlength="60" autocomplete="off">
-    <label class="fl" for="hrProg">โปรแกรมที่ใช้ (ถ้าทราบ)</label><input id="hrProg" type="text" maxlength="60" autocomplete="off">
-    <label class="fl" for="hrText">ข้อมูลประวัติ</label><textarea id="hrText" rows="7" maxlength="2000"></textarea>
-    <label class="fl" for="hrSrc">ลิงก์แหล่งข้อมูล</label><input id="hrSrc" type="url" placeholder="https://..." autocomplete="off">
-    <label class="fl" for="hrNote">หมายเหตุถึงแอดมิน (ไม่บังคับ)</label><textarea id="hrNote" maxlength="500"></textarea>
+  <aside class="side"><button class="back" id="hrBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ขอเพิ่มประวัติ</h2></aside>
+  <div class="panel"><div class="addbox" id="hrForm">
+    <div class="note">กรอกข้อมูลประวัติแล้วส่งเรื่อง แอดมินจะตรวจสอบก่อนเพิ่มในเว็บ</div>
+    <div id="hrMenu" class="hxmenu"></div>
     <div class="row"><button class="go" id="hrSend" type="button" style="max-width:260px">ส่งเรื่อง</button></div>
     <div class="note" id="hrMsg" role="status"></div>
+    <div id="hrHold" hidden>
+      <div class="hxg" data-t="ชื่อคลังเสียงหรือโปรแกรม"><label class="fl" for="hrName">ชื่อคลังเสียงหรือโปรแกรม</label><input id="hrName" type="text" maxlength="60" autocomplete="off"></div>
+      <div class="hxg" data-t="โปรแกรมที่ใช้ (ถ้าทราบ)"><label class="fl" for="hrProg">โปรแกรมที่ใช้ (ถ้าทราบ)</label><input id="hrProg" type="text" maxlength="60" autocomplete="off"></div>
+      <div class="hxg" data-t="ข้อมูลประวัติ"><label class="fl" for="hrText">ข้อมูลประวัติ</label><textarea id="hrText" rows="10" maxlength="2000"></textarea></div>
+      <div class="hxg" data-t="ลิงก์แหล่งข้อมูล"><label class="fl" for="hrSrc">ลิงก์แหล่งข้อมูล</label><input id="hrSrc" type="url" placeholder="https://..." autocomplete="off"></div>
+      <div class="hxg" data-t="หมายเหตุถึงแอดมิน (ไม่บังคับ)"><label class="fl" for="hrNote">หมายเหตุถึงแอดมิน (ไม่บังคับ)</label><textarea id="hrNote" maxlength="500"></textarea></div>
+    </div>
   </div></div>
 </div></div>
 <div class="screen hide" id="histScreen"><div class="page libpage">
-  <div class="libhead"><h2>ประวัติ</h2><button class="go alt" id="hrOpen" type="button" style="max-width:220px;margin-left:auto">ขอเพิ่มประวัติ</button><button type="button" class="nwopen" id="nwOpen" hidden><span>เพลงใหม่รายวัน</span><small class="nwbeta">ระบบยังทดสอบอยู่</small></button></div>
+  <div class="libhead"><h2>ประวัติ</h2><button class="go alt" id="hrOpen" type="button" style="max-width:220px;margin-left:auto">ขอเพิ่มประวัติ</button></div>
   <div class="hbar"><div class="hseg" id="hMode"><button type="button" data-mode="soft">ประวัติโปรแกรมเสียงสังเคราะห์</button><button type="button" data-mode="voice">ประวัติคลังเสียง</button></div>
-  <button type="button" class="hpick" id="hPick" aria-haspopup="dialog"><span class="hpk">เลือกประวัติ</span><b id="hPickN"></b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  <button type="button" class="hpick" id="hPick" style="display:none" tabindex="-1" aria-hidden="true" aria-haspopup="dialog"><span class="hpk">เลือกประวัติ</span><b id="hPickN"></b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="hcb" id="hCb"><div class="hcin" id="hCbBox"><svg class="hcs" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hCbQ" type="text" role="combobox" aria-expanded="false" aria-controls="hCbList" autocomplete="off" spellcheck="false"><svg class="hcc" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="hcpop" id="hCbPop" hidden><div class="hchd" id="hCbHd"></div><div class="hcls" id="hCbList" role="listbox"></div></div></div></div>
   <div class="hadm" id="hAdm" hidden></div>
   <div class="hbox"><div class="hside" id="hSide"></div><div class="hdetail" id="hDetail"></div></div>
 </div></div>
@@ -3236,7 +3271,7 @@ function pgGo(cur,dir){
   const el=$(PAGES[i]); el.scrollTop=dir>0?0:el.scrollHeight;
 }
 addEventListener('wheel',e=>{
-  const cur=pgCur(); if(!cur||e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX)) return;
+  const cur=pgCur(); if(!cur||e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX)||(e.target.closest&&e.target.closest('#hCbPop'))) return;
   const dir=e.deltaY>0?1:-1;
   if(!atEdge(e.target,$(cur),dir)){ pgAcc=0; return; }
   const now=Date.now(); if(now<pgCool) return;
@@ -3247,7 +3282,7 @@ addEventListener('wheel',e=>{
 addEventListener('touchstart',e=>{ pgTouchY=e.touches.length===1?e.touches[0].clientY:null; },{passive:true});
 addEventListener('touchend',e=>{
   if(pgTouchY===null) return; const cur=pgCur(); const dy=pgTouchY-e.changedTouches[0].clientY; pgTouchY=null;
-  if(!cur||Math.abs(dy)<90||Date.now()<pgCool) return;
+  if(!cur||Math.abs(dy)<90||Date.now()<pgCool||(e.target.closest&&e.target.closest('#hCbPop'))) return;
   const dir=dy>0?1:-1; if(atEdge(e.target,$(cur),dir)) pgGo(cur,dir);
 },{passive:true});
 
@@ -3324,7 +3359,7 @@ function renderLib(reset){
   const q=$('libQ').value.trim().toLowerCase();
   const rows=q?SONGS.filter(s=>libText(s).includes(q)):SONGS;
   $('libTotal').innerHTML='<span>เพลงทั้งหมด</span> <b>'+SONGS.length+'</b>';
-  $('libList').scrollTop=reset?0:$('libList').scrollTop; $('libList').innerHTML=rows.slice(0,600).map(s=>'<button type="button" class="lcard" data-k="'+esc(songKey(s))+'"><img src="https://i.ytimg.com/vi/'+esc(songKey(s))+'/mqdefault.jpg" alt="" loading="lazy"><div class="t">'+esc(s.title)+'</div><div class="m">'+esc(s.composer||s.vocal||'')+'</div></button>').join('')||'<div class="note">ไม่พบเพลงที่ค้นหา</div>';
+  $('libList').scrollTop=reset?0:$('libList').scrollTop; $('libList').innerHTML=rows.slice(0,600).map(s=>'<button type="button" class="lcard" data-k="'+esc(songKey(s))+'"><img src="https://i.ytimg.com/vi/'+esc(songKey(s))+'/mqdefault.jpg" alt="" loading="lazy"><div class="t">'+esc(s.title)+'</div><div class="m">'+esc(s.composer||s.vocal||'')+'</div></button>').join('')||'<div class="lnone"><span class="lni"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 44V16l20-5v28" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17" cy="45" rx="8" ry="6" fill="#0f766e"/><ellipse cx="37" cy="40" rx="8" ry="6" fill="#0f766e"/><circle cx="48" cy="17" r="11" fill="#1aa398" stroke="#e3f4f0" stroke-width="3"/><text x="48" y="22.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#fff">?</text></svg></span><b>ไม่พบเพลงที่ค้นหา</b><p>เพลงโปรดของคุณยังไม่มีในเว็ปเหรอ กดปุ่มขอเพิ่มเพลง เพื่อขอเพิ่มเพลงโปรดของคุณเลย</p></div>';
 }
 $('libQ').oninput=()=>renderLib(true);
 $('libList').onclick=e=>{ const b=e.target.closest('.lcard'); if(b) openSong(b.dataset.k); };
@@ -3392,10 +3427,11 @@ $('rqSend').onclick=async()=>{
 
 
 /* ----- ขอเพิ่มประวัติ ----- */
+$('libList').addEventListener('click',e=>{ if(e.target.closest('[data-lnone]')) $('reqAddBtn').click(); });
 $('hrOpen').onclick=()=>{
   if(!FB_ON||!db){ alert('ระบบยังไม่พร้อม ลองอีกครั้ง'); return; }
   if(!acct){ alert('ต้องล็อกอินก่อน'); openLogin(); return; }
-  ['hrName','hrProg','hrText','hrSrc','hrNote'].forEach(i=>{ $(i).value=''; }); $('hrMsg').textContent=''; $('hrSend').disabled=false; showScreen('hrScreen');
+  ['hrName','hrProg','hrText','hrSrc','hrNote'].forEach(i=>{ $(i).value=''; }); $('hrMsg').textContent=''; $('hrSend').disabled=false; hrMenuR(); showScreen('hrScreen');
 };
 $('hrBack').onclick=()=>showScreen('histScreen');
 $('hrSend').onclick=async()=>{
@@ -3407,9 +3443,16 @@ $('hrSend').onclick=async()=>{
   if(!/^https?:\/\/\S+$/i.test(src)){ m('⚠ ใส่ลิงก์แหล่งข้อมูลที่ขึ้นต้นด้วย https://'); return; }
   const doc={old:null,type:'hist',uid:acct.uid,name:String((profile&&profile.name)||'').slice(0,40),songId:'',songKey:'',songTitle:'',data:{name:name.slice(0,60),program:v('hrProg').slice(0,60),text:text.slice(0,2000),src:src.slice(0,300)},note:v('hrNote').slice(0,500),status:'pending',ts:firebase.firestore.FieldValue.serverTimestamp()};
   m('กำลังส่ง...'); $('hrSend').disabled=true;
-  try{ await reqAdd(doc); m('✓ ส่งเรื่องแล้ว แอดมินจะตรวจสอบก่อนเพิ่มในเว็บ ขอบคุณที่ช่วยกัน'); setTimeout(()=>{ if(!$('hrScreen').classList.contains('hide')) showScreen('histScreen'); },1800); }
+  try{ await reqAdd(doc); hrMenuR(); m('✓ ส่งเรื่องแล้ว แอดมินจะตรวจสอบก่อนเพิ่มในเว็บ ขอบคุณที่ช่วยกัน'); setTimeout(()=>{ if(!$('hrScreen').classList.contains('hide')) showScreen('histScreen'); },1800); }
   catch(err){ m('⚠ ส่งไม่สำเร็จ ('+(err.code||err.message)+') ตรวจกฎ Firestore ของคำร้อง'); $('hrSend').disabled=false; }
 };
+const hrSum=g=>[...g.querySelectorAll('input,textarea')].map(e=>e.value.trim()).filter(Boolean).join(' · ');
+function hrMenuR(){
+  const el=$('hrMenu'); if(!el) return;
+  el.innerHTML=[...$('hrHold').children].map((g,i)=>{ const sm=hrSum(g); return '<button type="button" class="hxm" data-hg="'+i+'"><span class="tx"><b>'+esc(g.dataset.t)+'</b><small'+(sm?'':' class="em"')+'>'+esc(sm?(sm.length>70?sm.slice(0,70)+'…':sm):'ยังไม่ได้กรอก')+'</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>'; }).join('');
+}
+[...$('hrHold').children].forEach((c,i)=>{ c.dataset.i=i; });
+$('hrMenu').onclick=e=>{ const b=e.target.closest('[data-hg]'); if(!b) return; const g=$('hrHold').children[+b.dataset.hg]; if(!g) return; hxOpenG=g; hxRet='hr'; $('hxsHead').textContent=g.dataset.t; $('hxSecBody').appendChild(g); showScreen('hxSecScreen'); const f=g.querySelector('input,textarea'); if(f) f.focus(); };
 const HRL=d=>{ d=d||{}; const l=(k,x)=>x?'<div class="mrdf"><span class="k">'+esc(k)+'</span><b>'+esc(x)+'</b></div>':''; return l('โปรแกรม',d.program)+l('ข้อมูล',String(d.text||'').slice(0,300))+l('แหล่งข้อมูล',d.src); };
 
 /* ----- แอดมิน: ตรวจคำร้อง ----- */
@@ -3568,7 +3611,7 @@ function renderHist(){
   { const pool=hMode==='soft'?E:C; if(!pool[hSel]) hSel=Object.keys(pool)[0]||''; }
   document.querySelectorAll('#hMode button').forEach(b=>{ b.classList.toggle('on',b.dataset.mode===hMode); b.textContent=pk(b.dataset.mode==='soft'?HL.soft:HL.voice); });
   { const _p=hMode==='soft'?E[hSel]:C[hSel]; $('hPickN').textContent=_p?(hMode==='soft'?pk(_p.n):_p.n):''; }
-  $('hpT').textContent=pk(HL.pickT); $('hPick').querySelector('.hpk').textContent=pk(HL.pick);
+  $('hpT').textContent=pk(HL.pickT); $('hPick').querySelector('.hpk').textContent=pk(HL.pick); hCbSync();
   $('hEras').innerHTML=(hMode==='soft'?Object.keys(E).filter(k=>k!=='others').map(k=>[k,pk(E[k].n)]):Object.keys(C).map(k=>[k,C[k].n])).map(a=>'<button type="button" class="chip'+(a[0]===hSel?' on':'')+'" data-sel="'+a[0]+'">'+esc(a[1])+(hHid.has(a[0])?' <small>'+esc('(ซ่อนอยู่)')+'</small>':'')+'</button>').join('');
   let side, det;
   if(!hSel){ side=''; det='<p>'+esc(pk(HL.empty))+'</p>'; }
@@ -3677,21 +3720,24 @@ $('hmBulkBtn').onclick=async()=>{
     l=l.trim(); if(!l||l[0]==='#') return;
     const a=l.split('|').map(x=>x.trim()), key=(a[0]||'').toLowerCase();
     if(a.length<5||!/^[a-z0-9_-]{2,30}$/.test(key)||!a[1]||!(a[4]||a[5]||a[6])){ bad.push(i+1); return; }
-    if(HX.E[key]||HX.C[key]||seen.has(key)){ dup.push(key); return; }
-    seen.add(key);
+    if(HX.E[key]||seen.has(key)){ dup.push(key); return; }
+    const isOw=!!HX.C[key]; seen.add(key);
     const era=HX.E[a[2]]?a[2]:'others', also=(a[3]||'').split(',').map(x=>x.trim()).filter(x=>HX.E[x]&&x!==era);
     const th=a[4]||a[5]||a[6], en=a[5]||a[4]||a[6], ja=a[6]||a[5]||a[4];
     let sl=a[7]||'', su=a[8]||''; if(!su&&/^https?:\/\//i.test(sl)){ su=sl; }
     const src=/^https?:\/\//i.test(su)?[{l:(sl&&sl!==su)?sl:su,u:su}]:[];
     rows.push({key,d:{kind:'char',n:a[1].slice(0,60),era,also,unv:false,t:{th,en,ja},src,img:'',imgc:'',ts:Date.now()}});
+    if(isOw){ const x=rows[rows.length-1]; x.ow=true; delete x.d.img; delete x.d.imgc; x.d.unv=!!HX.C[key].unv; }
   });
+  const owN=rows.filter(x=>x.ow).length;
+  if(owN&&!confirm('มีรหัสซ้ำกับของเดิม '+owN+' ตัว: '+rows.filter(x=>x.ow).map(x=>x.d.n).join(', ')+'\n\nต้องการทับข้อมูลเดิมเลยไหม?\nกด "ตกลง" = ทับ (รูปและเครดิตรูปเดิมจะคงไว้)\nกด "ยกเลิก" = ข้ามตัวที่ซ้ำ')){ rows.filter(x=>x.ow).forEach(x=>dup.push(x.key)); for(let k=rows.length-1;k>=0;k--) if(rows[k].ow) rows.splice(k,1); }
   if(!rows.length){ msg('ไม่มีรายการให้นำเข้า (ซ้ำกับที่มีอยู่ '+dup.length+(dup.length?': '+dup.join(', '):'')+' · รูปแบบผิด '+bad.length+(bad.length?' บรรทัดที่ '+bad.join(', '):'')+')'); return; }
   if(!confirm('นำเข้าประวัติ '+rows.length+' ตัว: '+rows.map(r=>r.d.n).join(', ')+(dup.length?'\n\nข้ามที่ซ้ำ: '+dup.join(', '):'')+(bad.length?'\n\nรูปแบบผิดบรรทัดที่ '+bad.join(', ')+' (ข้าม)':''))) return;
   msg('กำลังนำเข้า...'); $('hmBulkBtn').disabled=true;
   try{
-    const b=db.batch(); rows.forEach(r=>b.set(db.collection('history').doc(r.key),r.d)); await b.commit();
+    const b=db.batch(); rows.forEach(r=>{ const ref=db.collection('history').doc(r.key); if(r.ow) b.set(ref,r.d,{merge:true}); else b.set(ref,r.d); }); await b.commit();
     await loadHist(true); renderHM(); $('hmBulkTx').value='';
-    msg('นำเข้า '+rows.length+' ตัวแล้ว'+(dup.length?' (ข้ามซ้ำ '+dup.length+')':'')+(bad.length?' (รูปแบบผิด '+bad.length+' บรรทัด)':''));
+    msg('นำเข้า '+rows.length+' ตัวแล้ว'+(rows.some(x=>x.ow)?' (ทับของเดิม '+rows.filter(x=>x.ow).length+')':'')+(dup.length?' (ข้ามซ้ำ '+dup.length+')':'')+(bad.length?' (รูปแบบผิด '+bad.length+' บรรทัด)':''));
   }catch(e){ msg('⚠ นำเข้าไม่สำเร็จ ('+(e.code||e.message)+') ตรวจกฎ Firestore ของ history'); }
   $('hmBulkBtn').disabled=false;
 };
@@ -3719,8 +3765,9 @@ function hxMenu(){
 }
 let hxOpenG=null;
 [...$('hxHold').children].forEach((c,i)=>{ c.dataset.i=i; });
-$('hxMenu').onclick=e=>{ const b=e.target.closest('[data-hg]'); if(!b) return; const g=$('hxHold').children[+b.dataset.hg]; if(!g) return; hxOpenG=g; $('hxsHead').textContent=g.dataset.t; $('hxSecBody').appendChild(g); showScreen('hxSecScreen'); const f=g.querySelector('input:not([readonly]):not([type=checkbox]),textarea,select'); if(f) f.focus(); };
-function hxSecClose(){ if(hxOpenG){ const h=$('hxHold'); h.appendChild(hxOpenG); hxOpenG=null; [...h.children].sort((a,b)=>a.dataset.i-b.dataset.i).forEach(c=>h.appendChild(c)); } hxMenu(); showScreen('histEditScreen'); }
+$('hxMenu').onclick=e=>{ const b=e.target.closest('[data-hg]'); if(!b) return; const g=$('hxHold').children[+b.dataset.hg]; if(!g) return; hxOpenG=g; hxRet='hx'; $('hxsHead').textContent=g.dataset.t; $('hxSecBody').appendChild(g); showScreen('hxSecScreen'); const f=g.querySelector('input:not([readonly]):not([type=checkbox]),textarea,select'); if(f) f.focus(); };
+let hxRet='hx';
+function hxSecClose(){ const hr=hxRet==='hr'; if(hxOpenG){ const h=hr?$('hrHold'):$('hxHold'); h.appendChild(hxOpenG); hxOpenG=null; [...h.children].sort((a,b)=>a.dataset.i-b.dataset.i).forEach(c=>h.appendChild(c)); } if(hr){ hrMenuR(); showScreen('hrScreen'); } else { hxMenu(); showScreen('histEditScreen'); } }
 $('hxsBack').onclick=hxSecClose; $('hxsDone').onclick=hxSecClose;
 
 async function hAct(a){
@@ -3745,6 +3792,51 @@ async function hAct(a){
   }catch(e){ alert('ทำไม่สำเร็จ ('+(e.code||e.message)+')'); }
 }
 { const _ca=checkAdmin; checkAdmin=async function(){ await _ca(); if(!$('histScreen').classList.contains('hide')) renderHist(); }; }
+
+/* ----- ช่องค้นหา/เลือกประวัติ ----- */
+let hCbAct=-1, hcLock=null;
+/* ขณะเปิดรายการ ห้ามหน้าด้านหลังเลื่อนไม่ว่าทิศไหน */
+$('histScreen').addEventListener('scroll',()=>{ if(hcLock!==null&&$('histScreen').scrollTop!==hcLock) $('histScreen').scrollTop=hcLock; },{passive:true});
+const hCbPool=()=>{ const vis=o=>{ if(isAdmin) return o; const r={}; Object.keys(o).forEach(k=>{ if(!hHid.has(k)) r[k]=o[k]; }); return r; };
+  if(hMode==='soft'){ const E=vis(HX.E); return Object.keys(E).filter(k=>k!=='others').map(k=>({k,n:pk(E[k].n),sub:'',hay:[E[k].n.th,E[k].n.en,E[k].n.ja,k].join(' ')})); }
+  const C=vis(HX.C); return Object.keys(C).map(k=>({k,n:C[k].n,sub:hEras(C[k]),hay:[C[k].n,k,hEras(C[k])].join(' ')})); };
+const HCI_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>';
+const HCI_CHK='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function hCbSync(){
+  const q=$('hCbQ'); if(!q) return; const pool=hCbPool(), cur=pool.find(x=>x.k===hSel);
+  q.placeholder=cur?cur.n:pk({th:'ค้นหาประวัติ',en:'Search history',ja:'履歴を検索'});
+  if(!$('hCbPop').hidden) hCbList();
+}
+function hCbList(){
+  const q=$('hCbQ').value.trim().toLowerCase(), pool=hCbPool(), all=pool.length;
+  const list=q?pool.filter(x=>x.hay.toLowerCase().includes(q)):pool;
+  $('hCbHd').textContent=pk({th:'ทั้งหมด ('+all+')',en:'All ('+all+')',ja:'すべて（'+all+'）'})+(q?' · '+pk({th:'พบ '+list.length,en:'found '+list.length,ja:list.length+'件'}):'');
+  hCbAct=-1; $('hCbList').style.touchAction='none';
+  $('hCbList').innerHTML=list.map(x=>'<button type="button" class="hci'+(x.k===hSel?' on':'')+'" role="option" data-hs="'+esc(x.k)+'"><span class="tx"><b>'+esc(x.n)+(hHid.has(x.k)?' <small>'+esc('(ซ่อนอยู่)')+'</small>':'')+'</b>'+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'</span></button>').join('')||'<div class="hcno">'+esc(pk({th:'ไม่พบประวัติที่ค้นหา',en:'No history found',ja:'該当する履歴がありません'}))+'</div>';
+  { const L=$('hCbList'); L.style.touchAction=L.scrollHeight>L.clientHeight+1?'pan-y':'none'; }
+}
+function hCbOpen(){ if(!$('hCbPop').hidden) return; $('hCbPop').hidden=false; $('hCb').classList.add('open'); $('hCbQ').setAttribute('aria-expanded','true'); hCbList(); const on=$('hCbList').querySelector('.on'); if(on) on.scrollIntoView({block:'nearest'}); }
+function hCbClose(){ hcLock=null; $('hCbPop').hidden=true; $('hCb').classList.remove('open'); $('hCbQ').setAttribute('aria-expanded','false'); $('hCbQ').value=''; }
+function hCbPick(k){ hSel=k; hCbClose(); $('hCbQ').blur(); renderHist(); }
+$('hCbQ').addEventListener('focus',hCbOpen);
+$('hCbQ').addEventListener('input',()=>{ if($('hCbPop').hidden) hCbOpen(); else hCbList(); });
+$('hCbBox').addEventListener('click',e=>{ if(e.target.closest('.hcc')&&!$('hCbPop').hidden){ hCbClose(); $('hCbQ').blur(); } else { $('hCbQ').focus(); hCbOpen(); } });
+$('hCbList').addEventListener('click',e=>{ const b=e.target.closest('[data-hs]'); if(b) hCbPick(b.dataset.hs); });
+$('hCbQ').addEventListener('keydown',e=>{
+  const items=[...$('hCbList').querySelectorAll('.hci')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!items.length) return; hCbAct=(hCbAct+(e.key==='ArrowDown'?1:-1)+items.length)%items.length; items.forEach((x,i)=>x.classList.toggle('act',i===hCbAct)); items[hCbAct].scrollIntoView({block:'nearest'}); }
+  else if(e.key==='Enter'){ e.preventDefault(); const t=items[hCbAct>=0?hCbAct:0]; if(t) hCbPick(t.dataset.hs); }
+  else if(e.key==='Escape'){ hCbClose(); $('hCbQ').blur(); }
+});
+document.addEventListener('mousedown',e=>{ if(!$('hCbPop').hidden&&!e.target.closest('#hCb')) hCbClose(); });
+/* เลื่อนในกรอบรายการแล้วหน้าด้านหลังต้องไม่เลื่อนตาม (แม้รายการจะสั้นหรือเลื่อนสุดแล้ว) */
+{ const guard=(e,dy)=>{ const L=$('hCbList'); if(!L.contains(e.target)){ if(e.cancelable) e.preventDefault(); return; }
+    const can=L.scrollHeight>L.clientHeight+1, top=L.scrollTop<=0, bot=L.scrollTop+L.clientHeight>=L.scrollHeight-1;
+    if(!can||(dy<0&&top)||(dy>0&&bot)){ if(e.cancelable) e.preventDefault(); } };
+  $('hCbPop').addEventListener('wheel',e=>guard(e,e.deltaY),{passive:false});
+  let ty=0; $('hCbPop').addEventListener('touchstart',e=>{ ty=e.touches[0].clientY; },{passive:true});
+  $('hCbPop').addEventListener('touchmove',e=>guard(e,ty-e.touches[0].clientY),{passive:false}); }
+
 const hpClose=()=>{ $('hPickModal').hidden=true; };
 $('hPick').onclick=()=>{ $('hPickModal').hidden=false; const on=$('hEras').querySelector('.on'); (on||$('hEras').querySelector('.chip')||$('hpX')).focus(); };
 $('hpX').onclick=hpClose;
@@ -4550,6 +4642,7 @@ const E=[
 ["นำไปกรอกในฟอร์มประวัติ", "Fill into history form", "歴史フォームに入力"],
 ["ปิดเรื่อง (ทำแล้ว)", "Close (done)", "完了として閉じる"],
 ["ปิดเรื่องแล้ว", "Closed", "閉じました"],
+["เพลงโปรดของคุณยังไม่มีในเว็ปเหรอ กดปุ่มขอเพิ่มเพลง เพื่อขอเพิ่มเพลงโปรดของคุณเลย", "Your favorite song isn't on the site yet? Press the Request a song button to ask for it!", "お気に入りの曲がまだサイトにありませんか？「曲の追加をリクエスト」ボタンから依頼してください！"],
 ["ลองฟังบน YouTube", "Listen on YouTube", "YouTubeで聴く"],
 ["แจ้งข้อมูลผิด", "Report wrong info", "間違いを報告"],
 ["แก้ข้อมูลที่ผิดแล้วส่งเรื่อง แอดมินจะตรวจสอบก่อนแก้ในเว็บ", "Fix the wrong info and submit. An admin will review it before it changes on the site.", "間違いを直して送信してください。管理者が確認してからサイトに反映します。"],
@@ -4748,7 +4841,7 @@ window.addEventListener('popstate',e=>{
     if(!confirm(pk({th:'ออกจากห้องใช่ไหม?',en:'Leave the room?',ja:'ルームを退出しますか？'}))){ hsStack.length=i; stay(); return; }
     leaveRoom(); hsRep=Date.now()+900; return;
   }
-  if(t==='game'||t==='hxSecScreen'||t==='lobbyScreen') t=t==='hxSecScreen'?'histEditScreen':'startScreen';
+  if(t==='game'||t==='hxSecScreen'||t==='lobbyScreen') t=t==='hxSecScreen'?(hxRet==='hr'?'hrScreen':'histEditScreen'):'startScreen';
   if(t==='verifyScreen'||(t==='loginScreen'&&acct)) t='startScreen';
   if(!$(t)) t='startScreen';
   hsStack[Math.min(i,hsStack.length-1)]=t; hsStack.length=Math.min(hsStack.length,i+1); hsCur=t; hsCand=t; hsN=0;
