@@ -2,6 +2,7 @@
 <html lang="en" translate="no">
 <head>
 <script>try{{const t=localStorage.getItem('vq_theme'),c=localStorage.getItem('vq_char'),h=document.documentElement;if(t==='dark')h.setAttribute('data-theme','dark');if(['teto','neru','rinlen','kaito','luka','gumi','ui'].indexOf(c)>=0)h.setAttribute('data-char',c)}}catch(e){}</script>
+<script>try{var u=new URL(location.href);if(u.searchParams.has('fbclid')){u.searchParams.delete('fbclid');history.replaceState(history.state,'',u.pathname+(u.search||'')+u.hash)}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1194,8 +1195,17 @@ html[data-theme=dark] #modal .rsmk:hover{background:rgba(255,255,255,.1)}
 .lnone .lni svg{width:64px;height:64px}
 .lnone b{font:700 1.3rem var(--disp);color:var(--ink)}
 .lnone p{margin:0;max-width:420px;color:var(--mute);line-height:1.55}
+.lnone.hcn{padding:22px 16px;gap:6px}.lnone.hcn .lni{width:68px;height:68px}.lnone.hcn .lni svg{width:46px;height:46px}.lnone.hcn b{font-size:1.1rem}.lnone.hcn p{font-size:.95rem}
 .lnone .go{max-width:220px;margin:0}
-.nwhome{vertical-align:middle;margin:0 0 0 14px;text-align:left;line-height:1.2}
+.nwhome{vertical-align:middle;margin:0 0 0 .16em;text-align:left;line-height:1.2}
+.hero h1{white-space:nowrap}.nwopen.nwhome{white-space:nowrap}
+.nwopen.nwhome{display:inline-flex;align-items:center;gap:.6em;font-size:max(.17em,11px);padding:.4em 1.2em .4em .45em;border:0;border-radius:999px;background:linear-gradient(135deg,var(--teal-d,#0f766e),var(--teal,#14a398));color:#fff;box-shadow:0 .25em 0 rgba(8,70,64,.35),0 .5em 1.1em -.5em rgba(15,118,110,.6);transition:transform .15s,box-shadow .15s}
+.nwopen.nwhome:hover{background:linear-gradient(135deg,var(--teal-d,#0f766e),var(--teal,#14a398));color:#fff;transform:translateY(-.12em);box-shadow:0 .37em 0 rgba(8,70,64,.35),0 .75em 1.4em -.5em rgba(15,118,110,.6)}
+.nwopen.nwhome:active{transform:translateY(.12em);box-shadow:0 .06em 0 rgba(8,70,64,.35)}
+.nwopen.nwhome .nwic{flex:none;width:2.15em;height:2.15em;padding:.45em;box-sizing:border-box;border-radius:50%;background:rgba(255,255,255,.2)}
+.nwopen.nwhome .nwtx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;padding:0;margin:0}
+.nwopen.nwhome .nwtx>span{font:700 1em var(--disp);color:#fff;text-transform:none;letter-spacing:0;margin:0;padding:0}
+
 
 .hcb{position:relative;max-width:560px;margin:14px 0}
 .hcin{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border:2px solid var(--teal-d);border-radius:16px;background:var(--surf);cursor:text;transition:box-shadow .15s}
@@ -1207,6 +1217,7 @@ html[data-theme=dark] #modal .rsmk:hover{background:rgba(255,255,255,.1)}
 .hrow .hcb{order:1;flex:1 1 320px;max-width:560px;margin:0}
 @media(min-width:520px){.hrow{flex-wrap:nowrap;gap:8px}.hrow .hcb{flex:1 1 120px;min-width:0}.hrow .hfd{flex:0 1 130px!important;min-width:96px!important;width:130px}.hrow #hrOpen{padding:0 10px!important;font-size:13px!important}}
 @media(min-width:520px){.hrow .hfd{order:4!important;margin-left:auto!important;flex:0 0 auto!important;width:auto!important;min-width:0!important}.hrow .hfd .hfbox{min-height:50px;border-color:transparent;background:transparent;box-shadow:none;padding:6px 8px;border-radius:12px}.hrow .hfd .hfbox:hover,.hrow .hfd.open .hfbox{background:var(--mint)}.hrow .hfd.open .hfbox{box-shadow:none}.hrow .hfd .hftags{flex:0 0 auto}.hrow .hfd .hfpop{left:auto;right:0;width:260px}.hrow .hfd.open .hfc{transform:none}.hrow .hfd .hfc{width:22px;height:22px}}
+#abEd{display:block;width:100%}#abEd .hseg{display:inline-flex;width:auto;max-width:100%;margin:6px 0 0;position:static}#abEd textarea{display:block;width:100%;box-sizing:border-box;min-height:420px;margin-top:12px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;line-height:1.6;resize:vertical}#abEd .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .hrow #hrOpen{order:3;flex:0 0 auto;width:auto;max-width:none;margin:0;white-space:nowrap;height:50px;min-height:50px;padding:0 16px;font-size:15px;box-shadow:none;transform:none}
 .hrow .hfd{order:2;flex:0 1 230px;min-width:200px;margin:0}
 .hfd{position:relative}
@@ -1413,7 +1424,7 @@ body.ingame #inviteToast{display:none}
 <form id="chatForm" autocomplete="off"><button type="button" id="chatTog" class="ctog" aria-label="แชท" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><i id="chatBadge" hidden>0</i></button><input class="tin" id="chatIn" type="text" maxlength="100" placeholder="พิมพ์ข้อความ..." aria-label="ข้อความแชท"><button class="go" type="submit" id="chatSend">ส่ง</button></form></div>
 <div class="screen" id="startScreen"><main class="hero">
   <div class="copy">
-    <h1>Vocaloid<br>Quiz<button type="button" class="nwopen nwhome" id="nwOpen" hidden><span>เพลงใหม่รายวัน</span><small class="nwbeta">ระบบยังทดสอบอยู่</small></button></h1>
+    <h1>Vocaloid<br>Quiz<button type="button" class="nwopen nwhome" id="nwOpen" hidden><svg class="nwic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 17v-4.5l4-1v4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.8" cy="17" r="1.4" fill="currentColor"/><circle cx="13.8" cy="15.7" r="1.4" fill="currentColor"/></svg><span class="nwtx"><span>New song</span></span></button></h1>
     <p aria-hidden="true">&nbsp;</p>
     <div class="menu"><button class="go" id="playMain" type="button"><span>เล่นเกม<small>เลือกโหมดการเล่น</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="hlinks">
@@ -1470,7 +1481,7 @@ body.ingame #inviteToast{display:none}
       <div class="hmmsg" id="hmBulkMsg"></div>
     </details></aside>
   <div class="panel hm">
-    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen" class="on" aria-selected="true">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>
+    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen" class="on" aria-selected="true">จัดการประวัติ</button><button type="button" role="tab" data-go="abAdmScreen">จัดการหน้าความรู้</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>
         <div class="hmh"><h3 class="rkh">ประวัติโปรแกรมเสียงสังเคราะห์</h3><button type="button" class="chip" data-hm="add:era">+ เพิ่มโปรแกรม</button></div>
     <div class="hml" id="hmEras"></div>
     <div class="hmh"><h3 class="rkh">ประวัติคลังเสียง</h3><button type="button" class="chip" data-hm="add:char">+ เพิ่มเสียงร้อง</button></div>
@@ -1561,8 +1572,8 @@ body.ingame #inviteToast{display:none}
   <div class="hbox"><div class="hside" id="hSide"></div><div class="hdetail" id="hDetail"></div></div>
 </div></div>
 <div class="screen hide" id="aboutScreen"><div class="page libpage">
-  <div class="libhead"><h2>เสียงสังเคราะห์คืออะไร</h2><h2 id="abCT" hidden></h2><button class="go alt" id="abEdit" type="button" hidden style="max-width:200px;margin-left:auto;min-height:44px">แก้ไขหน้านี้</button></div>
-  <div class="addbox" id="abEd" hidden style="margin-top:16px"><div class="hseg" id="abTabs"><button type="button" data-l="th">ไทย</button><button type="button" data-l="en">English</button><button type="button" data-l="ja">日本語</button></div><textarea id="abTx" style="min-height:420px;margin-top:12px" spellcheck="false"></textarea><div class="note" id="abMsg"></div><div class="row" style="align-items:center"><button class="go" id="abSave" type="button" style="max-width:200px;min-height:52px;height:52px">บันทึก</button><button class="go alt" id="abCancel" type="button" style="max-width:160px;height:52px">ยกเลิก</button><button class="go alt" id="abReset" type="button" style="max-width:220px;height:52px">คืนค่าเดิมทั้งหมด</button></div><p class="note" style="min-height:0">รูปแบบ: <b>#</b> หัวเรื่อง · <b>&gt;</b> ย่อหน้านำ · <b>##</b> หัวข้อย่อย · <b>1.</b> ขั้นตอนเป็นข้อ · บรรทัดอื่น = ย่อหน้า · เว้นบรรทัดได้</p></div>
+  <div class="libhead"><h2>เสียงสังเคราะห์คืออะไร</h2><h2 id="abCT" hidden></h2></div>
+  
   <article class="art">
   <p class="ablead">ซอฟต์แวร์ที่ทำให้คอมพิวเตอร์ ‘ร้องเพลง’ ได้ คุณพิมพ์เนื้อร้อง กำหนดโน้ต แล้วโปรแกรมจะร้องตามให้ นี่คือเทคโนโลยีเบื้องหลังเพลงส่วนใหญ่ในเกมนี้</p>
 <h3>หลักการทำงาน</h3><p>ทีมพัฒนาบันทึกเสียงนักร้องหรือนักพากย์จริงขณะออกเสียงพยางค์จำนวนมาก แล้วนำไปสร้างเป็นคลังเสียง (voicebank) โปรแกรมจะนำเสียงเหล่านี้มาต่อและปรับให้ตรงกับโน้ตและเนื้อร้อง เช่น เสียงของ Hatsune Miku มาจากการบันทึกเสียงของ Saki Fujita</p>
@@ -1622,16 +1633,22 @@ body.ingame #inviteToast{display:none}
     <div class="row"><button class="go" id="fbSend" type="button" style="width:auto;padding:0 28px">ส่งข้อเสนอแนะ</button></div>
     <div class="note" id="fbMsg" style="margin:10px 0 0;min-height:1.4em;font-weight:500"></div>
   </div></div></div></div>
+<div class="screen hide" id="abAdmScreen"><div class="page wide">
+  <aside class="side"><button class="back" id="abAdmBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>จัดการหน้าความรู้</h2><p>แก้ข้อความของหน้า "เสียงสังเคราะห์คืออะไร" ได้ทั้ง 3 ภาษา ผู้เล่นเห็นทันทีหลังบันทึก</p></aside>
+  <div class="panel hm">
+    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="abAdmScreen" class="on" aria-selected="true">จัดการหน้าความรู้</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>
+    <div id="abEd" style="margin-top:6px"><div class="hseg" id="abTabs"><button type="button" data-l="th">ไทย</button><button type="button" data-l="en">English</button><button type="button" data-l="ja">日本語</button></div><textarea id="abTx" style="min-height:420px;margin-top:12px" spellcheck="false"></textarea><div class="note" id="abMsg"></div><div class="row" style="align-items:center"><button class="go" id="abSave" type="button" style="max-width:200px;min-height:52px;height:52px">บันทึก</button><button class="go alt" id="abCancel" type="button" style="max-width:200px;height:52px">ยกเลิกการแก้ไข</button><button class="go alt" id="abReset" type="button" style="max-width:220px;height:52px">คืนค่าเดิมทั้งหมด</button></div><p class="note" style="min-height:0">รูปแบบ: <b>#</b> หัวเรื่อง · <b>&gt;</b> ย่อหน้านำ · <b>##</b> หัวข้อย่อย · <b>1.</b> ขั้นตอนเป็นข้อ · บรรทัดอื่น = ย่อหน้า · เว้นบรรทัดได้</p></div>
+  </div></div></div>
 <div class="screen hide" id="fbAdmScreen"><div class="page wide">
   <aside class="side"><button class="back" id="fbAdmBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ข้อเสนอแนะ</h2><p>ข้อความที่ผู้ใช้ส่งเข้ามา ปักหมุดข้อที่น่าสนใจไว้บนสุด ที่เหลือใหม่สุดอยู่บน</p></aside>
   <div class="panel hm">
-    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen" class="on" aria-selected="true">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>
+    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="abAdmScreen">จัดการหน้าความรู้</button><button type="button" role="tab" data-go="fbAdmScreen" class="on" aria-selected="true">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>
     <div class="fbl" id="fbList"></div>
   </div></div></div>
 <div class="screen hide" id="admMgrScreen"><div class="page wide">
   <aside class="side"><button class="back" id="mgBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ผู้ดูแล</h2><p>เจ้าของเว็บเพิ่มหรือถอดแอดมินได้ที่นี่ เฉพาะบัญชีที่สมัครเล่นเกมนี้แล้ว</p></aside>
   <div class="panel hm">
-    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="on owntab" aria-selected="true">ผู้ดูแล</button></div>
+    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="abAdmScreen">จัดการหน้าความรู้</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="on owntab" aria-selected="true">ผู้ดูแล</button></div>
     <div class="fl" style="margin-top:6px">เพิ่มแอดมิน</div>
     <div class="mgrow"><input class="tin" id="mgQ" maxlength="40" placeholder="พิมพ์ชื่อในเกม (ต้องตรงตัวอักษรต้นชื่อ)" autocomplete="off"><button class="go" id="mgFind" type="button" style="width:auto;padding:0 22px">ค้นหา</button></div>
     <div class="fbl" id="mgRes" style="margin-top:10px"></div>
@@ -1782,7 +1799,7 @@ body.ingame #inviteToast{display:none}
     </details>
   </aside>
   <div class="panel adm">
-    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen" class="on" aria-selected="true">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>    <div class="addbox" style="margin-bottom:22px"><div class="fl" style="font-size:1rem;color:var(--ink)">คำร้องที่รอตรวจ</div><div id="admReq" style="margin-top:10px"></div></div>
+    <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen" class="on" aria-selected="true">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="abAdmScreen">จัดการหน้าความรู้</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>    <div class="addbox" style="margin-bottom:22px"><div class="fl" style="font-size:1rem;color:var(--ink)">คำร้องที่รอตรวจ</div><div id="admReq" style="margin-top:10px"></div></div>
     <div class="addbox">
       <div class="fl" id="admFormTitle" style="font-size:1rem;color:var(--ink)">เพิ่มเพลงใหม่</div>
       <label class="fl" for="admTitle">ชื่อเพลง</label><input id="admTitle" type="text" autocomplete="off">
@@ -2189,7 +2206,7 @@ const COUNTDOWN=5, MAXP=8, CODE_CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 let online=null;   // {host, peer, conns, hostConn, code, myId, roster, players, started, qs, i}
 const mkCode=()=>Array.from({length:4},()=>CODE_CH[Math.random()*CODE_CH.length|0]).join('');
 const loadPeer=()=>new Promise((res,rej)=>{ if(window.Peer) return res(); const t=document.createElement('script'); t.src=PEER_SRC; t.onload=res; t.onerror=()=>rej(new Error('โหลด PeerJS ไม่ได้ (ตรวจอินเทอร์เน็ต)')); document.head.appendChild(t); });
-function showScreen(id){ ['startScreen','setupScreen','onlineScreen','lobbyScreen','addScreen','accountScreen','lbScreen','adminScreen','loginScreen','friendsScreen','rankScreen','libScreen','songScreen','reqScreen','histScreen','histEditScreen','hxSecScreen','hrScreen','newScreen','aboutScreen','profScreen','hmScreen','myReqScreen','fbScreen','fbAdmScreen','admMgrScreen','lookScreen','forgotScreen','verifyScreen','chIntroScreen'].forEach(x=>$(x).classList.add('hide')); if(id) $(id).classList.remove('hide'); }
+function showScreen(id){ ['startScreen','setupScreen','onlineScreen','lobbyScreen','addScreen','accountScreen','lbScreen','adminScreen','loginScreen','friendsScreen','rankScreen','libScreen','songScreen','reqScreen','histScreen','histEditScreen','hxSecScreen','hrScreen','newScreen','aboutScreen','profScreen','hmScreen','myReqScreen','fbScreen','fbAdmScreen','abAdmScreen','admMgrScreen','lookScreen','forgotScreen','verifyScreen','chIntroScreen'].forEach(x=>$(x).classList.add('hide')); if(id) $(id).classList.remove('hide'); }
 function makeChoices(s){
   const wrong=shuffle([...new Set(DECOYS.concat(SONGS.filter(x=>x.title!==s.title).map(x=>x.title)))]).slice(0,3);
   return shuffle([s.title,...wrong]);
@@ -3149,11 +3166,11 @@ function rsFlagged(){
   $('rsFlag').innerHTML=rows.map(([x,k])=>'<li class="rsi fg">'+rsCover(x)+'<span class="rtx"><b>'+esc(x.s.title)+'</b></span><button type="button" class="rsrp" data-rp="'+k+'">'+esc(pk(RSL.rp))+'</button><button type="button" class="rsmk on" data-mk="'+k+'" aria-label="✕">✕</button></li>').join('');
   $('rsFlagHint').style.display=rows.length?'none':'';
 }
-const RAIL={startScreen:'startScreen',rankScreen:'rankScreen',libScreen:'libScreen',songScreen:'libScreen',reqScreen:'libScreen',hrScreen:'histScreen',histScreen:'histScreen',histEditScreen:'histScreen',newScreen:'histScreen',hxSecScreen:'histScreen',aboutScreen:'aboutScreen',profScreen:'profScreen',hmScreen:'profScreen',myReqScreen:'profScreen',fbScreen:'profScreen',fbAdmScreen:'profScreen',lookScreen:'profScreen',admMgrScreen:'profScreen',setupScreen:'startScreen',onlineScreen:'startScreen',lobbyScreen:'startScreen',addScreen:'libScreen',lbScreen:'rankScreen',accountScreen:'profScreen',adminScreen:'profScreen',friendsScreen:'profScreen',loginScreen:'profScreen',forgotScreen:'profScreen',chIntroScreen:'startScreen',verifyScreen:'profScreen'};
+const RAIL={startScreen:'startScreen',rankScreen:'rankScreen',libScreen:'libScreen',songScreen:'libScreen',reqScreen:'libScreen',hrScreen:'histScreen',histScreen:'histScreen',histEditScreen:'histScreen',newScreen:'histScreen',hxSecScreen:'histScreen',aboutScreen:'aboutScreen',profScreen:'profScreen',hmScreen:'profScreen',myReqScreen:'profScreen',fbScreen:'profScreen',fbAdmScreen:'profScreen',abAdmScreen:'profScreen',lookScreen:'profScreen',admMgrScreen:'profScreen',setupScreen:'startScreen',onlineScreen:'startScreen',lobbyScreen:'startScreen',addScreen:'libScreen',lbScreen:'rankScreen',accountScreen:'profScreen',adminScreen:'profScreen',friendsScreen:'profScreen',loginScreen:'profScreen',forgotScreen:'profScreen',chIntroScreen:'startScreen',verifyScreen:'profScreen'};
 const _ssR=showScreen;
 const PGO=['profScreen','startScreen','rankScreen','libScreen','aboutScreen','histScreen'];
 const ALLS=[...document.querySelectorAll('.screen')].map(e=>e.id).filter(Boolean);
-const PGTAB=['adminScreen','hmScreen','fbAdmScreen','admMgrScreen'];
+const PGTAB=['adminScreen','hmScreen','abAdmScreen','fbAdmScreen','admMgrScreen'];
 let pgSt=[];
 const PGC=['pgin-dn','pgin-up','pgout-dn','pgout-up','pgin-fw','pgin-bk','pgin-fd','pgout-fw','pgout-bk','pgout-fd'];
 let pgTimer=0, pgOld=null;
@@ -3189,9 +3206,10 @@ showScreen=function(id){
   if(id==='loginScreen') lgLock();
   if(id==='profScreen') prRefresh();
   if(id==='hmScreen') loadHist().then(renderHM);
+  if(id==='abAdmScreen') loadHist().then(abOpen);
   if(id==='myReqScreen') loadMyReqs();
   if(id==='histScreen'){ loadHist(); renderHist(); }
-  if(id==='aboutScreen'){ abClose(); loadHist(); abRender(); }
+  if(id==='aboutScreen'){ loadHist(); abRender(); }
 };
 document.querySelectorAll('#rail button').forEach(b=>{ b.onclick=()=>showScreen(b.dataset.p); });
 $('lbBtn').onclick=()=>showScreen('rankScreen');
@@ -3623,7 +3641,7 @@ let hEra='vocaloid', hChar=null;
 const HL={era:{th:'โปรแกรมสังเคราะห์เสียง',en:'Software',ja:'ソフト'},ch:{th:'ตัวละคร / คลังเสียง',en:'Characters & voicebanks',ja:'キャラクター／ボイスバンク'},src:{th:'แหล่งข้อมูล',en:'Sources',ja:'出典'},unv:{th:'⚠ ข้อมูลส่วนนี้ยังไม่ผ่านการตรวจสอบ',en:'⚠ This part hasn\'t been verified yet',ja:'⚠ この部分は未確認です'},pick:{th:'เลือกตัวละครเพื่อดูประวัติ',en:'Pick a character to read about',ja:'キャラクターを選んで読む'}};
 const srcHtml=a=>a&&a.length?'<div class="hsrc">'+pk(HL.src)+': '+a.map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join(' · ')+'</div>':'';
 let hMode='soft', hSel='vocaloid';
-Object.assign(HL,{pick:{th:'เลือกประวัติ',en:'Choose',ja:'選ぶ'},pickT:{th:'เลือกประวัติที่ต้องการดู',en:'Choose which history to read',ja:'読みたい歴史を選ぶ'},empty:{th:'ยังไม่มีรายการ',en:'No entries yet',ja:'項目がありません'},soft:{th:'ประวัติโปรแกรมเสียงสังเคราะห์',en:'Software history',ja:'ソフトの歴史'},voice:{th:'ประวัติคลังเสียง',en:'Voicebank history',ja:'ボイスバンクの歴史'},ov:{th:'ภาพรวม',en:'Overview',ja:'概要'},hist:{th:'ประวัติ',en:'History',ja:'歴史'}});
+Object.assign(HL,{pick:{th:'เลือกประวัติ',en:'Choose',ja:'選ぶ'},pickT:{th:'เลือกประวัติที่ต้องการดู',en:'Choose which history to read',ja:'読みたい歴史を選ぶ'},empty:{th:'ยังไม่มีรายการ',en:'No entries yet',ja:'項目がありません'},soft:{th:'ประวัติโปรแกรมเสียงสังเคราะห์',en:'Synth software history',ja:'歌声合成ソフトの歴史'},voice:{th:'ประวัติคลังเสียง',en:'Voicebank history',ja:'ボイスバンクの歴史'},ov:{th:'ภาพรวม',en:'Overview',ja:'概要'},hist:{th:'ประวัติ',en:'History',ja:'歴史'}});
 const hAv=n=>esc(String(n).trim().charAt(0).toUpperCase());
 /* รูปโลโก้/ตัวละครของหน้าประวัติ: ใส่ได้เฉพาะรูปที่คุณมีสิทธิ์ใช้งานเท่านั้น
    วิธีใช้: อัปโหลดรูปไว้ในโฟลเดอร์ img/ ของ GitHub แล้วใส่ path ตามคีย์ด้านล่าง
@@ -3652,6 +3670,7 @@ function renderHist(){
   const E=_vis(HX.E), C=_vis(HX.C);
   { const pool=hMode==='soft'?E:C; if(!pool[hSel]) hSel=Object.keys(pool)[0]||''; }
   document.querySelectorAll('#hMode button').forEach(b=>{ b.classList.toggle('on',b.dataset.mode===hMode); b.textContent=pk(b.dataset.mode==='soft'?HL.soft:HL.voice); });
+  $('hrOpen').textContent=pk(hMode==='soft'?{th:'ขอเพิ่มประวัติโปรแกรมเสียงสังเคราะห์',en:'Request a synth software history',ja:'歌声合成ソフトの履歴を依頼'}:{th:'ขอเพิ่มประวัติคลังเสียง',en:'Request a voicebank history',ja:'ボイスバンクの履歴を依頼'});
   { const _p=hMode==='soft'?E[hSel]:C[hSel]; $('hPickN').textContent=_p?(hMode==='soft'?pk(_p.n):_p.n):''; }
   $('hpT').textContent=pk(HL.pickT); $('hPick').querySelector('.hpk').textContent=pk(HL.pick); hCbSync();
   $('hEras').innerHTML=(hMode==='soft'?Object.keys(E).filter(k=>k!=='others').map(k=>[k,pk(E[k].n)]):Object.keys(C).map(k=>[k,C[k].n])).map(a=>'<button type="button" class="chip'+(a[0]===hSel?' on':'')+'" data-sel="'+a[0]+'">'+esc(a[1])+(hHid.has(a[0])?' <small>'+esc('(ซ่อนอยู่)')+'</small>':'')+'</button>').join('');
@@ -3890,7 +3909,7 @@ function hCbList(){
   hCbGhost(q,list);
   $('hCbHd').textContent=pk({th:'ทั้งหมด ('+all+')',en:'All ('+all+')',ja:'すべて（'+all+'）'})+(q?' · '+pk({th:'พบ '+list.length,en:'found '+list.length,ja:list.length+'件'}):'');
   hCbAct=-1; $('hCbList').style.touchAction='none';
-  $('hCbList').innerHTML=list.map(x=>'<button type="button" class="hci'+(x.k===hSel?' on':'')+'" role="option" data-hs="'+esc(x.k)+'"><span class="tx"><b>'+esc(x.n)+(hHid.has(x.k)?' <small>'+esc('(ซ่อนอยู่)')+'</small>':'')+'</b>'+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'</span></button>').join('')||'<div class="hcno">'+esc(pk({th:'ไม่พบประวัติที่ค้นหา',en:'No history found',ja:'該当する履歴がありません'}))+'</div>';
+  $('hCbList').innerHTML=list.map(x=>'<button type="button" class="hci'+(x.k===hSel?' on':'')+'" role="option" data-hs="'+esc(x.k)+'"><span class="tx"><b>'+esc(x.n)+(hHid.has(x.k)?' <small>'+esc('(ซ่อนอยู่)')+'</small>':'')+'</b>'+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'</span></button>').join('')||'<div class="lnone hcn"><span class="lni">'+(hMode==='soft'?'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="42" height="34" rx="5" fill="#0f766e"/><rect x="6" y="14" width="42" height="9" rx="4" fill="#86cecb"/><circle cx="12" cy="18.5" r="1.6" fill="#0f766e"/><circle cx="17.5" cy="18.5" r="1.6" fill="#0f766e"/><path d="M13 36h4l3-8 4 14 4-18 3 12h4" fill="none" stroke="#86cecb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="17" r="11" fill="#1aa398" stroke="#e3f4f0" stroke-width="3"/><text x="48" y="22.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#fff">?</text></svg>':'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 23C8 24 3 33 5 45c1 4 6 4 7-1 1-7 2-11 7-14z" fill="#86cecb"/><path d="M35 23c9 1 14 10 12 22-1 4-6 4-7-1-1-7-2-11-7-14z" fill="#86cecb"/><path d="M12 58c0-9 6-14 14-14s14 5 14 14z" fill="#0f766e"/><circle cx="26" cy="27" r="11" fill="#0f766e"/><path d="M14.5 26c0-10 6-15 11.5-15s11.5 5 11.5 15c-3-4-7-6-11.5-6s-8.500 2-11.500 6z" fill="#86cecb"/><path d="M15.5 25c0-9 5-14 10.5-14s10.500 5 10.500 14c-1.500-1-2.500-2-3.500-4q-1.500 3.500-4.500 4q-1-2-2.500-3.500q-1.500 1.500-2.500 3.500q-3-.500-4.500-4q-1 3-3.500 4z" fill="#86cecb"/><circle cx="16" cy="24" r="2.8" fill="#86cecb"/><circle cx="36" cy="24" r="2.8" fill="#86cecb"/><circle cx="48" cy="17" r="11" fill="#1aa398" stroke="#e3f4f0" stroke-width="3"/><text x="48" y="22.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#fff">?</text></svg>')+'</span><b>'+esc(pk({th:'ไม่พบประวัติที่ค้นหา',en:'No history found',ja:'該当する履歴がありません'}))+'</b><p>'+esc(hMode==='soft'?pk({th:'โปรแกรมเสียงสังเคราะห์ที่คุณอยากรู้ยังไม่มีในเว็บเหรอ กดปุ่มขอเพิ่มประวัติ เพื่อขอเพิ่มประวัติโปรแกรมของคุณเลย',en:'Is the singing synthesizer software you want not on the site yet? Press Request a history entry to ask for it.',ja:'知りたい歌声合成ソフトがまだ載っていませんか？「履歴追加をリクエスト」から依頼できます。'}):pk({th:'ตัวละครที่คุณอยากรู้ยังไม่มีในเว็บเหรอ กดปุ่มขอเพิ่มประวัติ เพื่อขอเพิ่มประวัติตัวละครของคุณเลย',en:'Is the character you want not on the site yet? Press Request a history entry to ask for it.',ja:'知りたいキャラクターがまだ載っていませんか？「履歴追加をリクエスト」から依頼できます。'}))+'</p></div>';
   { const L=$('hCbList'); L.style.touchAction=L.scrollHeight>L.clientHeight+1?'pan-y':'none'; }
 }
 function hCbOpen(){ if(!$('hCbPop').hidden) return; hFClose(); $('hCbPop').hidden=false; $('hCb').classList.add('open'); $('hCbQ').setAttribute('aria-expanded','true'); hCbList(); const on=$('hCbList').querySelector('.on'); if(on) on.scrollIntoView({block:'nearest'}); }
@@ -4631,9 +4650,11 @@ const E=[
 ["ล็อกอินเพื่อดูอันดับเพื่อน", "Sign in to see your friends' leaderboard", "ログインするとフレンドのランキングを見られます"],
 ["อันดับเพื่อน", "Friends", "フレンドランキング"],
 ["อันดับผู้เล่น", "Player leaderboard", "プレイヤーランキング"],
-["ประวัติโปรแกรมเสียงสังเคราะห์", "Software history", "ソフトの歴史"],
+["ประวัติโปรแกรมเสียงสังเคราะห์", "Synth software history", "歌声合成ソフトの歴史"],
 ["ประวัติคลังเสียง", "Voicebank history", "ボイスバンクの歴史"],
 ["จัดการประวัติ", "Manage history", "歴史の管理"],
+["จัดการหน้าความรู้", "Manage Learn page", "解説ページの管理"],
+["ยกเลิกการแก้ไข", "Discard changes", "変更を破棄"],
 ["เพิ่ม แก้ไข หรือลบรายการในหน้าประวัติ", "Add, edit or delete entries on the History page", "歴史ページの項目を追加・編集・削除"],
 ["เพิ่ม แก้ไข หรือลบรายการในหน้าประวัติ ข้อมูลที่บันทึกจะแสดงให้ทุกคนเห็นทันที", "Add, edit or delete entries on the History page. Saved changes show to everyone immediately", "歴史ページの項目を追加・編集・削除できます。保存した内容はすぐ全員に表示されます"],
 ["+ เพิ่มโปรแกรม", "+ Add software", "+ ソフトを追加"],
@@ -4919,35 +4940,31 @@ function abRender(){
   const L=LNG(), t=abDoc&&abDoc[L], on=!!(t&&String(t).trim());
   const sc=$('aboutScreen'), h2=sc.querySelector('.libhead h2'), art=sc.querySelector('article.art'), c=$('abCustom'), ct=$('abCT');
   if(on){ const r=abMd(t); c.innerHTML=r.html; ct.textContent=r.title; }
-  c.hidden=!on||!$('abEd').hidden; ct.hidden=!on; h2.hidden=on; art.hidden=on||!$('abEd').hidden;
-  if(!$('abEd').hidden){ c.hidden=true; art.hidden=true; }
-  $('abEdit').hidden=!isAdmin||!$('abEd').hidden;
+  c.hidden=!on; ct.hidden=!on; h2.hidden=on; art.hidden=on;
 }
 function abTabSet(L){
-  if($('abEd').hidden===false) abTx[abTab]=$('abTx').value;
+  if(abTab) abTx[abTab]=$('abTx').value;
   abTab=L; $('abTx').value=abTx[L]; $('abTx').lang=L;
   document.querySelectorAll('#abTabs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
 }
 function abOpen(){
-  if(!isAdmin) return;
   ['th','en','ja'].forEach(L=>{ abTx[L]=(abDoc&&abDoc[L])||abDefault(L); });
-  $('abEd').hidden=false; $('abMsg').textContent=''; abTab=''; abTabSet(LNG()); abRender();
+  $('abMsg').textContent=''; const keep=abTab||LNG(); abTab=''; abTabSet(keep);
 }
-function abClose(){ if($('abEd').hidden) return; $('abEd').hidden=true; abRender(); }
 async function abSave(){
   if(!isAdmin||!db) return; abTx[abTab]=$('abTx').value;
   const d={}; ['th','en','ja'].forEach(L=>{ const v=(abTx[L]||'').trim(); if(v&&v!==abDefault(L).trim()) d[L]=v; });
   try{
     if(Object.keys(d).length){ d.ts=Date.now(); await db.collection('history').doc('__about').set(d); abDoc=d; }
     else{ await db.collection('history').doc('__about').delete(); abDoc=null; }
-    $('abEd').hidden=true; abRender();
+    abRender(); $('abMsg').textContent='บันทึกแล้ว';
   }catch(e){ $('abMsg').textContent='บันทึกไม่สำเร็จ: '+(e&&e.message||e); }
 }
 async function abReset(){
   if(!isAdmin||!db||!confirm('คืนหน้าความรู้เป็นข้อความเดิมของเว็บทั้งหมดไหม?')) return;
-  try{ await db.collection('history').doc('__about').delete(); abDoc=null; $('abEd').hidden=true; abRender(); }catch(e){ $('abMsg').textContent='ไม่สำเร็จ: '+(e&&e.message||e); }
+  try{ await db.collection('history').doc('__about').delete(); abDoc=null; abRender(); abOpen(); $('abMsg').textContent='คืนค่าเดิมแล้ว'; }catch(e){ $('abMsg').textContent='ไม่สำเร็จ: '+(e&&e.message||e); }
 }
-$('abEdit').onclick=abOpen; $('abCancel').onclick=abClose; $('abSave').onclick=abSave; $('abReset').onclick=abReset;
+$('abCancel').onclick=abOpen; $('abSave').onclick=abSave; $('abReset').onclick=abReset; $('abAdmBack').onclick=()=>showScreen('profScreen');
 document.querySelectorAll('#abTabs button').forEach(b=>b.onclick=()=>abTabSet(b.dataset.l));
 window.addEventListener('vqlang',()=>{ abRender(); });
 
@@ -5065,7 +5082,7 @@ async function nwReview(id,st){
 function nwGo(day){ const t=nwT(); if(day>t) day=t; nwDay=day; nwTagLoad(day); nwSync(day); nwLoad(); }
 new MutationObserver(()=>{ $('nwOpen').hidden=$('adminBtn').style.display==='none'; }).observe($('adminBtn'),{attributes:true,attributeFilter:['style']});
 $('nwOpen').onclick=()=>{ showScreen('newScreen'); nwGo(nwDay); };
-$('nwBack').onclick=()=>showScreen('histScreen');
+$('nwBack').onclick=()=>showScreen('startScreen');
 $('nwToday').onclick=()=>nwGo(nwT());
 ['nwD','nwM','nwY'].forEach(k=>{ $(k).onchange=nwSel; });
 $('nwTag').addEventListener('click',e=>{ const rv=e.target.closest('[data-rv]'); if(rv){ nwReview(rv.dataset.id,rv.dataset.rv); return; } const b=e.target.closest('.nwth'); if(!b) return; const c=b.parentNode; b.outerHTML='<iframe class="nwfr" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(c.dataset.yt)+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>'; });
@@ -5333,7 +5350,7 @@ function vqBoot(){
   return true;
 }
 /* ===== รีเฟรชหน้าไหนก็อยู่หน้านั้น ===== */
-const VQ_SCR='vq_screen', VQ_SCR_FALL={hrScreen:'histScreen',songScreen:'libScreen',reqScreen:'libScreen',friendsScreen:'profScreen',accountScreen:'profScreen',histEditScreen:'hmScreen',hxSecScreen:'hmScreen',fbScreen:'profScreen',fbAdmScreen:'adminScreen',chIntroScreen:'startScreen'};
+const VQ_SCR='vq_screen', VQ_SCR_FALL={hrScreen:'histScreen',songScreen:'libScreen',reqScreen:'libScreen',friendsScreen:'profScreen',accountScreen:'profScreen',histEditScreen:'hmScreen',hxSecScreen:'hmScreen',fbScreen:'profScreen',fbAdmScreen:'adminScreen',abAdmScreen:'adminScreen',chIntroScreen:'startScreen'};
 const VQ_SCR_OK=['setupScreen','onlineScreen','addScreen','rankScreen','libScreen','histScreen','aboutScreen','profScreen','hmScreen','myReqScreen','adminScreen','newScreen'];
 const VQ_NEED_LOGIN=['profScreen','hmScreen','myReqScreen','adminScreen','newScreen'], VQ_NEED_ADMIN=['adminScreen','newScreen'];
 { const _ssV=showScreen; showScreen=function(id){ _ssV(id); if(id&&id!=='lobbyScreen'){ try{ sessionStorage.setItem(VQ_SCR,VQ_SCR_FALL[id]||id); }catch(e){} } }; }
