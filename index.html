@@ -82,7 +82,7 @@ button{-webkit-tap-highlight-color:transparent}
 #big.icon{display:grid;place-items:center;width:clamp(72px,18vw,104px);height:clamp(72px,18vw,104px);border:3px solid var(--surf);border-radius:50%;font-size:clamp(1.5rem,6vw,2.3rem);padding-left:.14em;transition:background-color .15s,color .15s}
 .cover:hover #big.icon{background:var(--surf);color:var(--deep)}
 #small{padding:0 16px;text-align:center;font-size:.95rem;color:#a6e3db}
-.progress{position:absolute;left:0;bottom:0;height:6px;width:0;background:#2dd4bf;z-index:3}
+.progress{position:absolute;left:0;bottom:0;height:6px;width:0;background:var(--teal);z-index:3}
 .progress.warn{background:#f87171}
 .cover.warn #big{color:#ffb4b4}
 .skip{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:4;display:none;padding:10px 18px;border:2px solid rgba(255,255,255,.75);border-radius:999px;background:rgba(8,40,38,.88);color:#fff;font-weight:600;font-size:.9rem;cursor:pointer;transition:background-color .15s}
@@ -145,7 +145,7 @@ button{-webkit-tap-highlight-color:transparent}
 .vis{position:relative}
 .vstage{position:relative;aspect-ratio:12/7;background:var(--deep);border:2px solid var(--teal-d);border-radius:var(--r);overflow:hidden;box-shadow:var(--hard)}
 .vstage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.vbar{position:absolute;left:0;bottom:0;height:6px;width:56%;background:#2dd4bf}
+.vbar{position:absolute;left:0;bottom:0;height:6px;width:56%;background:var(--teal)}
 .vopts{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-14px 20px 0}
 .mo{padding:11px 12px;border:2px solid var(--teal-d);border-radius:6px;background:var(--surf);font-weight:600;font-size:.88rem;line-height:1.3;text-align:center;transform:skewX(-8deg);box-shadow:3px 3px 0 var(--mint2)}
 .mo span{display:block;transform:skewX(8deg)}
@@ -296,7 +296,7 @@ html:not(#z) .go.alt small{color:var(--mute);opacity:1}
 
 /* อันดับ */
 #lbList>.pl:nth-child(1) .rk{background:var(--deep)}
-#lbList>.pl:nth-child(3) .rk{background:#5eead4;color:var(--ink)}
+#lbList>.pl:nth-child(3) .rk{background:color-mix(in srgb,var(--teal) 55%,#fff);color:var(--ink)}
 
 /* สรุปผล */
 .meter{height:10px;margin:0 0 10px;border-radius:99px;background:var(--mint2);overflow:hidden}
@@ -407,7 +407,7 @@ html[lang="ja"] body,html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"
 .lbsec{flex:none;width:100%;max-width:1240px;margin:0 auto;padding:40px 0 56px;border-top:2px solid var(--mint2)}
 .lbsec .page{margin:0 auto}
 #homeLb>.pl:nth-child(1) .rk{background:var(--deep)}
-#homeLb>.pl:nth-child(3) .rk{background:#5eead4;color:var(--ink)}
+#homeLb>.pl:nth-child(3) .rk{background:color-mix(in srgb,var(--teal) 55%,#fff);color:var(--ink)}
 #startScreen.nolb{align-items:stretch}
 #startScreen.nolb .hero{margin:auto;min-height:0}
 #startScreen.nolb .scrollhint,#startScreen.nolb .lbsec{display:none}
@@ -1213,9 +1213,9 @@ html[data-theme=dark] #modal .rsmk:hover{background:rgba(255,255,255,.1)}
 .lnone .go{max-width:220px;margin:0}
 .hero h1{width:max-content;max-width:none}.nwline{display:flex;align-items:center}.nwgap{flex:1;display:flex;justify-content:center;min-width:max-content;padding:0 10px;box-sizing:content-box}.nwhome{margin:0;text-align:left;line-height:1.2}
 .hero h1{white-space:nowrap}.nwopen.nwhome{white-space:nowrap}
-.nwopen.nwhome{display:inline-flex;align-items:center;gap:.6em;font-size:max(.17em,11px);padding:.4em 1.2em .4em .45em;border:0;border-radius:999px;background:linear-gradient(135deg,var(--teal-d,#0f766e),var(--teal,#14a398));color:#fff;box-shadow:0 .25em 0 rgba(8,70,64,.35),0 .5em 1.1em -.5em rgba(15,118,110,.6);transition:transform .15s,box-shadow .15s}
-.nwopen.nwhome:hover{background:linear-gradient(135deg,var(--teal-d,#0f766e),var(--teal,#14a398));color:#fff;transform:translateY(-.12em);box-shadow:0 .37em 0 rgba(8,70,64,.35),0 .75em 1.4em -.5em rgba(15,118,110,.6)}
-.nwopen.nwhome:active{transform:translateY(.12em);box-shadow:0 .06em 0 rgba(8,70,64,.35)}
+.nwopen.nwhome{display:inline-flex;align-items:center;gap:.6em;font-size:max(.17em,11px);padding:.4em 1.2em .4em .45em;border:0;border-radius:999px;background:linear-gradient(135deg,var(--teal-d,#0f766e),var(--teal,#14a398));color:#fff;box-shadow:0 .25em 0 color-mix(in srgb,var(--deep) 40%,transparent),0 .5em 1.1em -.5em color-mix(in srgb,var(--teal-d) 60%,transparent);transition:transform .15s,box-shadow .15s}
+.nwopen.nwhome:hover{background:linear-gradient(135deg,var(--teal-d,#0f766e),var(--teal,#14a398));color:#fff;transform:translateY(-.12em);box-shadow:0 .37em 0 color-mix(in srgb,var(--deep) 40%,transparent),0 .75em 1.4em -.5em color-mix(in srgb,var(--teal-d) 60%,transparent)}
+.nwopen.nwhome:active{transform:translateY(.12em);box-shadow:0 .06em 0 color-mix(in srgb,var(--deep) 40%,transparent)}
 .nwopen.nwhome .nwic{flex:none;width:2.15em;height:2.15em;padding:.45em;box-sizing:border-box;border-radius:50%;background:rgba(255,255,255,.2)}
 .nwopen.nwhome .nwtx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;padding:0;margin:0}
 .nwopen.nwhome .nwtx>span{font:700 1em var(--disp);color:#fff;text-transform:none;letter-spacing:0;margin:0;padding:0}
@@ -1380,7 +1380,7 @@ body.siteowner .owntab{display:inline-block}
 .mgi .rolebd{flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px 0 9px;border-radius:999px;border:1.5px solid;font:700 .78rem var(--disp);white-space:nowrap}
 .mgi .rolebd svg{width:15px;height:15px;flex:none}
 .mgi .rolebd.own{background:#fff6d6;border-color:#f0cf62;color:#7a5200}
-.mgi .rolebd.adm{background:var(--mint,#e3f4f0);border-color:#b9e1da;color:var(--teal-d,#0f766e)}
+.mgi .rolebd.adm{background:var(--mint,#e3f4f0);border-color:var(--line);color:var(--teal-d,#0f766e)}
 .mgi button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:700 .85rem var(--disp);color:var(--teal-d);cursor:pointer}
 .mgi button.rm{color:#c0392b}
 .mgi button{height:34px;min-height:34px;box-shadow:none!important;transform:none;line-height:1;margin:0;border:2px solid var(--line)!important;background:#fff!important;background-image:none!important}.mgi button.rm{border-color:#f0c4bd!important}.mgi button::after,.mgi button::before{display:none!important}
@@ -1402,19 +1402,79 @@ body.ingame #inviteToast{display:none}
 .lbh{margin:0 0 6px;font:700 1.7rem/1.1 var(--disp);letter-spacing:-.02em}
 .lbp{margin:0 0 18px;color:var(--mute);font-size:.9rem}
 #homeLbFr>.pl:nth-child(1) .rk{background:var(--deep)}
-#homeLbFr>.pl:nth-child(3) .rk{background:#5eead4;color:var(--ink)}
+#homeLbFr>.pl:nth-child(3) .rk{background:color-mix(in srgb,var(--teal) 55%,#fff);color:var(--ink)}
+
+#acctHist .pl.gh{cursor:pointer}
+#acctHist .pl.gh .nm::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 10px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+#acctHist .pl.gh.open .nm::after{transform:rotate(-135deg);margin-bottom:-2px}
+#acctHist .pl.gh:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+#acctHist .gd{margin:-6px 0 14px;padding:6px 14px 4px;border:2px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:var(--mint)}
+#acctHist .gds{padding:8px 0;font:700 .85rem var(--disp);color:var(--mute)}
+#acctHist .gdl{list-style:none;margin:0;padding:0}
+#acctHist .gdi{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+#acctHist .gdc{width:64px;height:36px;border-radius:6px;object-fit:cover;background:var(--mint2)}
+#acctHist .gdt{display:flex;flex-direction:column;gap:1px;min-width:0}
+#acctHist .gdt b{font:700 .92rem var(--body);overflow-wrap:anywhere}
+#acctHist .gdt small{color:var(--mute);font-size:.78rem;overflow-wrap:anywhere}
+#acctHist .gdt small.gda{color:#b3261e;font-weight:600}
+#acctHist .gdm{font:700 .8rem var(--disp);white-space:nowrap}
+#acctHist .gdi.ok .gdm{color:var(--teal-d)}#acctHist .gdi.ng .gdm{color:#b3261e}#acctHist .gdi.sk .gdm{color:var(--mute)}
+@media(max-width:520px){#acctHist .gdi{grid-template-columns:52px minmax(0,1fr);row-gap:2px}#acctHist .gdc{width:52px;height:30px}#acctHist .gdm{grid-column:2}}
+
+/* ===== หน้าตั้งค่าเกม ===== */
+#setupScreen .panel{max-width:560px;padding:22px 20px 24px;display:flex;flex-direction:column;gap:14px}
+#setupScreen .stsec{padding:16px 16px 18px;border:2px solid var(--line);border-radius:16px;background:var(--paper)}
+#setupScreen .sth{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+#setupScreen .sti{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--mint2);color:var(--teal-d)}
+#setupScreen .sti svg{width:19px;height:19px}
+#setupScreen .sth .fl{margin:0;font:700 .98rem var(--disp);color:var(--ink)}
+#setupScreen .sthint{margin:0 0 12px 44px;font-size:.8rem;color:var(--mute)}
+#setupScreen .cnt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 0 0;font-size:3.6rem}
+#setupScreen .cnt small#cntLib:empty{display:none}
+#setupScreen .cnt small#cntLib{margin-left:auto;padding:3px 10px;border-radius:999px;background:var(--mint2);color:var(--teal-d);font:600 .76rem var(--body)}
+#setupScreen #range{--pct:20%;margin:8px 0 12px}
+#setupScreen #range::-webkit-slider-runnable-track{height:10px;background:linear-gradient(to right,var(--teal-d) var(--pct),var(--mint2) var(--pct))}
+#setupScreen #range::-moz-range-track{height:10px;background:var(--mint2)}
+#setupScreen #range::-moz-range-progress{height:10px;border-radius:99px;background:var(--teal-d)}
+#setupScreen #range::-webkit-slider-thumb{width:28px;height:28px;margin-top:-9px;border:4px solid var(--surf);box-shadow:0 0 0 2px var(--teal-d),0 3px 8px rgba(10,30,28,.25);transition:transform .12s}
+#setupScreen #range:active::-webkit-slider-thumb{transform:scale(1.12)}
+#setupScreen .seg{gap:8px;border:0;border-radius:0;overflow:visible;background:transparent;flex-wrap:nowrap}
+#setupScreen .seg .chip{min-height:48px;padding:6px 2px;border:2px solid var(--line);border-left-width:2px;border-radius:12px;background:var(--surf);color:var(--ink);font:700 1rem var(--disp);line-height:1.15;transition:background-color .12s,border-color .12s,transform .12s,box-shadow .12s}
+#setupScreen .seg .chip:hover{border-color:var(--teal-d);background:var(--mint)}
+#setupScreen .seg .chip.on{border-color:var(--teal-d);background:var(--teal-d);color:#fff;box-shadow:0 3px 0 var(--mint2)}
+#setupScreen .seg .chip:active{transform:translateY(1px)}
+#setupScreen .go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:2px;font-size:1.1rem}
+#setupScreen .go .stp{width:20px;height:20px;flex:none}
+#setupScreen .note{min-height:0;margin:0}
+#setupScreen .note:empty{display:none}
+@media(max-width:520px){#setupScreen .stsec{padding:14px 12px 16px}#setupScreen .sthint{margin-left:0}#setupScreen .cnt{font-size:3.2rem}#setupScreen .seg{gap:6px}}
+@media(max-width:699px){body.rail .page>.side{padding-top:46px}body.rail .page>.back.olback{margin-top:46px}}
+
+#setupScreen .strg{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:2px 0 10px;background:transparent;--pct:50%}
+#setupScreen .strg::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(to right,var(--teal-d) var(--pct),var(--mint2) var(--pct))}
+#setupScreen .strg::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--teal-d);border:4px solid var(--surf);box-shadow:0 0 0 2px var(--teal-d),0 3px 8px rgba(10,30,28,.25);transition:transform .12s}
+#setupScreen .strg:active::-webkit-slider-thumb{transform:scale(1.12)}
+#setupScreen .strg::-moz-range-track{height:10px;border-radius:99px;background:var(--mint2)}
+#setupScreen .strg::-moz-range-progress{height:10px;border-radius:99px;background:var(--teal-d)}
+#setupScreen .strg::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--teal-d);border:4px solid var(--surf);box-shadow:0 0 0 2px var(--teal-d)}
+#setupScreen .strg:focus-visible,#setupScreen #range:focus-visible{outline:2px solid var(--deep);outline-offset:3px;border-radius:99px}
+#setupScreen .stv{margin-left:auto;padding:3px 12px;border-radius:999px;background:var(--mint2);color:var(--teal-d);font:700 .95rem var(--disp);font-variant-numeric:tabular-nums;white-space:nowrap}
+#setupScreen #chips .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#setupScreen #chips .chip b{font:700 .98rem/1.1 var(--disp)}
+#setupScreen #chips .chip small{font:500 .72rem/1.1 var(--body);opacity:.75}
+.pmb{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);cursor:pointer}.pmb[hidden]{display:none}.pmb svg{width:22px;height:22px}.pmb:hover{background:var(--mint);color:var(--teal-d)}
+#playModal .pmc.bk h2{margin-top:30px}
 </style>
 </head>
 <body>
 <div id="inviteToast" role="alert" hidden><div class="t" id="invText"></div><button class="go" id="invJoin" type="button" style="width:auto;min-height:40px;padding:6px 18px">เข้าร่วม</button><button class="chip mini" id="invNo" type="button" aria-label="ปิด">✕</button><div class="note" id="invNote" style="flex:1 1 100%;min-height:0;margin:0"></div></div>
 <div id="langSw" role="group" aria-label="Language"><button data-l="th" type="button">ไทย</button><button data-l="en" type="button">EN</button><button data-l="ja" type="button">日本語</button></div>
-<div id="playModal" role="dialog" aria-modal="true" aria-labelledby="pmT" hidden><div class="pmc"><button type="button" class="pmx" id="pmX" aria-label="ปิด">✕</button><h2 id="pmT">เลือกโหมดการเล่น</h2><div class="menu">
+<div id="playModal" role="dialog" aria-modal="true" aria-labelledby="pmT" hidden><div class="pmc"><button type="button" class="pmb" id="chBack" aria-label="ย้อนกลับ" title="ย้อนกลับ" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pmx" id="pmX" aria-label="ปิด">✕</button><h2 id="pmT">เลือกโหมดการเล่น</h2><div class="menu">
       <button class="go alt" id="goBtn"><span>เล่นคนเดียว<small>ผู้เล่น 1 คน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="go alt" id="onlineBtn"><span>เล่นหลายคน<small>ผู้เล่น 2–8 คน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="go alt" id="chBtn"><span>ชาเลน</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div><div class="menu" id="chMenu" style="display:none"><div class="chh">เลือกชาเลน</div>
       <button class="go alt" id="dailyBtn"><span>ชาเลน 50 เพลง<small>เล่นได้วันละครั้ง อันดับรีเซ็ตทุกวัน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="go alt chbk" id="chBack" style="min-height:48px"><span>ย้อนกลับ</span></button>
     </div></div></div>
 <div id="joinModal" role="dialog" aria-modal="true" aria-labelledby="jmT" hidden><div class="pmc"><button type="button" class="pmx" id="jmX" aria-label="ปิด">✕</button><h2 id="jmT">เข้าห้องด้วยรหัส</h2>
 <label class="fl" for="codeIn">รหัสห้อง</label>
@@ -1657,19 +1717,19 @@ body.ingame #inviteToast{display:none}
     <div class="note" id="fbMsg" style="margin:10px 0 0;min-height:1.4em;font-weight:500"></div>
   </div></div></div></div>
 <div class="screen hide" id="abAdmScreen"><div class="page wide">
-  <aside class="side"><button class="back" id="abAdmBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>จัดการหน้าความรู้</h2><p>แก้ข้อความของหน้า "เสียงสังเคราะห์คืออะไร" ได้ทั้ง 3 ภาษา ผู้เล่นเห็นทันทีหลังบันทึก</p></aside>
+  <aside class="side"><button class="back" id="abAdmBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>จัดการหน้าความรู้</h2></aside>
   <div class="panel hm">
     <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="abAdmScreen" class="on" aria-selected="true">จัดการหน้าความรู้</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>
     <div id="abEd" style="margin-top:6px"><div class="hseg" id="abTabs"><button type="button" data-l="th">ไทย</button><button type="button" data-l="en">English</button><button type="button" data-l="ja">日本語</button></div><textarea id="abTx" style="min-height:420px;margin-top:12px" spellcheck="false"></textarea><div class="note" id="abMsg"></div><div class="row" style="align-items:center"><button class="go" id="abSave" type="button" style="max-width:200px;min-height:52px;height:52px">บันทึก</button><button class="go alt" id="abCancel" type="button" style="max-width:200px;height:52px">ยกเลิกการแก้ไข</button><button class="go alt" id="abReset" type="button" style="max-width:220px;height:52px">คืนค่าเดิมทั้งหมด</button></div><p class="note" style="min-height:0">รูปแบบ: <b>#</b> หัวเรื่อง · <b>&gt;</b> ย่อหน้านำ · <b>##</b> หัวข้อย่อย · <b>1.</b> ขั้นตอนเป็นข้อ · บรรทัดอื่น = ย่อหน้า · เว้นบรรทัดได้</p></div>
   </div></div></div>
 <div class="screen hide" id="fbAdmScreen"><div class="page wide">
-  <aside class="side"><button class="back" id="fbAdmBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ข้อเสนอแนะ</h2><p>ข้อความที่ผู้ใช้ส่งเข้ามา ปักหมุดข้อที่น่าสนใจไว้บนสุด ที่เหลือใหม่สุดอยู่บน</p></aside>
+  <aside class="side"><button class="back" id="fbAdmBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ข้อเสนอแนะ</h2></aside>
   <div class="panel hm">
     <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="abAdmScreen">จัดการหน้าความรู้</button><button type="button" role="tab" data-go="fbAdmScreen" class="on" aria-selected="true">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>
     <div class="fbl" id="fbList"></div>
   </div></div></div>
 <div class="screen hide" id="admMgrScreen"><div class="page wide">
-  <aside class="side"><button class="back" id="mgBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ผู้ดูแล</h2><p>เจ้าของเว็บเพิ่มหรือถอดแอดมินได้ที่นี่ เฉพาะบัญชีที่สมัครเล่นเกมนี้แล้ว</p></aside>
+  <aside class="side"><button class="back" id="mgBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ผู้ดูแล</h2></aside>
   <div class="panel hm">
     <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="abAdmScreen">จัดการหน้าความรู้</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="on owntab" aria-selected="true">ผู้ดูแล</button></div>
     <div class="fl" style="margin-top:6px">เพิ่มแอดมิน</div>
@@ -1679,7 +1739,7 @@ body.ingame #inviteToast{display:none}
     <div class="fbl" id="mgList"></div>
   </div></div></div>
 <div class="screen hide" id="lookScreen"><div class="page wide">
-  <aside class="side"><button class="back" id="lkBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ธีมและภาษา</h2><p>เลือกสีธีมของเว็บ โหมดสว่างหรือมืด และภาษาที่ใช้แสดง</p></aside>
+  <aside class="side"><button class="back" id="lkBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ธีมและภาษา</h2></aside>
   <div class="panel"><div class="prof">
     <div class="prset"><b>ธีม</b><div class="chips" id="prChar" style="margin:0"><button type="button" class="chip" data-c="miku">มิกุ</button><button type="button" class="chip" data-c="teto">เทโตะ</button><button type="button" class="chip" data-c="neru">เนรุ</button><button type="button" class="chip" data-c="rinlen">รินเลน</button><button type="button" class="chip" data-c="kaito">ไคโตะ</button><button type="button" class="chip" data-c="luka">ลูกะ</button><button type="button" class="chip" data-c="gumi">กูมิ</button><button type="button" class="chip" data-c="ui">UI</button></div></div>
     <div class="prset"><b>โหมด</b><div class="chips" id="prTheme" style="margin:0"><button type="button" class="chip" data-t="light">สว่าง</button><button type="button" class="chip" data-t="dark">มืด</button></div></div>
@@ -1688,16 +1748,29 @@ body.ingame #inviteToast{display:none}
 <div class="screen hide" id="setupScreen"><div class="page">
   <aside class="side"><button class="back" id="setupBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ตั้งค่าเกม</h2></aside>
   <div class="panel">
-    <div class="fl">จำนวนเพลง</div>
-    <div class="cnt"><span id="cnt">10</span> <small>เพลง</small> <small id="cntLib"></small></div>
-    <input type="range" id="range" min="1" max="50" value="10" aria-label="จำนวนเพลง">
-    <div class="chips seg" id="chips"></div>
-    <div class="sec"><div class="fl">เวลาฟังเพลง (วินาที)</div><div class="chips seg" id="listenChips"></div></div>
-    <div class="sec"><div class="fl">เวลานับตอบหลังเพลงจบ (วินาที)</div><div class="chips seg" id="graceChips"></div></div>
+    <div class="stsec">
+      <div class="sth"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><div class="fl">จำนวนเพลง</div></div>
+      <div class="cnt"><span id="cnt">10</span> <small>เพลง</small> <small id="cntLib"></small></div>
+      <input type="range" id="range" min="1" max="50" value="10" aria-label="จำนวนเพลง">
+      <div class="chips seg" id="chips"></div>
+    </div>
+    <div class="stsec">
+      <div class="sth"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><div class="fl">เวลาฟังเพลง (วินาที)</div><b class="stv" id="listenVal">15</b></div>
+      <div class="sthint">ฟังเพลงกี่วินาทีต่อข้อ</div>
+      <input type="range" class="strg" id="listenRange" min="1" max="60" step="1" value="15" aria-label="เวลาฟังเพลง">
+      <div class="chips seg" id="listenChips"></div>
+    </div>
+    <div class="stsec">
+      <div class="sth"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 3h5"/></svg></span><div class="fl">เวลานับตอบหลังเพลงจบ (วินาที)</div><b class="stv" id="graceVal">3</b></div>
+      <div class="sthint">เวลาที่ยังตอบได้หลังเพลงหยุด</div>
+      <input type="range" class="strg" id="graceRange" min="0" max="30" step="1" value="3" aria-label="เวลานับตอบ">
+      <div class="chips seg" id="graceChips"></div>
+    </div>
     <div class="note" id="note"></div>
-    <button class="go" id="playBtn">เริ่มเล่น</button>
+    <button class="go" id="playBtn"><svg class="stp" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4a1 1 0 001.5.86l10-6.2a1 1 0 000-1.72l-10-6.2a1 1 0 00-1.5.86z" fill="currentColor"/></svg><span>เริ่มเล่น</span></button>
   </div>
 </div></div>
+
 <div class="screen hide" id="accountScreen"><div class="page">
   <aside class="side"><button class="back" id="acctBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>บัญชี</h2><p id="acctMail" style="word-break:break-all"></p><button class="chip" id="logoutBtn" style="margin-top:22px">ออกจากระบบ</button></aside>
   <div class="panel">
@@ -1851,7 +1924,7 @@ body.ingame #inviteToast{display:none}
 </div></div>
 <div class="wrap">
   <div class="top">
-    <h1><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><rect x="2" y="12" width="6" height="12" rx="2" fill="#2dd4bf"/><rect x="10" y="2" width="6" height="22" rx="2" fill="#0f766e"/><rect x="18" y="8" width="6" height="16" rx="2" fill="#0d9488"/></svg>Vocaloid Quiz</h1>
+    <h1><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><rect x="2" y="12" width="6" height="12" rx="2" style="fill:var(--teal)" opacity=".7"/><rect x="10" y="2" width="6" height="22" rx="2" style="fill:var(--teal-d)"/><rect x="18" y="8" width="6" height="16" rx="2" style="fill:var(--teal)"/></svg>Vocaloid Quiz</h1>
     <div class="hud"><span class="pill">ข้อ <b id="qNo">1</b>/<span id="qTotal">3</span></span><span class="pill fill">คะแนน <b id="score">0</b></span></div>
   </div>
   <div class="qtrack" aria-hidden="true"><i id="qFill"></i></div>
@@ -2163,10 +2236,14 @@ function syncMax(){
   $('range').max=MAX_ROUNDS;
   if(chipsMax!==MAX_ROUNDS){
     chipsMax=MAX_ROUNDS; const box=$('chips'); box.innerHTML='';
-    [...[5,10,20,30,50].filter(n=>n<MAX_ROUNDS),MAX_ROUNDS].forEach((n,i,a)=>{
-      const c=document.createElement('button'); c.className='chip'; c.dataset.n=n; c.textContent=(i===a.length-1&&n>1)?pk({th:'ทั้งหมด',en:'All',ja:'全部'})+' '+n:n;
-      c.onclick=()=>updateCount(n); box.appendChild(c);
-    });
+    { const T=MAX_ROUNDS, seen=new Set(); [[1,null],[0.25,'25%'],[0.5,'50%'],[0.7,'70%'],[1,'100%']].forEach(([f,lb],k)=>{
+        const n=lb?Math.max(1,Math.min(T,Math.round(T*f))):1;
+        if(seen.has(n)&&lb!=='100%') return; if(lb==='100%'&&seen.has(T)){ const prev=box.lastChild; return; }
+        seen.add(n);
+        const c=document.createElement('button'); c.className='chip'; c.dataset.n=n;
+        c.textContent=n;
+        c.onclick=()=>updateCount(n); box.appendChild(c);
+      }); }
     const o=$('oN'), cur=+o.value||10, vals=[...[5,10,15,20,30,50].filter(n=>n<MAX_ROUNDS),MAX_ROUNDS];
     o.innerHTML=vals.map(n=>'<option value="'+n+'"'+(n===Math.min(cur,MAX_ROUNDS)?' selected':'')+'>'+n+((n===MAX_ROUNDS&&n>1)?' ('+pk({th:'ทั้งหมด',en:'All',ja:'全部'})+')':'')+'</option>').join('');
   }
@@ -2175,20 +2252,34 @@ function updateCount(v){
   syncMax();
   v=Math.max(1,Math.min(MAX_ROUNDS,+v||1));
   $('range').value=v; $('cnt').textContent=v;
+  { const r=$('range'),mn=+r.min||1,mx=+r.max||1; r.style.setProperty('--pct',(mx>mn?(v-mn)/(mx-mn)*100:100)+'%'); }
   document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('on',+c.dataset.n===v));
   $('note').textContent=""; $('cntLib').textContent=pk({th:"(เพลงในคลังทั้งหมด "+SONGS.length+" เพลง)",en:"(library total: "+SONGS.length+" songs)",ja:"（ライブラリ全体：" +SONGS.length+"曲）"});
 }
 function makeChips(id,vals,def,onPick){
   const box=$(id);
   vals.forEach(v=>{
-    const c=document.createElement('button'); c.className='chip'+(v===def?' on':''); c.textContent=v;
+    const c=document.createElement('button'); c.className='chip'+(v===def?' on':''); c.textContent=v; c.dataset.v=v;
     c.onclick=()=>{ box.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); onPick(v); };
     box.appendChild(c);
   });
 }
 let selListen=15, selGrace=3, lastN=10;
-makeChips('listenChips',[5,10,15,20,30],15,v=>selListen=v);
-makeChips('graceChips',[3,5,10,15],3,v=>selGrace=v);
+function setTime(kind,v){
+  const L=kind==='listen', r=$(L?'listenRange':'graceRange'), box=$(L?'listenChips':'graceChips'), mn=+r.min, mx=+r.max;
+  v=Math.max(mn,Math.min(mx,Math.round(+v)||mn));
+  if(L) selListen=v; else selGrace=v;
+  r.value=v; r.style.setProperty('--pct',((v-mn)/(mx-mn)*100)+'%');
+  const OFF=pk({th:'ปิด',en:'Off',ja:'オフ'});
+  $(L?'listenVal':'graceVal').textContent=(!L&&v===0)?OFF:v+' '+pk({th:'วิ',en:'s',ja:'秒'});
+  box.querySelectorAll('.chip').forEach(c=>{ if(+c.dataset.v===0) c.textContent=OFF; c.classList.toggle('on',+c.dataset.v===v); });
+}
+makeChips('listenChips',[5,10,15,30,60],15,v=>setTime('listen',v));
+makeChips('graceChips',[0,3,5,10,30],3,v=>setTime('grace',v));
+$('listenRange').oninput=e=>setTime('listen',e.target.value);
+$('graceRange').oninput=e=>setTime('grace',e.target.value);
+setTimeout(()=>{ setTime('listen',selListen); setTime('grace',selGrace); },0);
+window.addEventListener('vqlang',()=>{ setTime('listen',selListen); setTime('grace',selGrace); });
 $('range').oninput=e=>updateCount(e.target.value);
 const customList=()=>{ try{return JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]');}catch(e){return [];} };
 $('addBtn').onclick=()=>{
@@ -2695,7 +2786,7 @@ async function dailyFinish(r){
     $('finalSub').textContent+=' · '+pk({th:'บันทึกอันดับชาเลนแล้ว',en:'Challenge score saved',ja:'チャレンジの記録を保存しました'});
   }catch(e){ console.warn('daily save failed',e); $('finalSub').textContent+=' · '+pk({th:'บันทึกอันดับชาเลนไม่ได้',en:'Could not save challenge score',ja:'記録を保存できませんでした'}); }
 }
-{ const m1=$('playModal').querySelector('.menu'), m2=$('chMenu'), show=c=>{ m1.style.display=c?'none':''; m2.style.display=c?'flex':'none'; };
+{ const m1=$('playModal').querySelector('.menu'), m2=$('chMenu'), show=c=>{ m1.style.display=c?'none':''; m2.style.display=c?'flex':'none'; $('chBack').hidden=!c; $('playModal').querySelector('.pmc').classList.toggle('bk',!!c); };
   $('chBtn').onclick=()=>show(true); $('chBack').onclick=()=>show(false); $('playMain').addEventListener('click',()=>show(false)); }
 $('dailyBtn').addEventListener('click',async()=>{
   $('playModal').hidden=true;
@@ -2723,15 +2814,20 @@ async function saveResult(r){
   if(daily&&r.mode==='solo') return dailyFinish(r);
   if(!db||!acct||!profile) return;
   const ref=db.collection('profiles').doc(acct.uid);
-  try{
+  let log=[]; try{ log=roundLog.filter(Boolean).slice(0,60).map(x=>({k:String(songKey(x.s)||'').slice(0,20),t:String(x.s.title||'').slice(0,120),v:String(x.s.vocal||'').slice(0,80),c:String(x.s.composer||'').slice(0,80),p:String(x.pick||'').slice(0,120),o:x.ok?1:0})); }catch(e){ log=[]; }
+  const run=async withLog=>{
     await db.runTransaction(async tx=>{
       const d=(await tx.get(ref)).data()||{};
       const n={totalScore:(d.totalScore||0)+r.score,games:(d.games||0)+1,correct:(d.correct||0)+r.correct,rounds:(d.rounds||0)+r.rounds,best:Math.max(d.best||0,r.score),upd:firebase.firestore.FieldValue.serverTimestamp()};
       tx.set(ref,n,{merge:true});
-      tx.set(ref.collection('games').doc(),{ts:firebase.firestore.FieldValue.serverTimestamp(),mode:r.mode,score:r.score,rounds:r.rounds,correct:r.correct});
+      const g={ts:firebase.firestore.FieldValue.serverTimestamp(),mode:r.mode,score:r.score,rounds:r.rounds,correct:r.correct};
+      if(withLog&&log.length) g.log=log;
+      tx.set(ref.collection('games').doc(),g);
       profile={...d,...n}; delete profile.upd;
     });
-  }catch(e){ console.warn('save result failed',e); }
+  };
+  try{ await run(true); }
+  catch(e){ console.warn('save result with log failed, retry without',e); try{ await run(false); }catch(e2){ console.warn('save result failed',e2); } }
 }
 function renderAcct(){
   if(!FB_ON) return;
@@ -2759,6 +2855,18 @@ async function signIn0(){
     else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request') alert(authErrMsg(e));
   }
 }
+let acctG={};
+function gdHtml(g){
+  const L=g.log||[], ok=L.filter(x=>x.o).length;
+  return '<div class="gds">'+esc(pk(RSL.ok))+' '+ok+' · '+esc(pk(RSL.ng))+' '+(L.length-ok)+'</div><ul class="gdl">'+L.map(x=>{ const cls=x.o?'ok':(x.p?'ng':'sk'), sub=[x.v,x.c].filter(Boolean).join(' · '); return '<li class="gdi '+cls+'">'+(x.k?'<img class="gdc" alt="" loading="lazy" src="https://i.ytimg.com/vi/'+esc(x.k)+'/mqdefault.jpg" onerror="this.style.visibility=\'hidden\'">':'<span class="gdc"></span>')+'<span class="gdt"><b>'+esc(x.t)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+((!x.o&&x.p)?'<small class="gda">'+esc(pk(RSL.you))+': '+esc(x.p||'—')+'</small>':'')+'</span><span class="gdm">'+(x.o?'✔ ':(x.p?'✘ ':''))+esc(pk(x.o?RSL.ok:(x.p?RSL.ng:RSL.skip)))+'</span></li>'; }).join('')+'</ul>';
+}
+function gdToggle(row){
+  const id=row.dataset.g, box=$('gd_'+id); if(!box) return;
+  const open=box.hidden; if(open&&!box.dataset.f){ box.innerHTML=gdHtml(acctG[id]||{}); box.dataset.f='1'; }
+  box.hidden=!open; row.setAttribute('aria-expanded',open?'true':'false'); row.classList.toggle('open',open);
+}
+$('acctHist').addEventListener('click',e=>{ const r=e.target.closest('.pl.gh'); if(r) gdToggle(r); });
+$('acctHist').addEventListener('keydown',e=>{ if(e.key!=='Enter'&&e.key!==' ') return; const r=e.target.closest('.pl.gh'); if(r){ e.preventDefault(); gdToggle(r); } });
 async function openAccount(){
   showScreen('accountScreen'); $('acctMsg').textContent='';
   $('acctMail').textContent=acct.email; $('acctName').value=(profile&&profile.name)||'';
@@ -2767,7 +2875,7 @@ async function openAccount(){
   $('acctHist').innerHTML='<div class="plt">10 เกมล่าสุด</div><div class="note" style="min-height:0">กำลังโหลด...</div>';
   try{
     const q=await db.collection('profiles').doc(acct.uid).collection('games').orderBy('ts','desc').limit(10).get();
-    const rows=q.docs.map(d=>{ const g=d.data(), t=g.ts?g.ts.toDate().toLocaleDateString(({th:'th-TH',en:'en-US',ja:'ja-JP'})[LANG]||'th-TH'):''; return '<div class="pl"><span class="nm">'+t+' · '+(g.mode==='online'?'ออนไลน์':'คนเดียว')+' · '+g.correct+'/'+g.rounds+' ข้อ</span><span class="sc">'+g.score+'</span></div>'; });
+    acctG={}; const rows=q.docs.map(d=>{ const g=d.data(); acctG[d.id]=g; const t=g.ts?g.ts.toDate().toLocaleDateString(({th:'th-TH',en:'en-US',ja:'ja-JP'})[LANG]||'th-TH'):''; const has=Array.isArray(g.log)&&g.log.length; return '<div class="pl'+(has?' gh':'')+'"'+(has?' role="button" tabindex="0" aria-expanded="false" data-g="'+d.id+'"':'')+'><span class="nm">'+t+' · '+(g.mode==='online'?'ออนไลน์':'คนเดียว')+' · '+g.correct+'/'+g.rounds+' ข้อ</span><span class="sc">'+g.score+'</span></div>'+(has?'<div class="gd" id="gd_'+d.id+'" hidden></div>':''); });
     $('acctHist').innerHTML='<div class="plt">10 เกมล่าสุด</div>'+(rows.join('')||'<div class="note" style="min-height:0">ยังไม่มีประวัติ</div>');
   }catch(e){ $('acctHist').innerHTML='<div class="note">โหลดประวัติไม่ได้</div>'; console.warn(e); }
 }
@@ -4363,6 +4471,8 @@ const E=[
 ['คะแนนสูงสุด/เกม','Best score per game','ゲームごとの最高スコア'],
 ['ความแม่นยำ','Accuracy','正答率'],
 ['10 เกมล่าสุด','Last 10 games','直近10ゲーム'],
+['ฟังเพลงกี่วินาทีต่อข้อ','How many seconds of each song you hear','1問ごとに流れる秒数'],
+['เวลาที่ยังตอบได้หลังเพลงหยุด','Extra time to answer after the clip stops','再生が止まった後に回答できる時間'],
 ['ยังไม่มีประวัติ','No history yet','まだ履歴がありません'],
 ['โหลดประวัติไม่ได้','Couldn\'t load history','履歴を読み込めません'],
 ["ระบบยังไม่พร้อม ลองอีกครั้ง","Not ready yet. Please try again.","準備ができていません。もう一度お試しください。"],
