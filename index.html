@@ -1313,7 +1313,7 @@ body.rail #chat{left:176px}
   .panel.hm{margin:0}
   #adminScreen .panel.adm,.panel.hm{height:calc(100vh - 120px);height:calc(100dvh - 120px);min-height:420px;overflow-y:auto;overscroll-behavior:contain}
   #adminScreen .page.wide,#hmScreen .page.wide,#abAdmScreen .page.wide,#fbAdmScreen .page.wide,#admMgrScreen .page.wide{margin-top:0;margin-bottom:0;align-self:flex-start}
-  #adminScreen,#hmScreen,#abAdmScreen,#fbAdmScreen,#admMgrScreen{align-items:flex-start;padding-top:60px}
+  #adminScreen,#hmScreen,#abAdmScreen,#fbAdmScreen,#admMgrScreen{align-items:flex-start;padding-top:64px}
   #abAdmScreen .side h2{font-size:clamp(1.9rem,3.4vw,2.6rem)}
 }
 #rkMode{display:inline-flex;gap:4px;padding:4px;margin:0 0 14px;border:2px solid var(--ink,#0f766e);border-radius:999px;background:var(--surf)}
@@ -1422,7 +1422,7 @@ body.ingame #inviteToast{display:none}
 @media(max-width:520px){#acctHist .gdi{grid-template-columns:52px minmax(0,1fr);row-gap:2px}#acctHist .gdc{width:52px;height:30px}#acctHist .gdm{grid-column:2}}
 
 /* ===== หน้าตั้งค่าเกม ===== */
-#setupScreen .panel{max-width:560px;padding:22px 20px 24px;display:flex;flex-direction:column;gap:14px}
+#setupScreen .panel{max-width:none;padding:22px 20px 24px;display:flex;flex-direction:column;gap:14px}
 #setupScreen .stsec{padding:16px 16px 18px;border:2px solid var(--line);border-radius:16px;background:var(--paper)}
 #setupScreen .sth{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 #setupScreen .sti{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--mint2);color:var(--teal-d)}
@@ -1464,6 +1464,27 @@ body.ingame #inviteToast{display:none}
 #setupScreen #chips .chip small{font:500 .72rem/1.1 var(--body);opacity:.75}
 .pmb{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);cursor:pointer}.pmb[hidden]{display:none}.pmb svg{width:22px;height:22px}.pmb:hover{background:var(--mint);color:var(--teal-d)}
 #playModal .pmc.bk h2{margin-top:30px}
+
+/* ===== ทุกหน้าอยู่ระนาบเดียวกัน (เดสก์ท็อป) ===== */
+@media(min-width:900px){
+  .screen>.page:not(.libpage):not(.wide){max-width:1120px;grid-template-columns:300px minmax(0,1fr);gap:48px}
+  .screen>.page:not(.libpage):not(.wide) .panel{max-width:none}
+  .screen>.page.libpage,#myReqScreen .page{margin:48px auto auto;align-self:auto}
+  #verifyScreen .page{margin:auto}
+}
+.nwnote{display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--mint);color:var(--mute);font-size:.86rem;line-height:1.45}
+.nwnote svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--teal-d)}
+.nwbar .nwstep{display:inline-flex;flex-direction:column;gap:2px;flex:none}
+.nwbar .nwstep button{display:grid;place-items:center;width:44px;height:20px;padding:0;border-radius:8px;border-width:2px;color:var(--teal-d);line-height:0}
+.nwbar .nwstep button svg{width:14px;height:14px}
+.nwbar .nwstep button:not(:disabled):hover{background:var(--mint);border-color:var(--teal-d)}
+.nwbar .nwstep button:not(:disabled):active{transform:translateY(1px)}
+.nwmode{display:inline-flex;gap:4px;padding:4px;margin:6px 0 4px;border:2px solid var(--line);border-radius:999px;background:var(--surf)}
+.nwmode button{min-width:64px;padding:6px 16px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:700 .92rem var(--disp);cursor:pointer;transition:background-color .15s,color .15s}
+.nwmode button:hover{color:var(--teal-d)}
+.nwmode button.on{background:var(--teal-d);color:#fff}
+.nwbar select:disabled{opacity:.45;cursor:not-allowed;background:var(--mint2);color:var(--mute)}
+.nwbar #nwToday{width:116px;padding-left:8px;padding-right:8px;text-align:center;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1640,6 +1661,7 @@ body.ingame #inviteToast{display:none}
     <div id="hrHold" hidden>
       <div class="hxg" data-t="ชื่อคลังเสียงหรือโปรแกรม"><label class="fl" for="hrName">ชื่อคลังเสียงหรือโปรแกรม</label><input id="hrName" type="text" maxlength="60" autocomplete="off"></div>
       <div class="hxg" data-t="โปรแกรมที่ใช้ (ถ้าทราบ)"><label class="fl" for="hrProg">โปรแกรมที่ใช้ (ถ้าทราบ)</label><input id="hrProg" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="hxg" data-t="ผู้ให้เสียง (ถ้าทราบ)"><label class="fl" for="hrAux">ผู้ให้เสียง (ถ้าทราบ)</label><input id="hrAux" type="text" maxlength="60" autocomplete="off"></div>
       <div class="hxg" data-t="ข้อมูลประวัติ"><label class="fl" for="hrText">ข้อมูลประวัติ</label><textarea id="hrText" rows="10" maxlength="2000"></textarea></div>
       <div class="hxg" data-t="ลิงก์แหล่งข้อมูล"><label class="fl" for="hrSrc">ลิงก์แหล่งข้อมูล</label><input id="hrSrc" type="url" placeholder="https://..." autocomplete="off"></div>
       <div class="hxg" data-t="หมายเหตุถึงแอดมิน (ไม่บังคับ)"><label class="fl" for="hrNote">หมายเหตุถึงแอดมิน (ไม่บังคับ)</label><textarea id="hrNote" maxlength="500"></textarea></div>
@@ -1703,7 +1725,8 @@ body.ingame #inviteToast{display:none}
 </div></div>
 <div class="screen hide" id="newScreen"><div class="page libpage">
   <div class="libhead"><button class="back" id="nwBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>เพลงใหม่รายวัน</h2></div>
-  <div class="nw"><div class="nwbar"><select id="nwD" aria-label="day"></select><select id="nwM" aria-label="month"></select><select id="nwY" aria-label="year"></select><button type="button" id="nwToday" class="nwt">วันนี้</button></div>
+  <div class="nw"><div class="nwmode" id="nwMode" role="group" aria-label="view"><button type="button" data-m="day"></button><button type="button" data-m="month"></button><button type="button" data-m="year"></button></div><div class="nwbar"><select id="nwD" aria-label="day"></select><select id="nwM" aria-label="month"></select><select id="nwY" aria-label="year"></select><span class="nwstep"><button type="button" id="nwUp" aria-label="วันถัดไป" title="วันถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" id="nwDn" aria-label="วันก่อนหน้า" title="วันก่อนหน้า"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></span><button type="button" id="nwToday" class="nwt">วันนี้</button></div>
+    <div class="nwnote" role="note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg><span>ข้อมูลเพลงมาจาก VocaDB อาจมีเพลงที่ไม่ใช่ Vocaloid แสดงขึ้นมาด้วย</span></div>
     <div class="nwtag" id="nwTag"></div><div class="nwinfo" id="nwInfo"></div><h3 class="nwlh" id="nwHl" hidden></h3><div class="nwstage" id="nwStage"></div><div class="nwpv" id="nwPv"></div><div class="nwdetail" id="nwDetail" hidden></div>
     <div class="nwsrc">ข้อมูลจาก VocaDB · วันที่คือวันที่เพลงถูกเผยแพร่ครั้งแรก</div></div>
 </div></div>
@@ -3622,8 +3645,28 @@ $('libList').addEventListener('click',e=>{ if(e.target.closest('[data-lnone]')) 
 $('hrOpen').onclick=()=>{
   if(!FB_ON||!db){ alert('ระบบยังไม่พร้อม ลองอีกครั้ง'); return; }
   if(!acct){ alert('ต้องล็อกอินก่อน'); openLogin(); return; }
-  ['hrName','hrProg','hrText','hrSrc','hrNote'].forEach(i=>{ $(i).value=''; }); $('hrMsg').textContent=''; $('hrSend').disabled=false; hrMenuR(); showScreen('hrScreen');
+  ['hrName','hrProg','hrAux','hrText','hrSrc','hrNote'].forEach(i=>{ $(i).value=''; }); $('hrMsg').textContent=''; $('hrSend').disabled=false; hrKind=hMode==='soft'?'soft':'voice'; hrApply(); hrMenuR(); showScreen('hrScreen');
 };
+let hrKind='voice';
+const HRF={
+  soft:{name:[{th:'ชื่อโปรแกรม',en:'Software name',ja:'ソフト名'},{th:'เช่น VOCALOID, UTAU, Synthesizer V',en:'e.g. VOCALOID, UTAU, Synthesizer V',ja:'例：VOCALOID、UTAU、Synthesizer V'}],
+        prog:[{th:'ผู้พัฒนาหรือบริษัท (ถ้าทราบ)',en:'Developer or company (if known)',ja:'開発元・会社（わかれば）'},{th:'เช่น Yamaha, Dreamtonics',en:'e.g. Yamaha, Dreamtonics',ja:'例：ヤマハ、Dreamtonics'}],
+        aux:[{th:'ปีที่เปิดตัว (ถ้าทราบ)',en:'Release year (if known)',ja:'発売年（わかれば）'},{th:'เช่น 2004',en:'e.g. 2004',ja:'例：2004'}],
+        text:[{th:'ประวัติของโปรแกรม',en:'Software history',ja:'ソフトの歴史'},{th:'เล่าที่มา เวอร์ชันสำคัญ และเทคโนโลยีที่ใช้ เช่น ต่อเสียงหรือใช้ AI',en:'Origins, major versions and the technology used (e.g. concatenative or AI)',ja:'成り立ち、主なバージョン、使われている技術（接続型・AIなど）'}]},
+  voice:{name:[{th:'ชื่อคลังเสียง',en:'Voicebank name',ja:'ボイスバンク名'},{th:'เช่น Hatsune Miku, Kagamine Rin',en:'e.g. Hatsune Miku, Kagamine Rin',ja:'例：初音ミク、鏡音リン'}],
+        prog:[{th:'โปรแกรมที่ใช้ (ถ้าทราบ)',en:'Software used (if known)',ja:'使用ソフト（わかれば）'},{th:'เช่น VOCALOID 2, Synthesizer V',en:'e.g. VOCALOID 2, Synthesizer V',ja:'例：VOCALOID 2、Synthesizer V'}],
+        aux:[{th:'ผู้ให้เสียง (ถ้าทราบ)',en:'Voice provider (if known)',ja:'声の担当（わかれば）'},{th:'ชื่อนักพากย์หรือนักร้องต้นแบบ',en:'Name of the voice actor or singer',ja:'声優・歌手の名前'}],
+        text:[{th:'ประวัติของคลังเสียง',en:'Voicebank history',ja:'ボイスバンクの歴史'},{th:'เล่าที่มา วันเปิดตัว ผู้ผลิต และเวอร์ชันหรือภาคที่ออกมา',en:'Origins, release date, producer and the versions released',ja:'成り立ち、発売日、制作元、リリースされたバージョン'}]}
+};
+function hrApply(){
+  const F=HRF[hrKind]||HRF.voice;
+  [['hrName','name'],['hrProg','prog'],['hrAux','aux'],['hrText','text']].forEach(([id,k])=>{
+    const el=$(id), g=el.closest('.hxg'), lb=g.querySelector('label');
+    lb.textContent=pk(F[k][0]); el.placeholder=pk(F[k][1]); g.dataset.t=pk(F[k][0]);
+  });
+  try{ hrMenuR(); }catch(e){}
+}
+window.addEventListener('vqlang',()=>{ if(!$('hrScreen').classList.contains('hide')||!$('hxSecScreen').classList.contains('hide')) hrApply(); });
 $('hrBack').onclick=()=>showScreen('histScreen');
 $('hrSend').onclick=async()=>{
   const m=t=>{ $('hrMsg').textContent=t||''; }, v=i=>$(i).value.trim();
@@ -3632,7 +3675,7 @@ $('hrSend').onclick=async()=>{
   if(!name){ m('⚠ กรอกชื่อก่อน'); return; }
   if(text.length<20){ m('⚠ กรอกข้อมูลประวัติให้มากกว่านี้'); return; }
   if(!/^https?:\/\/\S+$/i.test(src)){ m('⚠ ใส่ลิงก์แหล่งข้อมูลที่ขึ้นต้นด้วย https://'); return; }
-  const doc={old:null,type:'hist',uid:acct.uid,name:String((profile&&profile.name)||'').slice(0,40),songId:'',songKey:'',songTitle:'',data:{name:name.slice(0,60),program:v('hrProg').slice(0,60),text:text.slice(0,2000),src:src.slice(0,300)},note:v('hrNote').slice(0,500),status:'pending',ts:firebase.firestore.FieldValue.serverTimestamp()};
+  const doc={old:null,type:'hist',uid:acct.uid,name:String((profile&&profile.name)||'').slice(0,40),songId:'',songKey:'',songTitle:'',data:{kind:hrKind,name:name.slice(0,60),program:v('hrProg').slice(0,60),aux:v('hrAux').slice(0,60),text:text.slice(0,2000),src:src.slice(0,300)},note:v('hrNote').slice(0,500),status:'pending',ts:firebase.firestore.FieldValue.serverTimestamp()};
   m('กำลังส่ง...'); $('hrSend').disabled=true;
   try{ await reqAdd(doc); hrMenuR(); m('✓ ส่งเรื่องแล้ว แอดมินจะตรวจสอบก่อนเพิ่มในเว็บ ขอบคุณที่ช่วยกัน'); setTimeout(()=>{ if(!$('hrScreen').classList.contains('hide')) showScreen('histScreen'); },1800); }
   catch(err){ m('⚠ ส่งไม่สำเร็จ ('+(err.code||err.message)+') ตรวจกฎ Firestore ของคำร้อง'); $('hrSend').disabled=false; }
@@ -3644,7 +3687,7 @@ function hrMenuR(){
 }
 [...$('hrHold').children].forEach((c,i)=>{ c.dataset.i=i; });
 $('hrMenu').onclick=e=>{ const b=e.target.closest('[data-hg]'); if(!b) return; const g=$('hrHold').children[+b.dataset.hg]; if(!g) return; hxOpenG=g; hxRet='hr'; $('hxsHead').textContent=g.dataset.t; $('hxSecBody').appendChild(g); showScreen('hxSecScreen'); const f=g.querySelector('input,textarea'); if(f) f.focus(); };
-const HRL=d=>{ d=d||{}; const l=(k,x)=>x?'<div class="mrdf"><span class="k">'+esc(k)+'</span><b>'+esc(x)+'</b></div>':''; return l('โปรแกรม',d.program)+l('ข้อมูล',String(d.text||'').slice(0,300))+l('แหล่งข้อมูล',d.src); };
+const HRL=d=>{ d=d||{}; const l=(k,x)=>x?'<div class="mrdf"><span class="k">'+esc(k)+'</span><b>'+esc(x)+'</b></div>':''; const sf=d.kind==='soft'; return l(sf?'ผู้พัฒนา':'โปรแกรม',d.program)+l(sf?'ปีที่เปิดตัว':'ผู้ให้เสียง',d.aux)+l('ข้อมูล',String(d.text||'').slice(0,300))+l('แหล่งข้อมูล',d.src); };
 
 /* ----- แอดมิน: ตรวจคำร้อง ----- */
 let reqList=[];
@@ -3665,7 +3708,7 @@ async function loadReqs(){
 }
 function renderReqs(){
   $('admReq').innerHTML=reqList.map(r=>{
-    if(r.type==='hist'){ const h=r.data||{}; return '<div class="rq" data-id="'+esc(r.id)+'"><span class="tag">ขอเพิ่มประวัติ</span> <span class="st">'+esc(r.name||'?')+'</span><div class="rqt">'+esc(h.name||'')+'</div>'+(h.program?'<div class="df"><span class="k">โปรแกรม</span>: <b>'+esc(h.program)+'</b></div>':'')+'<div class="df"><span class="k">ข้อมูล</span>: '+esc(h.text||'')+'</div><div class="df"><span class="k">แหล่งข้อมูล</span>: <a href="'+esc(h.src||'#')+'" target="_blank" rel="noopener noreferrer">'+esc(h.src||'')+'</a></div>'+(r.note?'<div class="note">'+esc(r.note)+'</div>':'')+'<div class="acts" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="chip mini" data-a="hopen">นำไปกรอกในฟอร์มประวัติ</button><button type="button" class="chip mini" data-a="ok">ปิดเรื่อง (ทำแล้ว)</button><button type="button" class="chip mini del" data-a="no">ปฏิเสธ</button></div></div>'; }
+    if(r.type==='hist'){ const h=r.data||{}; return '<div class="rq" data-id="'+esc(r.id)+'"><span class="tag">ขอเพิ่มประวัติ'+(h.kind==='soft'?' · โปรแกรม':(h.kind==='voice'?' · คลังเสียง':''))+'</span> <span class="st">'+esc(r.name||'?')+'</span><div class="rqt">'+esc(h.name||'')+'</div>'+(h.program?'<div class="df"><span class="k">'+(h.kind==='soft'?'ผู้พัฒนา':'โปรแกรม')+'</span>: <b>'+esc(h.program)+'</b></div>':'')+(h.aux?'<div class="df"><span class="k">'+(h.kind==='soft'?'ปีที่เปิดตัว':'ผู้ให้เสียง')+'</span>: <b>'+esc(h.aux)+'</b></div>':'')+'<div class="df"><span class="k">ข้อมูล</span>: '+esc(h.text||'')+'</div><div class="df"><span class="k">แหล่งข้อมูล</span>: <a href="'+esc(h.src||'#')+'" target="_blank" rel="noopener noreferrer">'+esc(h.src||'')+'</a></div>'+(r.note?'<div class="note">'+esc(r.note)+'</div>':'')+'<div class="acts" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="chip mini" data-a="hopen">นำไปกรอกในฟอร์มประวัติ</button><button type="button" class="chip mini" data-a="ok">ปิดเรื่อง (ทำแล้ว)</button><button type="button" class="chip mini del" data-a="no">ปฏิเสธ</button></div></div>'; }
     const d=cleanReq(r.data), t=r.type==='edit'?reqTarget(r):null;
     const fv=(k,o)=>k==='start'?fmtT(o[k]||0):String(o[k]||'');
     const lines=Object.keys(RQL).filter(k=>r.type==='add'?fv(k,d):(t?fv(k,d)!==fv(k,t):true)).map(k=>'<div class="df"><span class="k">'+RQL[k]+'</span>: '+(r.type==='edit'&&t&&fv(k,t)?'<s>'+esc(fv(k,t))+'</s> → ':'')+'<b>'+esc(fv(k,d)||'—')+'</b></div>').join('');
@@ -3677,7 +3720,7 @@ $('admReq').onclick=async e=>{
   const card=b.closest('[data-id]'), r=reqList.find(x=>x.id===card.dataset.id); if(!r) return;
   b.disabled=true;
   const done=(st,m)=>db.collection('requests').doc(r.id).update({status:st,by:acct.uid,decidedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>m);
-  if(r.type==='hist'&&b.dataset.a==='hopen'){ b.disabled=false; const h=r.data||{}; hMode='voice'; openHx('add'); $('hxName').value=h.name||''; $('hxTTh').value=h.text||''; $('hxSrc').value=h.src?'ผู้เสนอ | '+h.src:''; hxMenu(); return; }
+  if(r.type==='hist'&&b.dataset.a==='hopen'){ b.disabled=false; const h=r.data||{}; hMode=h.kind==='soft'?'soft':'voice'; openHx('add'); if(hMode==='soft') $('hxNTh').value=h.name||''; else $('hxName').value=h.name||''; $('hxTTh').value=h.text||''; $('hxSrc').value=h.src?'ผู้เสนอ | '+h.src:''; hxMenu(); return; }
   try{
     let msg;
     if(b.dataset.a==='ok'&&r.type==='hist') msg=await done('approved','ปิดเรื่องแล้ว');
@@ -4608,6 +4651,7 @@ const E=[
 ["เพลงใหม่รายวัน", "New songs by day", "日別の新曲"],
 ["วันนี้", "Today", "今日"],
 ["โหลดเพิ่ม", "Load more", "もっと見る"],
+["ข้อมูลเพลงมาจาก VocaDB อาจมีเพลงที่ไม่ใช่ Vocaloid แสดงขึ้นมาด้วย", "Song data comes from VocaDB, so some songs that are not Vocaloid songs may appear", "曲のデータはVocaDBから取得しているため、ボーカロイド曲ではない曲が表示されることがあります"],
 ["ข้อมูลจาก VocaDB · วันที่คือวันที่เพลงถูกเผยแพร่ครั้งแรก", "Data from VocaDB · the date is when the song was first published", "データ提供: VocaDB ・ 日付は曲が最初に公開された日"],
 ["ชาเลน 50 เพลง", "50-song challenge", "50曲チャレンジ"],
 ["เล่นได้วันละครั้ง อันดับรีเซ็ตทุกวัน", "Once a day, ranking resets daily", "1日1回・ランキングは毎日リセット"],
@@ -5146,26 +5190,33 @@ async function nwViews(ids){
   return out;
 }
 const nwSort=a=>a.map((x,i)=>[x,i]).sort((p,q)=>((q[0].v==null?-1:q[0].v)-(p[0].v==null?-1:p[0].v))||(p[1]-q[1])).map(z=>z[0]);
+let nwMode='day';
+const nwKey=()=>nwMode+'|'+nwDay;
+function nwRange(){
+  const [Y,M]=nwDay.split('-').map(Number), p=n=>String(n).padStart(2,'0');
+  if(nwMode==='month'){ const nx=M===12?[Y+1,1]:[Y,M+1]; return {from:Y+'-'+p(M)+'-01',to:nx[0]+'-'+p(nx[1])+'-01',label:Y+'-'+p(M)}; }
+  if(nwMode==='year') return {from:Y+'-01-01',to:(Y+1)+'-01-01',label:String(Y)};
+  return {from:nwDay,to:nwAdd(nwDay,1),label:nwDay};
+}
 async function nwLoad(){
-  if(nwBusy) return; nwBusy=true;
-  const day=nwDay, info=$('nwInfo'); nwArr=[]; nwIdx=0; nwDraw();
+  const key=nwKey(), R=nwRange(), lb=R.label, info=$('nwInfo'), mode=nwMode; nwArr=[]; nwIdx=0; nwDraw();
   info.textContent=pk({th:'กำลังโหลด...',en:'Loading...',ja:'読み込み中...'});
   try{
     let all=[], start=0, total=0, got=1;
     while(got>0&&(start===0||start<total)&&all.length<150){
-      const url=VOCADB+'/songs?sort=RatingScore&onlyWithPVs=true&pvServices=Youtube&songTypes=Original,Remix&afterDate='+day+'&beforeDate='+nwAdd(day,1)+'&maxResults=30&start='+start+'&getTotalCount=true&fields=PVs,Artists&lang=English';
+      const url=VOCADB+'/songs?sort=RatingScore&onlyWithPVs=true&pvServices=Youtube&songTypes=Original,Remix&afterDate='+R.from+'&beforeDate='+R.to+'&maxResults=30&start='+start+'&getTotalCount=true&fields=PVs,Artists&lang=English';
       const r=await fetch(url); if(!r.ok) throw new Error(r.status); const j=await r.json();
-      if(day!==nwDay) return;
+      if(key!==nwKey()) return;
       total=j.totalCount||0; got=(j.items||[]).length; start+=got;
       (j.items||[]).forEach(x=>{ const pv=(x.pvs||[]).find(p=>p.service==='Youtube'&&!p.disabled); if(pv) all.push({id:pv.pvId,t:x.name||x.defaultName,a:x.artistString||'',sid:x.id}); });
     }
-    const vw=await nwViews(all.map(x=>x.id)); if(day!==nwDay) return;
+    const vw=await nwViews(all.map(x=>x.id)); if(key!==nwKey()) return;
     all.forEach(x=>{ x.v=vw[x.id]; }); all=nwSort(all);
     nwArr=all; nwIdx=0; nwDraw();
-    const hasV=all.some(x=>x.v!=null), n=all.length, more=total>n;
-    info.textContent=total?pk({th:day+' · '+total+' เพลง'+''+(more?' (แสดง '+n+' เพลงแรก)':''),en:day+' · '+total+' songs'+''+(more?' (showing first '+n+')':''),ja:day+' · '+total+'曲'+''+(more?'（先頭'+n+'曲）':'')}):pk({th:day+' · ยังไม่มีเพลงที่เผยแพร่ในวันนี้',en:day+' · no songs published on this day',ja:day+' · この日に公開された曲はありません'});
-  }catch(e){ info.textContent=pk({th:'โหลดไม่สำเร็จ ลองใหม่อีกครั้ง',en:'Failed to load. Please try again.',ja:'読み込みに失敗しました。もう一度お試しください。'}); console.warn(e); }
-  finally{ nwBusy=false; }
+    const n=all.length, more=total>n;
+    const none={day:{th:'ยังไม่มีเพลงที่เผยแพร่ในวันนี้',en:'no songs published on this day',ja:'この日に公開された曲はありません'},month:{th:'ไม่มีเพลงที่เผยแพร่ในเดือนนี้',en:'no songs published in this month',ja:'この月に公開された曲はありません'},year:{th:'ไม่มีเพลงที่เผยแพร่ในปีนี้',en:'no songs published in this year',ja:'この年に公開された曲はありません'}}[mode];
+    info.textContent=total?pk({th:lb+' · '+total+' เพลง'+(more?' (แสดง '+n+' เพลงแรกตามคะแนน)':''),en:lb+' · '+total+' songs'+(more?' (showing the top '+n+' by rating)':''),ja:lb+' · '+total+'曲'+(more?'（評価順の上位'+n+'曲）':'')}):lb+' · '+pk(none);
+  }catch(e){ if(key!==nwKey()) return; info.textContent=pk({th:'โหลดไม่สำเร็จ ลองใหม่อีกครั้ง',en:'Failed to load. Please try again.',ja:'読み込みに失敗しました。もう一度お試しください。'}); console.warn(e); }
 }
 const nwMn=m=>pk({th:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'][m-1],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1],ja:m+'月'});
 function nwSync(day){
@@ -5174,9 +5225,31 @@ function nwSync(day){
   for(let d=1;d<=dim;d++) h+='<option value="'+d+'"'+(Y===t[0]&&M===t[1]&&d>t[2]?' disabled':'')+(d===D?' selected':'')+'>'+d+'</option>'; $('nwD').innerHTML=h;
   h=''; for(let m=1;m<=12;m++) h+='<option value="'+m+'"'+(Y===t[0]&&m>t[1]?' disabled':'')+(m===M?' selected':'')+'>'+esc(nwMn(m))+'</option>'; $('nwM').innerHTML=h;
   h=''; for(let y=t[0];y>=2007;y--) h+='<option value="'+y+'"'+(y===Y?' selected':'')+'>'+y+'</option>'; $('nwY').innerHTML=h;
+  nwModeUi();
 }
+function nwModeUi(){
+  const tt=nwT(), [Y,M]=nwDay.split('-').map(Number), p=n=>String(n).padStart(2,'0');
+  $('nwD').disabled=nwMode!=='day'; $('nwM').disabled=nwMode==='year';
+  document.querySelectorAll('#nwMode button').forEach(b=>{ b.classList.toggle('on',b.dataset.m===nwMode); b.setAttribute('aria-pressed',b.dataset.m===nwMode?'true':'false'); b.textContent=pk({day:{th:'วัน',en:'Day',ja:'日'},month:{th:'เดือน',en:'Month',ja:'月'},year:{th:'ปี',en:'Year',ja:'年'}}[b.dataset.m]); });
+  { const h=document.querySelector('#newScreen .libhead h2'); if(h) h.textContent=pk({day:{th:'เพลงใหม่รายวัน',en:'New songs by day',ja:'日別の新曲'},month:{th:'เพลงใหม่รายเดือน',en:'New songs by month',ja:'月別の新曲'},year:{th:'เพลงใหม่รายปี',en:'New songs by year',ja:'年別の新曲'}}[nwMode]); }
+  $('nwToday').textContent=pk({day:{th:'วันนี้',en:'Today',ja:'今日'},month:{th:'เดือนนี้',en:'This month',ja:'今月'},year:{th:'ปีนี้',en:'This year',ja:'今年'}}[nwMode]);
+  let nextStart, prevOk=true;
+  if(nwMode==='day'){ nextStart=nwAdd(nwDay,1); prevOk=nwDay>'2007-01-01'; }
+  else if(nwMode==='month'){ nextStart=(M===12?(Y+1)+'-01':Y+'-'+p(M+1))+'-01'; prevOk=(Y>2007||M>1); }
+  else { nextStart=(Y+1)+'-01-01'; prevOk=Y>2007; }
+  $('nwUp').disabled=nextStart>tt; $('nwDn').disabled=!prevOk;
+}
+function nwStep(n){
+  const [Y,M,D]=nwDay.split('-').map(Number), p=x=>String(x).padStart(2,'0'); let day;
+  if(nwMode==='day') day=nwAdd(nwDay,n);
+  else if(nwMode==='month'){ const z=new Date(Date.UTC(Y,M-1+n,1)); day=z.getUTCFullYear()+'-'+p(z.getUTCMonth()+1)+'-01'; }
+  else day=(Y+n)+'-01-01';
+  if(day>nwT()||day<'2007-01-01'){ if(nwMode!=='day'&&n>0&&day>nwT()) return; if(day<'2007-01-01') return; }
+  nwGo(day);
+}
+$('nwUp').onclick=()=>nwStep(1); $('nwDn').onclick=()=>nwStep(-1);
 function nwSel(){
-  const y=+$('nwY').value, m=+$('nwM').value, dim=new Date(Date.UTC(y,m,0)).getUTCDate(), d=Math.min(+$('nwD').value,dim);
+  const y=+$('nwY').value, m=nwMode==='year'?1:+$('nwM').value, dim=new Date(Date.UTC(y,m,0)).getUTCDate(), d=nwMode==='day'?Math.min(+$('nwD').value,dim):1;
   nwGo(y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'));
 }
 const nwThumb=id=>'<img alt="" loading="lazy" src="https://i.ytimg.com/vi/'+esc(id)+'/mqdefault.jpg">';
@@ -5192,6 +5265,7 @@ function nwDraw(){
 function nwPlay(k){ const c=nwArr[k]; if(!c) return; const pv=$('nwPv'); pv.innerHTML='<iframe class="nwfr" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(c.id)+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe><div class="nwpt">'+esc(c.t)+'</div>'; pv.scrollIntoView({behavior:'smooth',block:'nearest'}); }
 let nwRv={}, nwItems=[];
 function nwTagDraw(day){
+  if(nwMode!=='day'){ $('nwTag').innerHTML=''; return; }
   const box=$('nwTag'), tag=esc(nwTagName), rows=nwItems.filter(x=>isAdmin||nwRv[x.id]==='ok');
   if(!rows.length){ box.innerHTML='<div class="nwhint">'+pk({th:'ลงเพลงบน YouTube แล้วใส่ '+tag+' ในชื่อหรือคำอธิบาย เพลงจะขึ้นที่นี่ในวันที่ลง หลังผู้ดูแลอนุมัติ',en:'Upload a song to YouTube with '+tag+' in the title or description. It appears here on that day once an admin approves it.',ja:'YouTubeに曲を投稿し、タイトルか説明に '+tag+' を入れると、管理者の承認後その日にここへ表示されます。'})+'</div>'; return; }
   box.innerHTML='<h3 class="nwh">'+tag+' · '+rows.length+(isAdmin?' · '+pk({th:'โหมดผู้ดูแล: ตรวจสอบก่อนแสดง',en:'Admin: review before showing',ja:'管理者: 公開前の確認'}):'')+'</h3><div class="nwlist">'+rows.map(x=>{ const s=nwRv[x.id]; return '<div class="nwc'+(s==='no'?' nwno':'')+'" data-yt="'+esc(x.id)+'"><button type="button" class="nwth" aria-label="play"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/'+esc(x.id)+'/mqdefault.jpg"><span class="nwpl"></span></button><div class="nwtx"><b>'+esc(x.title)+'</b><span>'+esc(x.channel)+'</span>'+nwFmt(x.v)+'<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(x.id)+'">YouTube</a>'+(isAdmin?'<div class="nwrv"><i class="nwst">'+(s==='ok'?'✓ '+pk({th:'อนุมัติแล้ว',en:'Approved',ja:'承認済み'}):s==='no'?'✗ '+pk({th:'ปฏิเสธแล้ว',en:'Rejected',ja:'却下'}):pk({th:'รออนุมัติ',en:'Pending',ja:'承認待ち'}))+'</i><button type="button" data-rv="ok" data-id="'+esc(x.id)+'"'+(s==='ok'?' disabled':'')+'>อนุมัติ</button><button type="button" data-rv="no" data-id="'+esc(x.id)+'"'+(s==='no'?' disabled':'')+'>ปฏิเสธ</button></div>':'')+'</div></div>'; }).join('')+'</div>';
@@ -5204,7 +5278,7 @@ async function nwTagLoad(day){
     nwTagName=j.tag||nwTagName; nwItems=j.items||[];
     { const vw=await nwViews(nwItems.map(x=>x.id)); if(day!==nwDay) return; nwItems.forEach(x=>{ x.v=vw[x.id]; }); nwItems=nwSort(nwItems); }
     if(db){ try{ (await db.collection('ytReview').where('day','==',day).get()).docs.forEach(d=>{ nwRv[d.id]=d.data().st; }); }catch(e){} }
-    if(day!==nwDay) return; nwTagDraw(day);
+    if(day!==nwDay||nwMode!=='day') return; nwTagDraw(day);
   }catch(e){}
 }
 async function nwReview(id,st){
@@ -5212,10 +5286,11 @@ async function nwReview(id,st){
   try{ await db.collection('ytReview').doc(id).set({st,day:nwDay,title:String(it.title).slice(0,200),channel:String(it.channel).slice(0,100),by:acct.uid,ts:firebase.firestore.FieldValue.serverTimestamp()}); nwRv[id]=st; nwTagDraw(nwDay); }
   catch(e){ alert(pk({th:'บันทึกไม่สำเร็จ (ต้องเป็นผู้ดูแลและตั้งค่า Firestore rules แล้ว)',en:'Could not save (admin only; Firestore rules must be published)',ja:'保存できませんでした（管理者のみ・ルールの公開が必要）'})); }
 }
-function nwGo(day){ const t=nwT(); if(day>t) day=t; nwDay=day; nwTagLoad(day); nwSync(day); nwLoad(); }
+function nwGo(day){ const t=nwT(); if(day>t) day=t; nwDay=day; if(nwMode==='day') nwTagLoad(day); else { $('nwTag').innerHTML=''; nwItems=[]; } nwSync(day); nwLoad(); }
 $('nwOpen').onclick=()=>{ showScreen('newScreen'); nwGo(nwDay); };
 $('nwBack').onclick=()=>showScreen('startScreen');
 $('nwToday').onclick=()=>nwGo(nwT());
+document.querySelectorAll('#nwMode button').forEach(b=>{ b.onclick=()=>{ if(nwMode===b.dataset.m) return; nwMode=b.dataset.m; nwGo(nwDay); }; });
 ['nwD','nwM','nwY'].forEach(k=>{ $(k).onchange=nwSel; });
 $('nwTag').addEventListener('click',e=>{ const rv=e.target.closest('[data-rv]'); if(rv){ nwReview(rv.dataset.id,rv.dataset.rv); return; } const b=e.target.closest('.nwth'); if(!b) return; const c=b.parentNode; b.outerHTML='<iframe class="nwfr" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(c.dataset.yt)+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>'; });
 const nwClk=e=>{ if(e.target.closest('a')) return; const t=e.target.closest('[data-i]'); if(t) nwPlay(+t.dataset.i); };
