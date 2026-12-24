@@ -620,6 +620,13 @@ html:not([lang=th]) .rkcols>span:first-child{font-size:0}html:not([lang=th]) .rk
 #playModal .menu{display:flex;flex-direction:column;gap:12px}
 #playModal .go{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:12px 18px 12px 22px;text-align:left}
 #playModal .go .ar{flex:none;width:26px;height:26px}
+@media(max-width:699px){#chListScreen>.page{margin-top:0;margin-bottom:auto}}
+#chListScreen .chc .chd .chpl{align-self:stretch;width:100%;justify-content:center;min-height:56px;padding:12px 18px;border-radius:14px;font-size:1.05rem;font-weight:700}
+#chListScreen .chd .chpl svg{display:none}
+
+#chListScreen .chl{display:flex;flex-direction:column;gap:12px}#chListScreen .chl .go{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:12px 18px 12px 22px;text-align:left}#chListScreen .chl .go .ar{flex:none;width:26px;height:26px;transition:transform .2s}#chListScreen .chc.open>.go .ar{transform:rotate(180deg)}#chListScreen .chd{display:flex;flex-direction:column;margin:-2px 16px 0;padding:18px 16px 16px;border:2px solid var(--teal-d);border-radius:0;background:var(--surf)}
+#chListScreen .chc.open>.go{box-shadow:none}
+#chListScreen .chc.open::after{content:'';display:block;height:20px;margin-top:-2px;border:2px solid var(--teal-d);border-radius:14px;background:var(--mint);box-shadow:0 4px 0 var(--mint2)}#chListScreen .chd .chiL{flex:1}#chListScreen .chd .chpl{align-self:flex-end;width:auto;min-width:190px;padding:10px 28px}#chListScreen .chd[hidden]{display:none}#chListScreen .chd .chiL{margin-bottom:16px}#chListScreen .chd .chpl{justify-content:center;min-height:54px;padding:10px 18px;gap:10px}
 .pmx{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:1.05rem;cursor:pointer}.pmx:hover{background:var(--mint)}
 @keyframes pmin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 #pf{position:fixed;z-index:31;left:16px;top:max(12px,calc(50% - 236px));display:none}
@@ -1485,17 +1492,40 @@ body.ingame #inviteToast{display:none}
 .nwmode button.on{background:var(--teal-d);color:#fff}
 .nwbar select:disabled{opacity:.45;cursor:not-allowed;background:var(--mint2);color:var(--mute)}
 .nwbar #nwToday{width:116px;padding-left:8px;padding-right:8px;text-align:center;white-space:nowrap}
+#abForm .abc{margin:0 0 14px;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--paper)}
+#abForm .abch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font:700 .98rem var(--disp);color:var(--ink)}
+#abForm .abtl{display:flex;gap:6px}
+#abForm .fl{margin:10px 0 5px}
+#abForm .abi{display:block;width:100%;margin:0 0 4px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);font:inherit;font-size:.95rem;line-height:1.5;resize:vertical}
+#abForm .abi:focus{outline:none;border-color:var(--teal-d)}
+#abForm .abb{margin:12px 0 0;padding:10px 12px;border:2px dashed var(--line);border-radius:12px;background:var(--surf)}
+#abForm .abbh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font:600 .82rem var(--disp);color:var(--mute)}
+#abForm .abit{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+#abForm .abit i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mint2);color:var(--teal-d);font:700 .78rem var(--disp);font-style:normal}
+#abForm .abit .abi{margin:0}
+#abForm .abadd{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#abForm .abx,.abraw{padding:6px 12px;border:2px solid var(--line);border-radius:999px;background:var(--surf);color:var(--teal-d);font:600 .82rem var(--disp);cursor:pointer}
+#abForm .abx:hover:not(:disabled),.abraw:hover{border-color:var(--teal-d);background:var(--mint)}
+#abForm .abx:disabled{opacity:.35;cursor:default}
+#abForm .abx.dg{color:#b3261e}
+#abForm .abnew{width:100%;padding:12px;border-style:dashed;border-radius:14px;font-size:.92rem;margin-bottom:14px}
+.abraw{margin-left:auto}
+#abEd .row{position:sticky;bottom:-1px;z-index:2;padding:10px 0;background:var(--surf);border-top:2px solid var(--mint2)}
+.abtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#abEd .row{bottom:-28px;padding-bottom:28px}
+#abEd #abForm textarea.abi{min-height:64px;margin-top:0;margin-bottom:4px}
+.nwslot .nwar{display:block;margin:2px 0 0;font:500 .82rem/1.35 var(--body);color:var(--mute);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <div id="inviteToast" role="alert" hidden><div class="t" id="invText"></div><button class="go" id="invJoin" type="button" style="width:auto;min-height:40px;padding:6px 18px">เข้าร่วม</button><button class="chip mini" id="invNo" type="button" aria-label="ปิด">✕</button><div class="note" id="invNote" style="flex:1 1 100%;min-height:0;margin:0"></div></div>
 <div id="langSw" role="group" aria-label="Language"><button data-l="th" type="button">ไทย</button><button data-l="en" type="button">EN</button><button data-l="ja" type="button">日本語</button></div>
 <div id="playModal" role="dialog" aria-modal="true" aria-labelledby="pmT" hidden><div class="pmc"><button type="button" class="pmb" id="chBack" aria-label="ย้อนกลับ" title="ย้อนกลับ" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pmx" id="pmX" aria-label="ปิด">✕</button><h2 id="pmT">เลือกโหมดการเล่น</h2><div class="menu">
-      <button class="go alt" id="goBtn"><span>เล่นคนเดียว<small>ผู้เล่น 1 คน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="go alt" id="onlineBtn"><span>เล่นหลายคน<small>ผู้เล่น 2–8 คน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="go alt" id="chBtn"><span>ชาเลน</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div><div class="menu" id="chMenu" style="display:none"><div class="chh">เลือกชาเลน</div>
-      <button class="go alt" id="dailyBtn"><span>ชาเลน 50 เพลง<small>เล่นได้วันละครั้ง อันดับรีเซ็ตทุกวัน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="go alt" id="goBtn"><span>เล่นคนเดียว</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="go alt" id="onlineBtn"><span>เล่นหลายคน</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="go alt" id="chBtn"><span>ชาเลนจ์</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div><div class="menu" id="chMenu" style="display:none"><div class="chh">เลือกชาเลนจ์</div>
+      <button class="go alt" id="dailyBtn"><span>ชาเลนจ์ 50 เพลง<small>เล่นได้วันละครั้ง อันดับรีเซ็ตทุกวัน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div></div></div>
 <div id="joinModal" role="dialog" aria-modal="true" aria-labelledby="jmT" hidden><div class="pmc"><button type="button" class="pmx" id="jmX" aria-label="ปิด">✕</button><h2 id="jmT">เข้าห้องด้วยรหัส</h2>
 <label class="fl" for="codeIn">รหัสห้อง</label>
@@ -1597,7 +1627,7 @@ body.ingame #inviteToast{display:none}
 </div></div>
 <div class="screen hide" id="rankScreen"><div class="page wide">
   <aside class="side"><h2>อันดับ</h2></aside>
-  <div class="panel"><div class="rkmode" id="rkMode"><button type="button" data-m="rounds" class="on">เพลงที่เล่น</button><button type="button" data-m="totalScore">คะแนน</button><button type="button" data-m="daily">ชาเลน 50 เพลง</button></div><div class="rkday" id="rkDayNote"></div><div class="rkgrid">
+  <div class="panel"><div class="rkmode" id="rkMode"><button type="button" data-m="rounds" class="on">เพลงที่เล่น</button><button type="button" data-m="totalScore">คะแนน</button><button type="button" data-m="daily">ชาเลนจ์ 50 เพลง</button><button type="button" data-m="sec1">ชาเลนจ์ เพลง 1 วิ</button></div><div class="rkday" id="rkDayNote"></div><div class="rkgrid">
     <section><h3 class="rkh">อันดับรวม</h3><div class="rkbox"><div class="rkcols"><span>อันดับ</span><span>ชื่อ</span><span><b class="mR">เพลงที่เล่น</b><b class="mS">คะแนน</b></span></div><div class="rklist" id="rkAll">กำลังโหลด...</div><div class="rkme" id="rkAllMe"></div></div></section>
     <section><h3 class="rkh">อันดับเพื่อน</h3><div class="rkbox"><div class="rkcols"><span>อันดับ</span><span>ชื่อ</span><span><b class="mR">เพลงที่เล่น</b><b class="mS">คะแนน</b></span></div><div class="rklist" id="rkFr">กำลังโหลด...</div><div class="rkme" id="rkFrMe"></div></div></section>
   </div></div>
@@ -1618,18 +1648,22 @@ body.ingame #inviteToast{display:none}
     <div class="sgact"><a class="bdg ytb" id="sgPlay" target="_blank" rel="noopener" title="Watch on YouTube" aria-label="Watch on YouTube"></a><a class="bdg amb" id="sgItunes" target="_blank" rel="noopener" title="Apple Music" aria-label="Apple Music" hidden></a><button class="chip" id="sgReport" type="button">แจ้งข้อมูลผิด</button></div>
   </div>
 </div></div>
+<div class="screen hide" id="chListScreen"><div class="page wide">
+  <aside class="side"><button class="back" id="chlBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ชาเลนจ์</h2></aside>
+  <div class="panel"><div class="chl"><div class="chc" id="chcDaily" data-ch="daily"><button class="go alt" id="chlDaily" type="button" aria-expanded="false" aria-controls="chdDaily"><span>ชาเลนจ์ 50 เพลง<small>เล่นได้วันละครั้ง อันดับรีเซ็ตทุกวัน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="chd" id="chdDaily" hidden><ul class="chiL"><li>ทุกคนได้เพลงชุดเดียวกันในวันนี้</li><li>เล่นได้วันละ 1 ครั้งเท่านั้น</li><li>เริ่มแล้วนับว่าเล่นแล้ว แม้ออกกลางคัน</li><li>ฟังเพลงละ 15 วินาที ฟังได้ครั้งเดียว</li><li>คะแนนจะขึ้นอันดับชาเลนจ์ และรีเซ็ตทุกวัน</li></ul><button class="go chpl" id="chlPlay" type="button" data-ch="daily"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" style="flex:none"><path d="M7 5.8v12.4L18 12z" fill="currentColor"/></svg><span>เริ่มชาเลนจ์</span></button></div></div><div class="chc" id="chcSec1" data-ch="sec1"><button class="go alt" id="chlSec1" type="button" aria-expanded="false" aria-controls="chdSec1"><span>ชาเลนจ์ เพลง 1 วิ<small>ฟังแค่ 1 วินาที มีเวลาตอบ 15 วินาที</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="chd" id="chdSec1" hidden><ul class="chiL"><li>ทุกคนได้เพลงชุดเดียวกันในวันนี้</li><li>เล่นได้วันละ 1 ครั้งเท่านั้น</li><li>เริ่มแล้วนับว่าเล่นแล้ว แม้ออกกลางคัน</li><li>ฟังเพลงละ 1 วินาที ฟังได้ครั้งเดียว</li><li>มีเวลาตอบ 15 วินาที หมดเวลานับว่าผิด</li><li>คะแนนจะขึ้นอันดับชาเลนจ์ และรีเซ็ตทุกวัน</li></ul><button class="go chpl" id="chlPlay2" type="button" data-ch="sec1"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" style="flex:none"><path d="M7 5.8v12.4L18 12z" fill="currentColor"/></svg><span>เริ่มชาเลนจ์</span></button></div></div></div></div>
+</div></div>
 <div class="screen hide" id="chIntroScreen"><div class="page wide">
-  <aside class="side"><button class="back" id="chiBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ชาเลนประจำวัน</h2><p>ก่อนเริ่ม อ่านกติกาสั้นๆ ก่อนนะ</p></aside>
+  <aside class="side"><button class="back" id="chiBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ชาเลนจ์ประจำวัน</h2><p>ก่อนเริ่ม อ่านกติกาสั้นๆ ก่อนนะ</p></aside>
   <div class="panel"><div class="addbox">
-    <h3 class="chiT" id="chiT">ชาเลน 50 เพลง</h3>
+    <h3 class="chiT" id="chiT">ชาเลนจ์ 50 เพลง</h3>
     <ul class="chiL">
       <li>ทุกคนได้เพลงชุดเดียวกันในวันนี้</li>
       <li>เล่นได้วันละ 1 ครั้งเท่านั้น</li>
       <li>เริ่มแล้วนับว่าเล่นแล้ว แม้ออกกลางคัน</li>
       <li>ฟังเพลงละ 15 วินาที ฟังได้ครั้งเดียว</li>
-      <li>คะแนนจะขึ้นอันดับชาเลน และรีเซ็ตทุกวัน</li>
+      <li>คะแนนจะขึ้นอันดับชาเลนจ์ และรีเซ็ตทุกวัน</li>
     </ul>
-    <button class="go" id="chGo" type="button">เริ่มชาเลน</button>
+    <button class="go" id="chGo" type="button">เริ่มชาเลนจ์</button>
   </div></div>
 </div></div>
 <div class="screen hide" id="reqScreen"><div class="page wide">
@@ -1726,9 +1760,9 @@ body.ingame #inviteToast{display:none}
 <div class="screen hide" id="newScreen"><div class="page libpage">
   <div class="libhead"><button class="back" id="nwBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>เพลงใหม่รายวัน</h2></div>
   <div class="nw"><div class="nwmode" id="nwMode" role="group" aria-label="view"><button type="button" data-m="day"></button><button type="button" data-m="month"></button><button type="button" data-m="year"></button></div><div class="nwbar"><select id="nwD" aria-label="day"></select><select id="nwM" aria-label="month"></select><select id="nwY" aria-label="year"></select><span class="nwstep"><button type="button" id="nwUp" aria-label="วันถัดไป" title="วันถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" id="nwDn" aria-label="วันก่อนหน้า" title="วันก่อนหน้า"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></span><button type="button" id="nwToday" class="nwt">วันนี้</button></div>
-    <div class="nwnote" role="note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg><span>ข้อมูลเพลงมาจาก VocaDB อาจมีเพลงที่ไม่ใช่ Vocaloid แสดงขึ้นมาด้วย</span></div>
+    <div class="nwnote" role="note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg><span>ข้อมูลเพลงมาจาก VocaDB อาจมีเพลงที่ไม่ใช่ Vocaloid แสดงขึ้นมาด้วย และวันที่ที่แสดงเป็นวันที่ตามข้อมูลของ VocaDB อาจไม่ตรงกับวันที่อัปโหลดวิดีโอบน YouTube</span></div>
     <div class="nwtag" id="nwTag"></div><div class="nwinfo" id="nwInfo"></div><h3 class="nwlh" id="nwHl" hidden></h3><div class="nwstage" id="nwStage"></div><div class="nwpv" id="nwPv"></div><div class="nwdetail" id="nwDetail" hidden></div>
-    <div class="nwsrc">ข้อมูลจาก VocaDB · วันที่คือวันที่เพลงถูกเผยแพร่ครั้งแรก</div></div>
+    <div class="nwsrc">ข้อมูลจาก VocaDB · วันที่ตามที่ VocaDB บันทึกไว้</div></div>
 </div></div>
 <div class="screen hide" id="fbScreen"><div class="page wide">
   <aside class="side"><button class="back" id="fbBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ข้อเสนอแนะ</h2><p>บอกสิ่งที่อยากให้ปรับปรุง ปัญหาที่เจอ หรือไอเดียใหม่ๆ ผู้พัฒนาจะอ่านทุกข้อความ</p></aside>
@@ -1743,7 +1777,7 @@ body.ingame #inviteToast{display:none}
   <aside class="side"><button class="back" id="abAdmBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>จัดการหน้าความรู้</h2></aside>
   <div class="panel hm">
     <div class="admtabs" role="tablist"><button type="button" role="tab" data-go="adminScreen">จัดการคลังเพลง</button><button type="button" role="tab" data-go="hmScreen">จัดการประวัติ</button><button type="button" role="tab" data-go="abAdmScreen" class="on" aria-selected="true">จัดการหน้าความรู้</button><button type="button" role="tab" data-go="fbAdmScreen">ข้อเสนอแนะ</button><button type="button" role="tab" data-go="admMgrScreen" class="owntab">ผู้ดูแล</button></div>
-    <div id="abEd" style="margin-top:6px"><div class="hseg" id="abTabs"><button type="button" data-l="th">ไทย</button><button type="button" data-l="en">English</button><button type="button" data-l="ja">日本語</button></div><textarea id="abTx" style="min-height:420px;margin-top:12px" spellcheck="false"></textarea><div class="note" id="abMsg"></div><div class="row" style="align-items:center"><button class="go" id="abSave" type="button" style="max-width:200px;min-height:52px;height:52px">บันทึก</button><button class="go alt" id="abCancel" type="button" style="max-width:200px;height:52px">ยกเลิกการแก้ไข</button><button class="go alt" id="abReset" type="button" style="max-width:220px;height:52px">คืนค่าเดิมทั้งหมด</button></div><p class="note" style="min-height:0">รูปแบบ: <b>#</b> หัวเรื่อง · <b>&gt;</b> ย่อหน้านำ · <b>##</b> หัวข้อย่อย · <b>1.</b> ขั้นตอนเป็นข้อ · บรรทัดอื่น = ย่อหน้า · เว้นบรรทัดได้</p></div>
+    <div id="abEd" style="margin-top:6px"><div class="abtop"><div class="hseg" id="abTabs"><button type="button" data-l="th">ไทย</button><button type="button" data-l="en">English</button><button type="button" data-l="ja">日本語</button></div><button class="abraw" id="abRaw" type="button">แก้แบบข้อความรวม (ขั้นสูง)</button></div><div id="abForm"></div><textarea id="abTx" hidden style="min-height:420px;margin-top:12px" spellcheck="false"></textarea><div class="note" id="abMsg"></div><div class="row" style="align-items:center"><button class="go" id="abSave" type="button" style="max-width:200px;min-height:52px;height:52px">บันทึก</button><button class="go alt" id="abCancel" type="button" style="max-width:200px;height:52px">ยกเลิกการแก้ไข</button><button class="go alt" id="abReset" type="button" style="max-width:220px;height:52px">คืนค่าเดิมทั้งหมด</button></div><p class="note abfmt" id="abFmt" hidden style="min-height:0">รูปแบบ: <b>#</b> หัวเรื่อง · <b>&gt;</b> ย่อหน้านำ · <b>##</b> หัวข้อย่อย · <b>1.</b> ขั้นตอนเป็นข้อ · บรรทัดอื่น = ย่อหน้า · เว้นบรรทัดได้</p></div>
   </div></div></div>
 <div class="screen hide" id="fbAdmScreen"><div class="page wide">
   <aside class="side"><button class="back" id="fbAdmBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ข้อเสนอแนะ</h2></aside>
@@ -2343,7 +2377,7 @@ const COUNTDOWN=5, MAXP=8, CODE_CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 let online=null;   // {host, peer, conns, hostConn, code, myId, roster, players, started, qs, i}
 const mkCode=()=>Array.from({length:4},()=>CODE_CH[Math.random()*CODE_CH.length|0]).join('');
 const loadPeer=()=>new Promise((res,rej)=>{ if(window.Peer) return res(); const t=document.createElement('script'); t.src=PEER_SRC; t.onload=res; t.onerror=()=>rej(new Error('โหลด PeerJS ไม่ได้ (ตรวจอินเทอร์เน็ต)')); document.head.appendChild(t); });
-function showScreen(id){ ['startScreen','setupScreen','onlineScreen','lobbyScreen','addScreen','accountScreen','lbScreen','adminScreen','loginScreen','friendsScreen','rankScreen','libScreen','songScreen','reqScreen','histScreen','histEditScreen','hxSecScreen','hrScreen','newScreen','aboutScreen','profScreen','hmScreen','myReqScreen','fbScreen','fbAdmScreen','abAdmScreen','admMgrScreen','lookScreen','forgotScreen','verifyScreen','chIntroScreen'].forEach(x=>$(x).classList.add('hide')); if(id) $(id).classList.remove('hide'); }
+function showScreen(id){ ['startScreen','setupScreen','onlineScreen','lobbyScreen','addScreen','accountScreen','lbScreen','adminScreen','loginScreen','friendsScreen','rankScreen','libScreen','songScreen','reqScreen','histScreen','histEditScreen','hxSecScreen','hrScreen','newScreen','aboutScreen','profScreen','hmScreen','myReqScreen','fbScreen','fbAdmScreen','abAdmScreen','admMgrScreen','lookScreen','forgotScreen','verifyScreen','chIntroScreen','chListScreen'].forEach(x=>$(x).classList.add('hide')); if(id) $(id).classList.remove('hide'); }
 function makeChoices(s){
   const wrong=shuffle([...new Set(DECOYS.concat(SONGS.filter(x=>x.title!==s.title).map(x=>x.title)))]).slice(0,3);
   return shuffle([s.title,...wrong]);
@@ -2805,34 +2839,36 @@ function cloudSongs(list){ if(db&&acct) db.collection('userSongs').doc(acct.uid)
 async function dailyFinish(r){
   const dd=daily; daily=null; if(!dd||!db||!acct) return;
   try{
-    await dayCol().doc(acct.uid).update({score:r.score,correct:r.correct,done:true,fin:firebase.firestore.FieldValue.serverTimestamp()});
-    $('finalSub').textContent+=' · '+pk({th:'บันทึกอันดับชาเลนแล้ว',en:'Challenge score saved',ja:'チャレンジの記録を保存しました'});
-  }catch(e){ console.warn('daily save failed',e); $('finalSub').textContent+=' · '+pk({th:'บันทึกอันดับชาเลนไม่ได้',en:'Could not save challenge score',ja:'記録を保存できませんでした'}); }
+    await dayCol(dd.ch||'daily').doc(acct.uid).update({score:r.score,correct:r.correct,done:true,fin:firebase.firestore.FieldValue.serverTimestamp()});
+    $('finalSub').textContent+=' · '+pk({th:'บันทึกอันดับชาเลนจ์แล้ว',en:'Challenge score saved',ja:'チャレンジの記録を保存しました'});
+  }catch(e){ console.warn('daily save failed',e); $('finalSub').textContent+=' · '+pk({th:'บันทึกอันดับชาเลนจ์ไม่ได้',en:'Could not save challenge score',ja:'記録を保存できませんでした'}); }
 }
 { const m1=$('playModal').querySelector('.menu'), m2=$('chMenu'), show=c=>{ m1.style.display=c?'none':''; m2.style.display=c?'flex':'none'; $('chBack').hidden=!c; $('playModal').querySelector('.pmc').classList.toggle('bk',!!c); };
-  $('chBtn').onclick=()=>show(true); $('chBack').onclick=()=>show(false); $('playMain').addEventListener('click',()=>show(false)); }
-$('dailyBtn').addEventListener('click',async()=>{
-  $('playModal').hidden=true;
-  if(!acct){ alert(pk({th:'ต้องล็อกอินก่อนถึงเล่นชาเลนได้',en:'Please sign in to play the challenge',ja:'チャレンジにはログインが必要です'})); openLogin(); return; }
+  $('chBtn').onclick=()=>{ $('playModal').hidden=true; showScreen('chListScreen'); window.scrollTo(0,0); }; $('chBack').onclick=()=>show(false); $('playMain').addEventListener('click',()=>show(false)); }
+const CH={daily:{suf:'',clip:15,grace:3},sec1:{suf:'_1s',clip:1,grace:15}}, isCh=m=>!!CH[m];
+async function chStart(m){
+  const C=CH[m]; $('playModal').hidden=true;
+  if(!acct){ alert(pk({th:'ต้องล็อกอินก่อนถึงเล่นชาเลนจ์ได้',en:'Please sign in to play the challenge',ja:'チャレンジにはログインが必要です'})); openLogin(); return; }
   if(!await dbReady()) return;
   try{
-    const ref=dayCol().doc(acct.uid), s=await ref.get();
-    if(s.exists){ const x=s.data(); alert(pk({th:'วันนี้คุณเล่นชาเลนไปแล้ว'+(x.done?' (ได้ '+x.score+' คะแนน)':'')+' กลับมาเล่นใหม่ได้พรุ่งนี้',en:'You already played today'+(x.done?' ('+x.score+' pts)':'')+'. Come back tomorrow!',ja:'今日はすでにプレイ済みです'+(x.done?'（'+x.score+'点）':'')+'。また明日！'}));
-      RKM='daily'; $('rkMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m==='daily')); $('rankScreen').classList.add('rkS'); dayNote(); $('rkAll').dataset.ok=''; showScreen('rankScreen'); return; }
+    const ref=dayCol(m).doc(acct.uid), s=await ref.get();
+    if(s.exists){ const x=s.data(); alert(pk({th:'วันนี้คุณเล่นชาเลนจ์ไปแล้ว'+(x.done?' (ได้ '+x.score+' คะแนน)':'')+' กลับมาเล่นใหม่ได้พรุ่งนี้',en:'You already played today'+(x.done?' ('+x.score+' pts)':'')+'. Come back tomorrow!',ja:'今日はすでにプレイ済みです'+(x.done?'（'+x.score+'点）':'')+'。また明日！'}));
+      RKM=m; $('rkMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); $('rankScreen').classList.add('rkS'); dayNote(); $('rkAll').dataset.ok=''; showScreen('rankScreen'); return; }
     let pool=[]; try{ const q=await db.collection('songs').get(); pool=q.docs.map(d=>({id:d.id,...d.data()})).filter(s=>!s.off); }catch(e){ pool=[]; }
     if(!pool.length) pool=BUILTIN.slice();
     pool.sort((a,b)=>String(a.id||a.url||a.title)<String(b.id||b.url||b.title)?-1:1);
-    let sd=0; for(const ch of dayKey()) sd=(sd*31+ch.charCodeAt(0))>>>0;
+    let sd=0; for(const ch of dayKey()+C.suf) sd=(sd*31+ch.charCodeAt(0))>>>0;
     const rnd=()=>{ sd=(sd+0x6D2B79F5)>>>0; let z=sd; z=Math.imul(z^(z>>>15),z|1); z^=z+Math.imul(z^(z>>>7),z|61); return ((z^(z>>>14))>>>0)/4294967296; };
     for(let i=pool.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
     const dOrder=pool.slice(0,50), n=dOrder.length;
     if(n<1){ alert(pk({th:'ยังไม่มีเพลงในคลัง',en:'No songs in the library yet',ja:'ライブラリに曲がありません'})); return; }
-    if(!window.chGoNow){ $('chiT').textContent=pk({th:'ชาเลน '+n+' เพลง',en:n+'-song challenge',ja:n+'曲チャレンジ'}); showScreen('chIntroScreen'); window.scrollTo(0,0); return; }
+    if(!window.chGoNow){ $('chiT').textContent=pk({th:'ชาเลนจ์ '+n+' เพลง',en:n+'-song challenge',ja:n+'曲チャレンジ'}); showScreen('chIntroScreen'); window.scrollTo(0,0); return; }
     window.chGoNow=false;
     await ref.set({name:((profile&&profile.name)||'ผู้เล่น').slice(0,40),score:0,correct:0,rounds:n,done:false,ts:firebase.firestore.FieldValue.serverTimestamp()});
-    CLIP_SECONDS=15; GRACE_SECONDS=3; lastN=n; showScreen(null); start(n,{key:dayKey(),order:dOrder});
-  }catch(e){ console.warn(e); alert(pk({th:'เริ่มชาเลนไม่ได้ (ต้องยืนยันอีเมลก่อน หรือลองใหม่)',en:'Could not start the challenge (verify your email, or try again)',ja:'開始できませんでした（メール確認または再試行）'})); }
-});
+    CLIP_SECONDS=C.clip; GRACE_SECONDS=C.grace; lastN=n; showScreen(null); start(n,{key:dayKey(),order:dOrder,ch:m});
+  }catch(e){ console.warn(e); alert(pk({th:'เริ่มชาเลนจ์ไม่ได้ (ต้องยืนยันอีเมลก่อน หรือลองใหม่)',en:'Could not start the challenge (verify your email, or try again)',ja:'開始できませんでした（メール確認または再試行）'})); }
+}
+$('dailyBtn').addEventListener('click',()=>chStart('daily'));
 async function saveResult(r){
   if(daily&&r.mode==='solo') return dailyFinish(r);
   if(!db||!acct||!profile) return;
@@ -3320,7 +3356,7 @@ function rsFlagged(){
   $('rsFlag').innerHTML=rows.map(([x,k])=>'<li class="rsi fg">'+rsCover(x)+'<span class="rtx"><b>'+esc(x.s.title)+'</b></span><button type="button" class="rsrp" data-rp="'+k+'">'+esc(pk(RSL.rp))+'</button><button type="button" class="rsmk on" data-mk="'+k+'" aria-label="✕">✕</button></li>').join('');
   $('rsFlagHint').style.display=rows.length?'none':'';
 }
-const RAIL={startScreen:'startScreen',rankScreen:'rankScreen',libScreen:'libScreen',songScreen:'libScreen',reqScreen:'libScreen',hrScreen:'histScreen',histScreen:'histScreen',histEditScreen:'histScreen',newScreen:'histScreen',hxSecScreen:'histScreen',aboutScreen:'aboutScreen',profScreen:'profScreen',hmScreen:'profScreen',myReqScreen:'profScreen',fbScreen:'profScreen',fbAdmScreen:'profScreen',abAdmScreen:'profScreen',lookScreen:'profScreen',admMgrScreen:'profScreen',setupScreen:'startScreen',onlineScreen:'startScreen',lobbyScreen:'startScreen',addScreen:'libScreen',lbScreen:'rankScreen',accountScreen:'profScreen',adminScreen:'profScreen',friendsScreen:'profScreen',loginScreen:'profScreen',forgotScreen:'profScreen',chIntroScreen:'startScreen',verifyScreen:'profScreen'};
+const RAIL={startScreen:'startScreen',rankScreen:'rankScreen',libScreen:'libScreen',songScreen:'libScreen',reqScreen:'libScreen',hrScreen:'histScreen',histScreen:'histScreen',histEditScreen:'histScreen',newScreen:'histScreen',hxSecScreen:'histScreen',aboutScreen:'aboutScreen',profScreen:'profScreen',hmScreen:'profScreen',myReqScreen:'profScreen',fbScreen:'profScreen',fbAdmScreen:'profScreen',abAdmScreen:'profScreen',lookScreen:'profScreen',admMgrScreen:'profScreen',setupScreen:'startScreen',onlineScreen:'startScreen',lobbyScreen:'startScreen',addScreen:'libScreen',lbScreen:'rankScreen',accountScreen:'profScreen',adminScreen:'profScreen',friendsScreen:'profScreen',loginScreen:'profScreen',forgotScreen:'profScreen',chIntroScreen:'startScreen',chListScreen:'startScreen',verifyScreen:'profScreen'};
 const _ssR=showScreen;
 const PGO=['profScreen','startScreen','rankScreen','libScreen','aboutScreen','histScreen'];
 const ALLS=[...document.querySelectorAll('.screen')].map(e=>e.id).filter(Boolean);
@@ -3515,23 +3551,23 @@ async function pinMe(el,rows,full){
   const i=rows.findIndex(r=>r.id===acct.uid);
   const x=i>=0?rows[i].x:(profile||{name:(acct.gname||'').split(' ')[0]});
   let lab=i>=0?String(i+1):'-';
-  if(RKM==='daily'&&i<0){ el.innerHTML=lbRow(acct.uid,{name:x.name,daily:'-'},0,'-'); return; }
+  if(isCh(RKM)&&i<0){ el.innerHTML=lbRow(acct.uid,{name:x.name,[RKM]:'-'},0,'-'); return; }
   el.innerHTML=lbRow(acct.uid,x,0,lab);
   if(i<0&&full){ const r=await realRank(+x[RKM]||0); if(el.isConnected) el.innerHTML=lbRow(acct.uid,x,0,r); }
 }
 let rkBusy=false, frBusy=false, frAgain=false, RKM='rounds';
 const dayKey=()=>{ const d=new Date(Date.now()+7*3600*1000); return String(d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate()); };
-const dayCol=()=>db.collection('daily').doc(dayKey()).collection('entries');
-const dayNote=()=>{ $('rkDayNote').textContent=RKM==='daily'?pk({th:'ชาเลน 50 เพลง · เล่นได้วันละครั้ง · รีเซ็ตทุกวัน 00:00 น. (เวลาไทย)',en:'50-song challenge · once a day · resets daily at 00:00 (Thai time)',ja:'50曲チャレンジ・1日1回・毎日0:00（タイ時間）にリセット'}):''; };
-const dayRow=d=>{ const x=d.data(); return {id:d.id,x:{...x,daily:x.score||0},done:x.done}; };
+const dayCol=(m=RKM)=>db.collection('daily').doc(dayKey()+((CH[m]&&CH[m].suf)||'')).collection('entries');
+const dayNote=()=>{ $('rkDayNote').textContent=RKM==='daily'?pk({th:'ชาเลนจ์ 50 เพลง · เล่นได้วันละครั้ง · รีเซ็ตทุกวัน 00:00 น. (เวลาไทย)',en:'50-song challenge · once a day · resets daily at 00:00 (Thai time)',ja:'50曲チャレンジ・1日1回・毎日0:00（タイ時間）にリセット'}):RKM==='sec1'?pk({th:'ชาเลนจ์ เพลง 1 วิ · ฟัง 1 วินาที ตอบ 15 วินาที · วันละครั้ง · รีเซ็ต 00:00 น. (เวลาไทย)',en:'1-second challenge · listen 1 sec, answer in 15 sec · once a day · resets at 00:00 (Thai time)',ja:'1秒チャレンジ・1秒再生・回答15秒・1日1回・0:00（タイ時間）にリセット'}):''; };
+const dayRow=d=>{ const x=d.data(); return {id:d.id,x:{...x,[RKM]:x.score||0},done:x.done}; };
 async function loadGlobalLb(){
   if(!FB_ON||!rankOpen()||rkBusy) return;
   rkBusy=true; const el=$('rkAll');
   if(!el.dataset.ok) el.textContent='กำลังโหลด...';
   try{
     if(!await dbReady()){ el.textContent='ระบบยังไม่พร้อม ลองอีกครั้ง'; return; }
-    const q=RKM==='daily'?await dayCol().orderBy('score','desc').limit(100).get():await db.collection('profiles').orderBy(RKM,'desc').limit(100).get();
-    const rows=RKM==='daily'?q.docs.map(dayRow).filter(r=>r.done):q.docs.map(d=>({id:d.id,x:d.data()}));
+    const q=isCh(RKM)?await dayCol().orderBy('score','desc').limit(100).get():await db.collection('profiles').orderBy(RKM,'desc').limit(100).get();
+    const rows=isCh(RKM)?q.docs.map(dayRow).filter(r=>r.done):q.docs.map(d=>({id:d.id,x:d.data()}));
     el.innerHTML=rows.map((r,k)=>lbRow(r.id,r.x,k)).join('')+padRows(rows.length); el.dataset.ok='1';
     pinMe($('rkAllMe'),rows,true);
   }catch(e){ el.textContent='โหลดอันดับไม่ได้ ลองอีกครั้ง'; }
@@ -3551,8 +3587,8 @@ async function loadFriendsLb(){
   try{
     if(!await dbReady()) return;
     const ids=[...new Set((typeof frDocs!=='undefined'?frDocs:[]).filter(f=>f.status==='ok').map(f=>f.other).concat(acct.uid))].slice(0,50);
-    const snaps=await Promise.all(ids.map(u=>(RKM==='daily'?dayCol():db.collection('profiles')).doc(u).get().catch(()=>null)));
-    const rows=(RKM==='daily'?snaps.filter(s=>s&&s.exists).map(dayRow).filter(r=>r.done):snaps.filter(s=>s&&s.exists).map(s=>({id:s.id,x:s.data()}))).sort((a,b)=>(b.x[RKM]||0)-(a.x[RKM]||0));
+    const snaps=await Promise.all(ids.map(u=>(isCh(RKM)?dayCol():db.collection('profiles')).doc(u).get().catch(()=>null)));
+    const rows=(isCh(RKM)?snaps.filter(s=>s&&s.exists).map(dayRow).filter(r=>r.done):snaps.filter(s=>s&&s.exists).map(s=>({id:s.id,x:s.data()}))).sort((a,b)=>(b.x[RKM]||0)-(a.x[RKM]||0));
     el.innerHTML=rows.map((r,k)=>lbRow(r.id,r.x,k)).join('')+padRows(rows.length)+(rows.length>1?'':'<div class="rknote">ยังไม่มีเพื่อน เพิ่มเพื่อนที่หน้า "เพื่อน" เพื่อดูอันดับ</div>');
     pinMe(me,rows);
   }catch(e){ el.textContent='โหลดอันดับไม่ได้ ลองอีกครั้ง'; }
@@ -3612,7 +3648,11 @@ function openReq(mode){
 }
 $('reqAddBtn').onclick=()=>openReq('add');
 $('sgReport').onclick=()=>openReq('edit');
-$('chiBack').onclick=()=>showScreen('startScreen');
+$('chiBack').onclick=()=>showScreen('chListScreen');
+$('chlBack').onclick=()=>showScreen('startScreen');
+document.querySelectorAll('#chListScreen .chc').forEach(c=>{ const h=c.querySelector(':scope>button'), d=c.querySelector('.chd'), p=c.querySelector('.chpl');
+  h.onclick=()=>{ const o=!c.classList.contains('open'); document.querySelectorAll('#chListScreen .chc').forEach(x=>{ x.classList.remove('open'); x.querySelector('.chd').hidden=true; x.querySelector(':scope>button').setAttribute('aria-expanded','false'); }); if(o){ c.classList.add('open'); d.hidden=false; h.setAttribute('aria-expanded','true'); } };
+  p.onclick=()=>{ window.chGoNow=true; chStart(c.dataset.ch); }; });
 $('chGo').onclick=()=>{ window.chGoNow=true; $('dailyBtn').click(); };
 $('rqBack').onclick=()=>showScreen(reqMode==='edit'?'songScreen':'libScreen');
 $('rqSend').onclick=async()=>{
@@ -4635,9 +4675,13 @@ const E=[
 ["คัดลอกรายการคลัง", "Copy library list", "ライブラリ一覧をコピー"],
 ["รหัส | ชื่อ | โปรแกรม | โปรแกรมอื่น (คั่นด้วย ,) | ประวัติไทย | ประวัติอังกฤษ | ประวัติญี่ปุ่น | ชื่อแหล่งข้อมูล | ลิงก์แหล่งข้อมูล\nตัวอย่าง: ia | IA | vocaloid | | ข้อความไทย... | English text... | 日本語... | Wikipedia | https://en.wikipedia.org/wiki/IA_(software)\n1 ตัวต่อ 1 บรรทัด (ห้ามขึ้นบรรทัดใหม่กลางข้อความ) ช่องที่ 5 เป็นต้นไปเว้นว่างได้บางส่วน", "ID | Name | Program | Other programs (comma-separated) | Thai history | English history | Japanese history | Source name | Source link\nExample: ia | IA | vocaloid | | Thai text... | English text... | 日本語... | Wikipedia | https://en.wikipedia.org/wiki/IA_(software)\nOne character per line (no line breaks inside text). From column 5 on, some fields may be left empty", "ID | 名前 | プログラム | 他のプログラム（カンマ区切り） | タイ語の履歴 | 英語の履歴 | 日本語の履歴 | 出典名 | 出典リンク\n例: ia | IA | vocaloid | | ข้อความไทย... | English text... | 日本語... | Wikipedia | https://en.wikipedia.org/wiki/IA_(software)\n1キャラ1行（本文中の改行不可）。5列目以降は一部空欄可"],
 ["ชื่อเพลง | ลิงก์ YouTube | เวลาเริ่ม | ลิงก์สำรอง | เสียงร้อง | ผู้แต่ง | Arrangement | วันที่\n1 เพลงต่อ 1 บรรทัด (ช่องที่ 3 เป็นต้นไปเว้นว่างได้)", "Title | YouTube link | Start time | Backup link | Vocals | Composer | Arrangement | Date\nOne song per line (from column 3 on, fields may be left empty)", "曲名 | YouTubeリンク | 開始時間 | 予備リンク | ボーカル | 作曲者 | Arrangement | 日付\n1曲1行（3列目以降は空欄可）"],
-["ชาเลน", "Challenges", "チャレンジ"],
+["ชาเลนจ์", "Challenges", "チャレンジ"],
+["ชาเลนจ์ เพลง 1 วิ", "1-second challenge", "1秒チャレンジ"],
+["ฟังแค่ 1 วินาที มีเวลาตอบ 15 วินาที", "Listen for just 1 second, then 15 seconds to answer", "再生は1秒だけ・回答は15秒"],
+["ฟังเพลงละ 1 วินาที ฟังได้ครั้งเดียว", "Listen to each song for 1 second, only once", "1曲につき1秒・再生は1回のみ"],
+["มีเวลาตอบ 15 วินาที หมดเวลานับว่าผิด", "You get 15 seconds to answer; running out counts as wrong", "回答は15秒。時間切れは不正解"],
 ["ท้าทายตัวเอง มีอันดับ", "Test yourself · ranked", "腕試し・ランキングあり"],
-["เลือกชาเลน", "Choose a challenge", "チャレンジを選択"],
+["เลือกชาเลนจ์", "Choose a challenge", "チャレンジを選択"],
 ["ย้อนกลับ", "Back", "戻る"],
 ["โฮสต์หลุด กำลังสลับโฮสต์...", "Host disconnected. Switching host...", "ホストが切断されました。ホストを切り替えています..."],
 ["⏳ กำลังเชื่อมต่อใหม่", "⏳ Reconnecting", "⏳ 再接続中"],
@@ -4651,9 +4695,9 @@ const E=[
 ["เพลงใหม่รายวัน", "New songs by day", "日別の新曲"],
 ["วันนี้", "Today", "今日"],
 ["โหลดเพิ่ม", "Load more", "もっと見る"],
-["ข้อมูลเพลงมาจาก VocaDB อาจมีเพลงที่ไม่ใช่ Vocaloid แสดงขึ้นมาด้วย", "Song data comes from VocaDB, so some songs that are not Vocaloid songs may appear", "曲のデータはVocaDBから取得しているため、ボーカロイド曲ではない曲が表示されることがあります"],
-["ข้อมูลจาก VocaDB · วันที่คือวันที่เพลงถูกเผยแพร่ครั้งแรก", "Data from VocaDB · the date is when the song was first published", "データ提供: VocaDB ・ 日付は曲が最初に公開された日"],
-["ชาเลน 50 เพลง", "50-song challenge", "50曲チャレンジ"],
+["ข้อมูลเพลงมาจาก VocaDB อาจมีเพลงที่ไม่ใช่ Vocaloid แสดงขึ้นมาด้วย และวันที่ที่แสดงเป็นวันที่ตามข้อมูลของ VocaDB อาจไม่ตรงกับวันที่อัปโหลดวิดีโอบน YouTube", "Song data comes from VocaDB, so some songs that are not Vocaloid songs may appear. Dates follow VocaDB's records and may differ from the date the video was uploaded to YouTube", "曲のデータはVocaDBから取得しているため、ボーカロイド曲ではない曲が表示されることがあります。日付はVocaDBの記録に基づくため、YouTubeへの動画投稿日と異なる場合があります"],
+["ข้อมูลจาก VocaDB · วันที่ตามที่ VocaDB บันทึกไว้", "Data from VocaDB · date as recorded on VocaDB", "データ提供: VocaDB ・ 日付はVocaDBの記録によります"],
+["ชาเลนจ์ 50 เพลง", "50-song challenge", "50曲チャレンジ"],
 ["เล่นได้วันละครั้ง อันดับรีเซ็ตทุกวัน", "Once a day, ranking resets daily", "1日1回・ランキングは毎日リセット"],
 ["เพลงที่เล่น", "Songs played", "プレイ曲数"],
 ["กลับไปหน้าเข้าสู่ระบบ", "Back to sign in", "ログインに戻る"],
@@ -4883,14 +4927,14 @@ const E=[
 ["⚠ ลิงก์ iTunes ต้องขึ้นต้นด้วย https://music.apple.com/ หรือ https://itunes.apple.com/", "⚠ The iTunes link must start with https://music.apple.com/ or https://itunes.apple.com/", "⚠ iTunesリンクは https://music.apple.com/ または https://itunes.apple.com/ で始めてください"],
 ["▶ เริ่มเล่น", "▶ Play", "▶ 再生"],
 ["กดปุ่ม ▶ เริ่มเล่น เพื่อเริ่มฟังก่อนตอบ", "Press ▶ Play to start listening before you answer", "▶ 再生を押して、答える前に聴きましょう"],
-["ชาเลนประจำวัน", "Daily challenge", "デイリーチャレンジ"],
+["ชาเลนจ์ประจำวัน", "Daily challenge", "デイリーチャレンジ"],
 ["ก่อนเริ่ม อ่านกติกาสั้นๆ ก่อนนะ", "Quick rules before you start", "始める前にルールを確認しましょう"],
 ["ทุกคนได้เพลงชุดเดียวกันในวันนี้", "Everyone gets the same songs today", "今日は全員が同じ曲です"],
 ["เล่นได้วันละ 1 ครั้งเท่านั้น", "You can play once per day", "プレイは1日1回のみです"],
 ["เริ่มแล้วนับว่าเล่นแล้ว แม้ออกกลางคัน", "Once you start, it counts even if you leave midway", "始めると途中で抜けても1回に数えます"],
 ["ฟังเพลงละ 15 วินาที ฟังได้ครั้งเดียว", "15 seconds per song, one listen only", "1曲15秒、聴けるのは1回だけ"],
-["คะแนนจะขึ้นอันดับชาเลน และรีเซ็ตทุกวัน", "Your score goes on the challenge ranking, which resets daily", "スコアはチャレンジランキングに載り、毎日リセットされます"],
-["เริ่มชาเลน", "Start challenge", "チャレンジ開始"],
+["คะแนนจะขึ้นอันดับชาเลนจ์ และรีเซ็ตทุกวัน", "Your score goes on the challenge ranking, which resets daily", "スコアはチャレンジランキングに載り、毎日リセットされます"],
+["เริ่มชาเลนจ์", "Start challenge", "チャレンジ開始"],
 ["ลิงก์ Apple Music (ถ้ามี)", "Apple Music link (optional)", "Apple Musicリンク（任意）"],
 ["⚠ ลิงก์ Apple Music ต้องขึ้นต้นด้วย https://music.apple.com/", "⚠ The Apple Music link must start with https://music.apple.com/", "⚠ Apple Musicのリンクは https://music.apple.com/ で始めてください"],
 ["ลิงก์ Apple Music", "Apple Music link", "Apple Musicリンク"],
@@ -5119,18 +5163,86 @@ function abRender(){
   if(on){ const r=abMd(t); c.innerHTML=r.html; ct.textContent=r.title; }
   c.hidden=!on; ct.hidden=!on; h2.hidden=on; art.hidden=on;
 }
-function abTabSet(L){
-  if(abTab) abTx[abTab]=$('abTx').value;
-  abTab=L; $('abTx').value=abTx[L]; $('abTx').lang=L;
+let abM={title:'',lead:'',secs:[]}, abRaw=false;
+function abParse(t){
+  const M={title:'',lead:'',secs:[]}, lead=[]; let cur=null, ol=null;
+  const sec=()=>{ if(!cur){ cur={h:'',blocks:[]}; M.secs.push(cur); } return cur; };
+  String(t||'').split('\n').forEach(raw=>{
+    const l=raw.trim(); if(!l){ ol=null; return; } let m;
+    if((m=/^#\s+(.*)$/.exec(l))){ M.title=m[1]; ol=null; }
+    else if((m=/^##\s+(.*)$/.exec(l))){ cur={h:m[1],blocks:[]}; M.secs.push(cur); ol=null; }
+    else if((m=/^>\s?(.*)$/.exec(l))){ if(cur) cur.blocks.push({t:'p',x:m[1]}); else lead.push(m[1]); ol=null; }
+    else if((m=/^\d+[.)]\s+(.*)$/.exec(l))){ const sc=sec(); if(!ol){ ol={t:'ol',items:[]}; sc.blocks.push(ol); } ol.items.push(m[1]); }
+    else { sec().blocks.push({t:'p',x:l}); ol=null; }
+  });
+  M.lead=lead.join('\n'); return M;
+}
+function abSer(M){
+  const o=[], ln=x=>String(x||'').split('\n').map(z=>z.trim()).filter(Boolean);
+  if(String(M.title||'').trim()) o.push('# '+M.title.trim());
+  ln(M.lead).forEach(z=>o.push('> '+z));
+  M.secs.forEach(sc=>{
+    o.push(''); if(String(sc.h||'').trim()) o.push('## '+sc.h.trim());
+    sc.blocks.forEach(b=>{ if(b.t==='p'){ ln(b.x).forEach(z=>o.push(z)); o.push(''); } else { b.items.map(z=>String(z||'').trim()).filter(Boolean).forEach((z,k)=>o.push((k+1)+'. '+z)); o.push(''); } });
+  });
+  return o.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+const abNorm=t=>abSer(abParse(t));
+function abBuild(){
+  const ta=(f,v,ph,rows)=>'<textarea class="abi" data-f="'+f+'" rows="'+(rows||2)+'" placeholder="'+esc(ph||'')+'"></textarea>';
+  let h='<div class="abc"><div class="abch">หัวเรื่องและย่อหน้านำ</div><label class="fl">หัวเรื่องหน้า</label><input class="abi" data-f="title" type="text" value="'+esc(abM.title)+'" placeholder="เช่น เสียงสังเคราะห์คืออะไร"><label class="fl">ย่อหน้านำ</label>'+ta('lead',abM.lead,'ข้อความสั้นๆ ใต้หัวเรื่อง',3)+'</div>';
+  abM.secs.forEach((sc,si)=>{
+    h+='<div class="abc"><div class="abch"><span>หัวข้อที่ '+(si+1)+'</span><span class="abtl"><button type="button" class="abx" data-act="up" data-s="'+si+'" title="เลื่อนขึ้น"'+(si?'':' disabled')+'>↑</button><button type="button" class="abx" data-act="down" data-s="'+si+'" title="เลื่อนลง"'+(si<abM.secs.length-1?'':' disabled')+'>↓</button><button type="button" class="abx dg" data-act="delsec" data-s="'+si+'" title="ลบหัวข้อนี้">ลบหัวข้อ</button></span></div>'
+     +'<label class="fl">ชื่อหัวข้อ</label><input class="abi" data-f="h" data-s="'+si+'" type="text" value="'+esc(sc.h)+'" placeholder="ชื่อหัวข้อ">';
+    sc.blocks.forEach((b,bi)=>{
+      if(b.t==='p') h+='<div class="abb"><div class="abbh"><span>ย่อหน้า</span><button type="button" class="abx dg" data-act="delb" data-s="'+si+'" data-b="'+bi+'">ลบ</button></div>'+ta('p',b.x,'เนื้อหา',3).replace('data-f="p"','data-f="p" data-s="'+si+'" data-b="'+bi+'"')+'</div>';
+      else h+='<div class="abb"><div class="abbh"><span>ขั้นตอนเป็นข้อ</span><button type="button" class="abx dg" data-act="delb" data-s="'+si+'" data-b="'+bi+'">ลบทั้งรายการ</button></div>'+b.items.map((it,ii)=>'<div class="abit"><i>'+(ii+1)+'</i><input class="abi" data-f="it" data-s="'+si+'" data-b="'+bi+'" data-i="'+ii+'" type="text" value="'+esc(it)+'" placeholder="ขั้นตอนที่ '+(ii+1)+'"><button type="button" class="abx dg" data-act="delit" data-s="'+si+'" data-b="'+bi+'" data-i="'+ii+'" title="ลบข้อนี้">✕</button></div>').join('')+'<button type="button" class="abx" data-act="additem" data-s="'+si+'" data-b="'+bi+'">+ เพิ่มข้อ</button></div>';
+    });
+    h+='<div class="abadd"><button type="button" class="abx" data-act="addp" data-s="'+si+'">+ เพิ่มย่อหน้า</button><button type="button" class="abx" data-act="addol" data-s="'+si+'">+ เพิ่มขั้นตอนเป็นข้อ</button></div></div>';
+  });
+  h+='<button type="button" class="abx abnew" data-act="addsec">+ เพิ่มหัวข้อ</button>';
+  $('abForm').innerHTML=h;
+  /* ใส่ค่าด้วย .value (ไม่ใช่ข้อความในแท็ก) เพื่อไม่ให้ตัวแปลภาษาแปลเนื้อหาที่กำลังแก้ */
+  const tas=$('abForm').querySelectorAll('textarea[data-f]');
+  tas.forEach(t=>{ const f=t.dataset.f; t.value=f==='lead'?abM.lead:abM.secs[+t.dataset.s].blocks[+t.dataset.b].x; });
+}
+$('abForm').addEventListener('input',e=>{
+  const t=e.target, f=t.dataset.f; if(!f) return; const s=+t.dataset.s, b=+t.dataset.b, i=+t.dataset.i;
+  if(f==='title') abM.title=t.value; else if(f==='lead') abM.lead=t.value;
+  else if(f==='h') abM.secs[s].h=t.value; else if(f==='p') abM.secs[s].blocks[b].x=t.value; else if(f==='it') abM.secs[s].blocks[b].items[i]=t.value;
+});
+$('abForm').addEventListener('click',e=>{
+  const bt=e.target.closest('[data-act]'); if(!bt||bt.disabled) return; const a=bt.dataset.act, s=+bt.dataset.s, b=+bt.dataset.b, i=+bt.dataset.i, S=abM.secs;
+  if(a==='addsec') S.push({h:'',blocks:[{t:'p',x:''}]});
+  else if(a==='delsec'){ if(!confirm('ลบหัวข้อนี้ทั้งหมดไหม?')) return; S.splice(s,1); }
+  else if(a==='up'&&s>0) [S[s-1],S[s]]=[S[s],S[s-1]];
+  else if(a==='down'&&s<S.length-1) [S[s+1],S[s]]=[S[s],S[s+1]];
+  else if(a==='addp') S[s].blocks.push({t:'p',x:''});
+  else if(a==='addol') S[s].blocks.push({t:'ol',items:['']});
+  else if(a==='delb') S[s].blocks.splice(b,1);
+  else if(a==='additem') S[s].blocks[b].items.push('');
+  else if(a==='delit'){ const it=S[s].blocks[b].items; it.splice(i,1); if(!it.length) S[s].blocks.splice(b,1); }
+  else return;
+  abBuild();
+  if(a==='addsec'||a==='addp'||a==='addol'||a==='additem'){ const sel=a==='addsec'?'.abc:last-of-type input[data-f=h]':(a==='additem'?'[data-s="'+s+'"][data-b="'+b+'"][data-f=it]:last-of-type':null); const els=a==='addsec'?$('abForm').querySelectorAll('input[data-f=h]'):(a==='additem'?$('abForm').querySelectorAll('[data-s="'+s+'"][data-b="'+b+'"][data-f=it]'):$('abForm').querySelectorAll('[data-s="'+s+'"][data-f=p],[data-s="'+s+'"][data-f=it]')); const el=els[els.length-1]; if(el) el.focus(); }
+});
+function abSync(){ if(!abTab) return; abTx[abTab]=abRaw?$('abTx').value:abSer(abM); }
+function abLoad(){
+  const L=abTab; $('abTx').lang=L;
+  if(abRaw) $('abTx').value=abTx[L]; else { abM=abParse(abTx[L]); abBuild(); }
+  $('abTx').hidden=!abRaw; $('abForm').hidden=abRaw; $('abFmt').hidden=!abRaw;
+  $('abRaw').textContent=abRaw?'กลับไปแก้แบบแยกช่อง':'แก้แบบข้อความรวม (ขั้นสูง)';
   document.querySelectorAll('#abTabs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
 }
+function abTabSet(L){ abSync(); abTab=L; abLoad(); }
+$('abRaw').onclick=()=>{ abSync(); abRaw=!abRaw; abLoad(); };
 function abOpen(){
   ['th','en','ja'].forEach(L=>{ abTx[L]=(abDoc&&abDoc[L])||abDefault(L); });
-  $('abMsg').textContent=''; const keep=abTab||LNG(); abTab=''; abTabSet(keep);
+  $('abMsg').textContent=''; abRaw=false; const keep=abTab||LNG(); abTab=''; abTabSet(keep);
 }
 async function abSave(){
-  if(!isAdmin||!db) return; abTx[abTab]=$('abTx').value;
-  const d={}; ['th','en','ja'].forEach(L=>{ const v=(abTx[L]||'').trim(); if(v&&v!==abDefault(L).trim()) d[L]=v; });
+  if(!isAdmin||!db) return; abSync();
+  const d={}; ['th','en','ja'].forEach(L=>{ const v=(abTx[L]||'').trim(); if(v&&abNorm(v)!==abNorm(abDefault(L))) d[L]=abNorm(v); });
   try{
     if(Object.keys(d).length){ d.ts=Date.now(); await db.collection('history').doc('__about').set(d); abDoc=d; }
     else{ await db.collection('history').doc('__about').delete(); abDoc=null; }
@@ -5183,12 +5295,8 @@ window.addEventListener('popstate',e=>{
 const nwT=(d)=>{ const z=new Date(Date.now()+7*3600*1000); return d?z.toISOString().slice(0,10):z.toISOString().slice(0,10); };
 const nwAdd=(s,n)=>{ const d=new Date(s+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
 let nwDay=nwT(), nwBusy=false, nwArr=[], nwIdx=0;
-const nwFmt=n=>n==null?'':'<span class="nwv">'+Number(n).toLocaleString()+' '+pk({th:'ครั้ง',en:'views',ja:'回再生'})+'</span>';
-async function nwViews(ids){
-  const out={};
-  for(let i=0;i<ids.length;i+=50){ try{ const r=await fetch('/api/yt-new?ids='+ids.slice(i,i+50).join(',')); if(r.ok) Object.assign(out,(await r.json()).views||{}); }catch(e){} }
-  return out;
-}
+const nwFmt=n=>'';const _nwFmtOld=n=>n==null?'':'<span class="nwv">'+Number(n).toLocaleString()+' '+pk({th:'ครั้ง',en:'views',ja:'回再生'})+'</span>';
+async function nwViews(){ return {}; }   /* ไม่แสดงยอดวิว: เรียงตามคะแนนจาก VocaDB */
 const nwSort=a=>a.map((x,i)=>[x,i]).sort((p,q)=>((q[0].v==null?-1:q[0].v)-(p[0].v==null?-1:p[0].v))||(p[1]-q[1])).map(z=>z[0]);
 let nwMode='day';
 const nwKey=()=>nwMode+'|'+nwDay;
@@ -5197,6 +5305,18 @@ function nwRange(){
   if(nwMode==='month'){ const nx=M===12?[Y+1,1]:[Y,M+1]; return {from:Y+'-'+p(M)+'-01',to:nx[0]+'-'+p(nx[1])+'-01',label:Y+'-'+p(M)}; }
   if(nwMode==='year') return {from:Y+'-01-01',to:(Y+1)+'-01-01',label:String(Y)};
   return {from:nwDay,to:nwAdd(nwDay,1),label:nwDay};
+}
+/* VocaDB สรุปชื่อศิลปินเป็น "Various artists" เมื่อมีผู้ร่วมงานหลายคน → ประกอบชื่อจากรายชื่อศิลปินเอง */
+function nwArt(x){
+  const st=String(x.artistString||'').trim();
+  if(st&&!/^various artists$/i.test(st)) return st;
+  const L=(x.artists||[]).filter(r=>r&&r.artist&&!r.isSupport);
+  const nm=r=>(r.name||r.artist.name||'').trim();
+  const has=(r,c)=>String(r.categories||'').split(/,\s*/).includes(c);
+  const uniq=a=>[...new Set(a.filter(Boolean))];
+  const prod=uniq(L.filter(r=>has(r,'Producer')).map(nm)), voc=uniq(L.filter(r=>has(r,'Vocalist')).map(nm));
+  const out=prod.join(', ')+(voc.length?(prod.length?' feat. ':'')+voc.join(', '):'');
+  return out||st;
 }
 async function nwLoad(){
   const key=nwKey(), R=nwRange(), lb=R.label, info=$('nwInfo'), mode=nwMode; nwArr=[]; nwIdx=0; nwDraw();
@@ -5208,7 +5328,7 @@ async function nwLoad(){
       const r=await fetch(url); if(!r.ok) throw new Error(r.status); const j=await r.json();
       if(key!==nwKey()) return;
       total=j.totalCount||0; got=(j.items||[]).length; start+=got;
-      (j.items||[]).forEach(x=>{ const pv=(x.pvs||[]).find(p=>p.service==='Youtube'&&!p.disabled); if(pv) all.push({id:pv.pvId,t:x.name||x.defaultName,a:x.artistString||'',sid:x.id}); });
+      (j.items||[]).forEach(x=>{ const pv=(x.pvs||[]).find(p=>p.service==='Youtube'&&!p.disabled); if(pv) all.push({id:pv.pvId,t:x.name||x.defaultName,a:nwArt(x),sid:x.id}); });
     }
     const vw=await nwViews(all.map(x=>x.id)); if(key!==nwKey()) return;
     all.forEach(x=>{ x.v=vw[x.id]; }); all=nwSort(all);
@@ -5257,7 +5377,7 @@ function nwDraw(){
   const a=nwArr, st=$('nwStage'), dt=$('nwDetail'); $('nwPv').innerHTML='';
   const hl=$('nwHl'); hl.hidden=!a.length; hl.textContent=pk({th:'ไฮไลต์',en:'Highlight',ja:'ハイライト'});
   if(!a.length){ st.innerHTML=''; dt.hidden=true; dt.innerHTML=''; return; }
-  const card=(k,c)=>k<a.length?'<div class="nwslot '+c+'"><div class="nwbox" data-i="'+k+'">'+nwThumb(a[k].id)+'<span class="nwpl"></span><i class="nwrnk">'+(k+1)+'</i></div><b>'+esc(a[k].t)+'</b>'+nwFmt(a[k].v)+'<a class="nwgo" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(a[k].id)+'">'+pk({th:'ไปที่เพลง',en:'Go to song',ja:'曲へ'})+' ↗</a></div>':'<div class="nwslot '+c+' nwe"></div>';
+  const card=(k,c)=>k<a.length?'<div class="nwslot '+c+'"><div class="nwbox" data-i="'+k+'">'+nwThumb(a[k].id)+'<span class="nwpl"></span><i class="nwrnk">'+(k+1)+'</i></div><b>'+esc(a[k].t)+'</b>'+(a[k].a?'<small class="nwar">'+esc(a[k].a)+'</small>':'')+nwFmt(a[k].v)+'<a class="nwgo" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(a[k].id)+'">'+pk({th:'ไปที่เพลง',en:'Go to song',ja:'曲へ'})+' ↗</a></div>':'<div class="nwslot '+c+' nwe"></div>';
   st.innerHTML=card(1,'nwsd')+card(0,'nwcen')+card(2,'nwsd');
   dt.hidden=false;
   dt.innerHTML='<h3 class="nwlh">'+pk({th:'รายชื่อเพลง',en:'Song list',ja:'曲リスト'})+'</h3>'+a.map((c,k)=>'<div class="nwrow" data-i="'+k+'"><span class="nwn">'+(k+1)+'</span><div class="nwri"><b>'+esc(c.t)+'</b><span>'+esc(c.a)+'</span></div>'+nwFmt(c.v)+'<span class="nwlk"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(c.id)+'">YouTube</a><a target="_blank" rel="noopener" href="https://vocadb.net/S/'+c.sid+'">VocaDB</a></span></div>').join('');
@@ -5557,7 +5677,7 @@ function vqBoot(){
   return true;
 }
 /* ===== รีเฟรชหน้าไหนก็อยู่หน้านั้น ===== */
-const VQ_SCR='vq_screen', VQ_SCR_FALL={hrScreen:'histScreen',songScreen:'libScreen',reqScreen:'libScreen',friendsScreen:'profScreen',accountScreen:'profScreen',histEditScreen:'hmScreen',hxSecScreen:'hmScreen',fbScreen:'profScreen',fbAdmScreen:'adminScreen',abAdmScreen:'adminScreen',chIntroScreen:'startScreen'};
+const VQ_SCR='vq_screen', VQ_SCR_FALL={hrScreen:'histScreen',songScreen:'libScreen',reqScreen:'libScreen',friendsScreen:'profScreen',accountScreen:'profScreen',histEditScreen:'hmScreen',hxSecScreen:'hmScreen',fbScreen:'profScreen',fbAdmScreen:'adminScreen',abAdmScreen:'adminScreen',chIntroScreen:'startScreen',chListScreen:'startScreen'};
 const VQ_SCR_OK=['setupScreen','onlineScreen','addScreen','rankScreen','libScreen','histScreen','aboutScreen','profScreen','hmScreen','myReqScreen','adminScreen','newScreen'];
 const VQ_NEED_LOGIN=['profScreen','hmScreen','myReqScreen','adminScreen','newScreen'], VQ_NEED_ADMIN=['adminScreen','newScreen'];
 { const _ssV=showScreen; showScreen=function(id){ _ssV(id); if(id&&id!=='lobbyScreen'){ try{ sessionStorage.setItem(VQ_SCR,VQ_SCR_FALL[id]||id); }catch(e){} } }; }
