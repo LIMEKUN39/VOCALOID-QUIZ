@@ -280,6 +280,10 @@ html:not(#z) .go.alt small{color:var(--mute);opacity:1}
 .lobbycfg select{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230f766e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:18px}
 
 /* ล็อบบี้ */
+.lobbylist.off{opacity:.55}.lobbylist.off .chip{pointer-events:none}
+.code.mask{color:transparent;background:var(--teal-d);border-style:solid;user-select:none;-webkit-user-select:none}
+.codehd{display:flex;align-items:center;gap:8px;margin-top:6px}
+.eye{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:2px solid var(--line);border-radius:50%;background:var(--surf);color:var(--teal-d);cursor:pointer}.eye:hover{background:var(--mint)}.eye svg{width:18px;height:18px}.eye .e2{display:none}.eye[aria-pressed=true] .e1{display:none}.eye[aria-pressed=true] .e2{display:inline}
 .code{display:block;width:fit-content;margin:4px 0 14px;padding:4px 14px 4px calc(14px + .3em);border:2px dashed var(--teal-d);border-radius:14px;background:var(--surf);color:var(--teal-d);font:700 clamp(2.8rem,12vw,4.2rem)/1.15 var(--disp);letter-spacing:.3em;cursor:pointer}
 .code:hover{background:var(--mint)}
 .lobbylist{margin:0 0 18px;text-align:left}
@@ -287,6 +291,9 @@ html:not(#z) .go.alt small{color:var(--mute);opacity:1}
 .slots .pl{margin:0;min-height:46px}
 .pl.empty{border-style:dashed;background:transparent;color:var(--mute)}
 .pl.empty .nm{font-weight:400}
+.pl.empty.rsv{display:flex;align-items:center;justify-content:space-between;gap:8px;border-style:solid;border-color:var(--teal-d);background:var(--mint);color:var(--teal-d)}.pl.empty.rsv .nm{display:flex;align-items:center;gap:8px;font-weight:700;min-width:0}.pl.empty.rsv .nm svg{width:16px;height:16px;flex:none}.pl.empty.rsv small{font-weight:400;color:var(--mute);margin-left:2px}
+button.pl.empty.inv{width:100%;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--teal-d)}button.pl.empty.inv:hover{background:var(--mint);border-color:var(--teal-d)}button.pl.empty.inv .nm{font-weight:600;display:flex;align-items:center;gap:8px}button.pl.empty.inv svg{width:18px;height:18px;flex:none}
+#invModal .pmc{max-height:min(80vh,560px);overflow-y:auto}#ivList .pl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}#ivMsg{min-height:0;margin:8px 0 0}
 .lobbycfg{margin:0;padding-top:20px;border-top:2px solid var(--mint2);text-align:left}
 .cfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .cfg select{margin:0}
@@ -580,10 +587,10 @@ html:not([lang=th]) .rkcols>span:first-child{font-size:0}html:not([lang=th]) .rk
 #startScreen .hlinks{display:none!important}
 #playModal{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:16px;background:rgba(10,30,28,.5)}
 #playModal[hidden]{display:none}
-#roomModal,#joinModal,#gsModal,#gxModal{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:16px;background:rgba(10,30,28,.5)}
-#roomModal[hidden],#joinModal[hidden],#gsModal[hidden],#gxModal[hidden],#gsBox[hidden]{display:none}
-#roomModal .pmc,#joinModal .pmc,#gsModal .pmc,#gxModal .pmc{position:relative;width:min(440px,100%);padding:26px 22px 22px;background:var(--surf);border:2px solid var(--teal-d);border-radius:18px;box-shadow:6px 6px 0 var(--mint2);animation:pmin .22s cubic-bezier(.22,.61,.36,1)}
-#roomModal h2,#joinModal h2,#gsModal h2,#gxModal h2{margin:0 0 16px;font:700 1.35rem var(--disp);color:var(--ink)}
+#roomModal,#joinModal,#gsModal,#gxModal,#invModal{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:16px;background:rgba(10,30,28,.5)}
+#roomModal[hidden],#joinModal[hidden],#gsModal[hidden],#gxModal[hidden],#invModal[hidden],#gsBox[hidden]{display:none}
+#roomModal .pmc,#joinModal .pmc,#gsModal .pmc,#gxModal .pmc,#invModal .pmc{position:relative;width:min(440px,100%);padding:26px 22px 22px;background:var(--surf);border:2px solid var(--teal-d);border-radius:18px;box-shadow:6px 6px 0 var(--mint2);animation:pmin .22s cubic-bezier(.22,.61,.36,1)}
+#roomModal h2,#joinModal h2,#gsModal h2,#gxModal h2,#invModal h2{margin:0 0 16px;font:700 1.35rem var(--disp);color:var(--ink)}
 #rmVis{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;border-radius:0;overflow:visible;background:transparent}
 #rmVis button{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:10px 12px;border:2px solid var(--mint2);border-radius:12px;background:var(--surf);color:var(--teal-d);text-align:left;cursor:pointer;font:inherit}
 #rmVis button b{font:700 .95rem var(--disp)}#rmVis button small{font-size:.74rem;color:var(--mute);line-height:1.3}
@@ -626,7 +633,13 @@ html:not([lang=th]) .rkcols>span:first-child{font-size:0}html:not([lang=th]) .rk
 
 #chListScreen .chl{display:flex;flex-direction:column;gap:12px}#chListScreen .chl .go{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:12px 18px 12px 22px;text-align:left}#chListScreen .chl .go .ar{flex:none;width:26px;height:26px;transition:transform .2s}#chListScreen .chc.open>.go .ar{transform:rotate(180deg)}#chListScreen .chd{display:flex;flex-direction:column;margin:-2px 16px 0;padding:18px 16px 16px;border:2px solid var(--teal-d);border-radius:0;background:var(--surf)}
 #chListScreen .chc.open>.go{box-shadow:none}
-#chListScreen .chc.open::after{content:'';display:block;height:20px;margin-top:-2px;border:2px solid var(--teal-d);border-radius:14px;background:var(--mint);box-shadow:0 4px 0 var(--mint2)}#chListScreen .chd .chiL{flex:1}#chListScreen .chd .chpl{align-self:flex-end;width:auto;min-width:190px;padding:10px 28px}#chListScreen .chd[hidden]{display:none}#chListScreen .chd .chiL{margin-bottom:16px}#chListScreen .chd .chpl{justify-content:center;min-height:54px;padding:10px 18px;gap:10px}
+#chListScreen .chc{transition:margin-bottom .28s ease}
+#chListScreen .chc.open:not(:last-child){margin-bottom:-14px}
+#chListScreen .chc:not(:last-child)::after{display:none}
+#chListScreen .chc::after{content:'';display:block;height:0;margin-top:0;border:0 solid var(--teal-d);border-radius:14px;background:var(--mint);opacity:0;box-shadow:0 4px 0 transparent;transition:height .28s ease,margin-top .28s ease,opacity .28s ease,border-width .28s ease,box-shadow .28s ease}
+#chListScreen .chc.open::after{height:20px;margin-top:-2px;border-width:2px;opacity:1;box-shadow:0 4px 0 var(--mint2)}
+#chListScreen .chc>.go{transition:background .2s,box-shadow .2s}
+@media(prefers-reduced-motion:reduce){#chListScreen .chc::after,#chListScreen .chc>.go{transition:none}}#chListScreen .chd .chiL{flex:1}#chListScreen .chd .chpl{align-self:flex-end;width:auto;min-width:190px;padding:10px 28px}#chListScreen .chd[hidden]{display:none}#chListScreen .chd .chiL{margin-bottom:16px}#chListScreen .chd .chpl{justify-content:center;min-height:54px;padding:10px 18px;gap:10px}
 .pmx{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:1.05rem;cursor:pointer}.pmx:hover{background:var(--mint)}
 @keyframes pmin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 #pf{position:fixed;z-index:31;left:16px;top:max(12px,calc(50% - 236px));display:none}
@@ -1531,10 +1544,11 @@ body.ingame #inviteToast{display:none}
 <label class="fl" for="codeIn">รหัสห้อง</label>
 <div class="joinrow"><input class="tin codein" id="codeIn" maxlength="4" placeholder="A1B2" autocomplete="off"><button class="go alt" id="joinBtn" type="button">เข้าร่วม</button></div></div></div>
 <div id="hPickModal" role="dialog" aria-modal="true" aria-labelledby="hpT" hidden><div class="pmc"><button type="button" class="pmx" id="hpX" aria-label="ปิด">✕</button><h2 id="hpT">เลือกประวัติที่ต้องการดู</h2><div class="hpl" id="hEras"></div></div></div>
+<div id="invModal" role="dialog" aria-modal="true" aria-labelledby="ivT" hidden><div class="pmc"><button type="button" class="pmx" id="ivX" aria-label="ปิด">✕</button><h2 id="ivT">เชิญเพื่อน</h2><div id="ivList"></div><div class="note" id="ivMsg"></div></div></div>
 <div id="roomModal" role="dialog" aria-modal="true" aria-labelledby="rmT" hidden><div class="pmc"><button type="button" class="pmx" id="rmX" aria-label="ปิด">✕</button><h2 id="rmT">สร้างห้องใหม่</h2>
 <label class="fl" for="rmName">ชื่อห้อง</label><input class="tin" id="rmName" maxlength="24" placeholder="เช่น ห้องฟังเพลงยามค่ำ" autocomplete="off">
 <div class="fl" style="margin-top:14px">การมองเห็น</div>
-<div class="seg" id="rmVis"><button type="button" data-v="pub" class="on"><b>สาธารณะ</b><small>ทุกคนเห็นห้องในล็อบบี้</small></button><button type="button" data-v="priv"><b>ส่วนตัว</b><small>เข้าได้ด้วยรหัสห้องเท่านั้น</small></button></div>
+<div class="seg" id="rmVis"><button type="button" data-v="pub" class="on"><b>สาธารณะ</b><small>ทุกคนเห็นห้องในล็อบบี้</small></button><button type="button" data-v="priv"><b>ส่วนตัว</b><small>เข้าได้ด้วยรหัสห้องเท่านั้น</small></button><div class="fl" style="grid-column:1/-1;margin:6px 0 0">โหมดเกม</div><button type="button" data-m="std" class="on"><b>ปกติ</b><small>ตั้งเวลาฟังและตอบเองในห้อง</small></button><button type="button" data-m="s1"><b>เพลง 1 วิ</b><small>ฟังแค่ 1 วินาที ตอบ 15 วินาที</small></button><div class="fl" style="grid-column:1/-1;margin:6px 0 0">การนับคะแนน</div><button type="button" data-s="flat" class="on"><b>ตามเพลงที่ถูก</b><small>ถูกได้ 10 คะแนนเท่ากันทุกข้อ</small></button><button type="button" data-s="time"><b>ตามเวลาที่ผ่านไป</b><small>ยิ่งตอบเร็วยิ่งได้คะแนนมาก</small></button></div>
 <div class="fl" style="margin-top:14px">จำนวนผู้เล่นสูงสุด</div>
 <select class="tin" id="rmMax" style="width:100%"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option></select>
 <div class="note" id="rmNote" style="margin:10px 0 0;min-height:1.3em"></div>
@@ -1650,7 +1664,7 @@ body.ingame #inviteToast{display:none}
 </div></div>
 <div class="screen hide" id="chListScreen"><div class="page wide">
   <aside class="side"><button class="back" id="chlBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ชาเลนจ์</h2></aside>
-  <div class="panel"><div class="chl"><div class="chc" id="chcDaily" data-ch="daily"><button class="go alt" id="chlDaily" type="button" aria-expanded="false" aria-controls="chdDaily"><span>ชาเลนจ์ 50 เพลง<small>เล่นได้วันละครั้ง อันดับรีเซ็ตทุกวัน</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="chd" id="chdDaily" hidden><ul class="chiL"><li>ทุกคนได้เพลงชุดเดียวกันในวันนี้</li><li>เล่นได้วันละ 1 ครั้งเท่านั้น</li><li>เริ่มแล้วนับว่าเล่นแล้ว แม้ออกกลางคัน</li><li>ฟังเพลงละ 15 วินาที ฟังได้ครั้งเดียว</li><li>คะแนนจะขึ้นอันดับชาเลนจ์ และรีเซ็ตทุกวัน</li></ul><button class="go chpl" id="chlPlay" type="button" data-ch="daily"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" style="flex:none"><path d="M7 5.8v12.4L18 12z" fill="currentColor"/></svg><span>เริ่มชาเลนจ์</span></button></div></div><div class="chc" id="chcSec1" data-ch="sec1"><button class="go alt" id="chlSec1" type="button" aria-expanded="false" aria-controls="chdSec1"><span>ชาเลนจ์ เพลง 1 วิ<small>ฟังแค่ 1 วินาที มีเวลาตอบ 15 วินาที</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="chd" id="chdSec1" hidden><ul class="chiL"><li>ทุกคนได้เพลงชุดเดียวกันในวันนี้</li><li>เล่นได้วันละ 1 ครั้งเท่านั้น</li><li>เริ่มแล้วนับว่าเล่นแล้ว แม้ออกกลางคัน</li><li>ฟังเพลงละ 1 วินาที ฟังได้ครั้งเดียว</li><li>มีเวลาตอบ 15 วินาที หมดเวลานับว่าผิด</li><li>คะแนนจะขึ้นอันดับชาเลนจ์ และรีเซ็ตทุกวัน</li></ul><button class="go chpl" id="chlPlay2" type="button" data-ch="sec1"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" style="flex:none"><path d="M7 5.8v12.4L18 12z" fill="currentColor"/></svg><span>เริ่มชาเลนจ์</span></button></div></div></div></div>
+  <div class="panel"><div class="chl"><div class="chc" id="chcDaily" data-ch="daily"><button class="go alt" id="chlDaily" type="button" aria-expanded="false" aria-controls="chdDaily"><span>ชาเลนจ์ 50 เพลง</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="chd" id="chdDaily" hidden><ul class="chiL"><li>ทุกคนได้เพลงชุดเดียวกันในวันนี้</li><li>เล่นได้วันละ 1 ครั้งเท่านั้น</li><li>เริ่มแล้วนับว่าเล่นแล้ว แม้ออกกลางคัน</li><li>ฟังเพลงละ 15 วินาที ฟังได้ครั้งเดียว</li><li>คะแนนจะขึ้นอันดับชาเลนจ์ และรีเซ็ตทุกวัน</li></ul><button class="go chpl" id="chlPlay" type="button" data-ch="daily"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" style="flex:none"><path d="M7 5.8v12.4L18 12z" fill="currentColor"/></svg><span>เริ่มชาเลนจ์</span></button></div></div><div class="chc" id="chcSec1" data-ch="sec1"><button class="go alt" id="chlSec1" type="button" aria-expanded="false" aria-controls="chdSec1"><span>ชาเลนจ์ เพลง 1 วิ</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="chd" id="chdSec1" hidden><ul class="chiL"><li>ทุกคนได้เพลงชุดเดียวกันในวันนี้</li><li>เล่นได้วันละ 1 ครั้งเท่านั้น</li><li>เริ่มแล้วนับว่าเล่นแล้ว แม้ออกกลางคัน</li><li>ฟังเพลงละ 1 วินาที ฟังได้ครั้งเดียว</li><li>มีเวลาตอบ 15 วินาที หมดเวลานับว่าผิด</li><li>คะแนนจะขึ้นอันดับชาเลนจ์ และรีเซ็ตทุกวัน</li></ul><button class="go chpl" id="chlPlay2" type="button" data-ch="sec1"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" style="flex:none"><path d="M7 5.8v12.4L18 12z" fill="currentColor"/></svg><span>เริ่มชาเลนจ์</span></button></div></div></div></div>
 </div></div>
 <div class="screen hide" id="chIntroScreen"><div class="page wide">
   <aside class="side"><button class="back" id="chiBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>กลับ</button><h2>ชาเลนจ์ประจำวัน</h2><p>ก่อนเริ่ม อ่านกติกาสั้นๆ ก่อนนะ</p></aside>
@@ -1823,6 +1837,11 @@ body.ingame #inviteToast{display:none}
       <input type="range" class="strg" id="graceRange" min="0" max="30" step="1" value="3" aria-label="เวลานับตอบ">
       <div class="chips seg" id="graceChips"></div>
     </div>
+    <div class="stsec">
+      <div class="sth"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.85-4.25 4.15 1 5.85L12 16.9 6.75 19.65l1-5.85L3.5 9.65l5.9-.85z"/></svg></span><div class="fl">การนับคะแนน</div></div>
+      <div class="sthint" id="scHint">ตอบถูกได้ 10 คะแนนเท่ากันทุกข้อ</div>
+      <div class="chips seg" id="scChips"><button type="button" class="chip on" data-s="flat">ตามเพลงที่ถูก</button><button type="button" class="chip" data-s="time">ตามเวลาที่ผ่านไป</button></div>
+    </div>
     <div class="note" id="note"></div>
     <button class="go" id="playBtn"><svg class="stp" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4a1 1 0 001.5.86l10-6.2a1 1 0 000-1.72l-10-6.2a1 1 0 00-1.5.86z" fill="currentColor"/></svg><span>เริ่มเล่น</span></button>
   </div>
@@ -1874,7 +1893,7 @@ body.ingame #inviteToast{display:none}
   </div>
 </div></div>
 <div class="screen hide" id="lobbyScreen"><div class="page">
-  <aside class="side"><button class="back" id="leaveBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ออกจากห้อง</button><h2 id="lobbyTitle">ห้องออนไลน์</h2><div class="rbadge" id="lobbyVis"></div><div class="fl" style="margin-top:6px">รหัสห้อง</div><span class="code" id="roomCode" role="button" tabindex="0" title="แตะเพื่อคัดลอกรหัส"></span><p id="codeNote">แตะรหัสเพื่อคัดลอก แล้วส่งให้เพื่อน</p></aside>
+  <aside class="side"><button class="back" id="leaveBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ออกจากห้อง</button><h2 id="lobbyTitle">ห้องออนไลน์</h2><div class="rbadge" id="lobbyVis"></div><div class="fl codehd"><span>รหัสห้อง</span><button type="button" class="eye" id="codeEye" aria-pressed="false" title="ซ่อนรหัสห้อง" aria-label="ซ่อนรหัสห้อง"><svg class="e1" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e2" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6a9.8 9.8 0 011.4-.1c6.4 0 10 6.1 10 6.1a17 17 0 01-3.3 4M6.5 7.7C3.9 9.4 2 12 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 004.2 4.2"/></svg></button></div><span class="code" id="roomCode" role="button" tabindex="0" title="แตะเพื่อคัดลอกรหัส"></span><p id="codeNote">แตะรหัสเพื่อคัดลอก แล้วส่งให้เพื่อน</p></aside>
   <div class="panel">
     <div class="lobbylist" id="lobbyList"></div>
     <div class="lobbylist" id="inviteBox" hidden><div class="plt">เชิญเพื่อน</div><div id="inviteList"></div><div class="note" id="inviteMsg" style="min-height:0;margin:6px 0 0"></div></div>
@@ -2054,7 +2073,7 @@ const shuffle = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x
 const $ = id => document.getElementById(id);
 
 let GRACE_SECONDS = 3;   // เวลานับตอบหลังเพลงจบ (เลือกได้ที่หน้าตั้งค่า)
-let player, ready=false, tick=null, revTick=null, order=[], idx=0, score=0, phase='idle'; // idle | playing | grace | done
+let clipStart=0; let player, ready=false, tick=null, revTick=null, order=[], idx=0, score=0, phase='idle'; // idle | playing | grace | done
 
 function onYouTubeIframeAPIReady(){
   player = new YT.Player('player',{
@@ -2062,6 +2081,7 @@ function onYouTubeIframeAPIReady(){
     playerVars:{playsinline:1,controls:1,rel:0},
     events:{
       onReady:()=>{ready=true;},
+      onStateChange:e=>{ if(e.data===1) clipStart=Date.now(); },
       onError:()=>{ const s=order[idx];
         if(s && s.alt && !s.useAlt){ s.useAlt=true; $('hint').textContent="ลิงก์แรกเล่นไม่ได้ กำลังลองลิงก์สำรอง..."; loadClip(); }
         else $('hint').textContent="⚠ เล่นเพลงนี้ไม่ได้ (ลิงก์ห้ามฝัง?) แก้ลิงก์ใน SONGS"; }
@@ -2080,7 +2100,7 @@ function loadClip(){
 }
 function pause(){ try{pvAudio.pause();}catch(e){} if(ready) try{player.pauseVideo();}catch(e){} }
 /* ===== เสียงตัวอย่าง (iTunes Search API, ประเทศ JP) — เก็บเฉพาะลิงก์ไว้ในหน่วยความจำ ไม่ดาวน์โหลดไฟล์ ===== */
-const pvAudio=new Audio(); pvAudio.preload='auto'; pvAudio.setAttribute('playsinline','');
+const pvAudio=new Audio(); pvAudio.preload='auto'; pvAudio.setAttribute('playsinline',''); pvAudio.addEventListener('playing',()=>{ clipStart=Date.now(); });
 const pvCache=new Map();
 const pvNorm=t=>String(t||'').normalize('NFKC').toLowerCase().replace(/[^0-9a-z\u3040-\u30ff\u3400-\u9fff]+/g,'');
 function pvJsonp(url,ms){ return new Promise(res=>{
@@ -2137,11 +2157,17 @@ function startListen0(auto){
   phase='playing'; $('ltBtn').style.display='none'; listenClip();
   $('opts').classList.remove('wait');
   document.querySelectorAll('.opt').forEach(b=>b.disabled=false);
-  $('hint').textContent="เลือกคำตอบได้เลย";
+  $('hint').textContent=(scoreMode==='time'&&!daily)?"เลือกคำตอบได้เลย · ตอบเร็วได้คะแนนมากกว่า":"เลือกคำตอบได้เลย";
   $('big').className=""; $('small').textContent="กำลังเล่น..."+(online?" (ไม่ได้ยินเสียง? แตะที่กรอบ)":"")+(order[idx]._pv?" · Preview provided courtesy of Apple Music":"");
-  let t0=Date.now();
+  let t0=Date.now(); qT0=t0; clipStart=0; let gated=CLIP_SECONDS>5;
   const loop=()=>{
-    const el=(Date.now()-t0)/1000;
+    let el=(Date.now()-t0)/1000;
+    if(phase==='playing'&&!gated){   // คลิปสั้น: เริ่มนับเมื่อเสียงดังจริง (ไม่นับเวลาโหลด)
+      if(clipStart){ gated=true; t0=clipStart; qT0=t0; el=0; }
+      else if(el>10){ gated=true; t0=Date.now(); el=0; }
+      else { $('big').textContent='…'; $('small').textContent='กำลังโหลดเสียง...'; return; }
+      $('small').textContent='กำลังเล่น...';
+    }
     if(phase==='playing'){
       if(el>=CLIP_SECONDS){
         pause(); phase='grace'; t0=Date.now();
@@ -2216,7 +2242,7 @@ function showQuestion(){
   presPlay();
   if(idx===0){ roundLog=[]; rpFlag={}; }
   resetInfo(); getInfo(order[idx]);
-  if(online){ online.picked=false; online.myChoice=null; online.rev=false; online.qAt=Date.now(); }
+  if(online){ online.picked=false; online.myChoice=null; online.myPts=0; online.rev=false; online.qAt=Date.now(); }
   clearTimers(); pause(); phase='idle'; $('pvLink').innerHTML='';
   $('cover').classList.remove('off','warn'); $('bar').classList.remove('warn'); $('bar').style.width="0";
   $('skipBtn').style.display="none"; $('skipBtn').disabled=false; $('ltBtn').style.display=online?'none':'block';
@@ -2240,7 +2266,7 @@ function answer(btn,choice){
   phase='done'; clearTimers(); pause();
   const right=order[idx].title; roundLog[idx]={s:order[idx],ok:choice===right,pick:choice||null};
   document.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; if(b.textContent===right && choice!==right) b.classList.add('correct'); });
-  if(choice===right){ btn.classList.add('correct'); correctCount++; score+=POINTS; $('score').textContent=score; $('hint').textContent="✔ ถูกต้อง! +"+POINTS; }
+  if(choice===right){ const pt=ptsNow(); btn.classList.add('correct'); correctCount++; score+=pt; $('score').textContent=score; $('hint').textContent="✔ ถูกต้อง! +"+pt; }
   else if(btn){ btn.classList.add('wrong'); $('hint').textContent="✘ คำตอบที่ถูกคือ "+right; }
   else { $('hint').textContent="⏱ หมดเวลา! ถือว่าผิด คำตอบคือ "+right; }
   $('score').textContent=score;
@@ -2287,7 +2313,9 @@ function buildOrder(n){
 function start(n,dd){ daily=dd||null; correctCount=0; resetModal(); order=(dd&&dd.order)?dd.order.slice():buildOrder(n); idx=0; score=0; $('modal').style.display="none"; showQuestion(); }
 
 /* หน้าเริ่ม + เลือกจำนวนเพลง */
-let chipsMax=-1, daily=null;
+let chipsMax=-1, daily=null, qT0=0, scoreMode='flat';
+/* คะแนนต่อข้อ: โหมด 'time' ยิ่งตอบช้ายิ่งได้น้อย 10 -> 1 ตลอดช่วงฟัง+ตอบ / โหมด 'flat' ถูกได้ 10 เท่ากัน (ชาเลนจ์ประจำวันคงที่ 10) */
+function ptsNow(){ if(daily||scoreMode!=='time'||!qT0) return POINTS; const tot=Math.max(1,CLIP_SECONDS+GRACE_SECONDS), el=(Date.now()-qT0)/1000; return Math.max(1,Math.min(POINTS,Math.round(POINTS-(POINTS-1)*Math.min(1,Math.max(0,el)/tot)))); }
 function syncMax(){
   MAX_ROUNDS=Math.max(1,SONGS.length);
   $('range').max=MAX_ROUNDS;
@@ -2321,7 +2349,8 @@ function makeChips(id,vals,def,onPick){
     box.appendChild(c);
   });
 }
-let selListen=15, selGrace=3, lastN=10;
+let selListen=15, selGrace=3, lastN=10, selScore='flat';
+function setScoreSel(m){ selScore=m==='time'?'time':'flat'; document.querySelectorAll('#scChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.s===selScore)); $('scHint').textContent=selScore==='time'?pk({th:'ยิ่งตอบเร็วยิ่งได้คะแนนมาก (10 คะแนน ลดลงเหลือ 1 ตามเวลา)',en:'The faster you answer, the more you score (10 points, dropping to 1 over time)',ja:'早く答えるほど高得点（10点から時間とともに1点まで減少）'}):pk({th:'ตอบถูกได้ 10 คะแนนเท่ากันทุกข้อ',en:'Every correct answer scores 10 points',ja:'正解するたびに一律10点'}); }
 function setTime(kind,v){
   const L=kind==='listen', r=$(L?'listenRange':'graceRange'), box=$(L?'listenChips':'graceChips'), mn=+r.min, mx=+r.max;
   v=Math.max(mn,Math.min(mx,Math.round(+v)||mn));
@@ -2336,7 +2365,8 @@ makeChips('graceChips',[0,3,5,10,30],3,v=>setTime('grace',v));
 $('listenRange').oninput=e=>setTime('listen',e.target.value);
 $('graceRange').oninput=e=>setTime('grace',e.target.value);
 setTimeout(()=>{ setTime('listen',selListen); setTime('grace',selGrace); },0);
-window.addEventListener('vqlang',()=>{ setTime('listen',selListen); setTime('grace',selGrace); });
+document.querySelectorAll('#scChips .chip').forEach(c=>{ c.onclick=()=>setScoreSel(c.dataset.s); });
+window.addEventListener('vqlang',()=>{ setTime('listen',selListen); setTime('grace',selGrace); setScoreSel(selScore); });
 $('range').oninput=e=>updateCount(e.target.value);
 const customList=()=>{ try{return JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]');}catch(e){return [];} };
 $('addBtn').onclick=()=>{
@@ -2359,11 +2389,11 @@ $('clrBtn').onclick=()=>{
   saveCustom([]); $('addMsg').textContent="ล้างแล้ว "+n+" เพลง"; updateCount(+$('range').value); libInfo();
 };
 $('goBtn').onclick=()=>{ showScreen('setupScreen'); updateCount(10); };
-$('playBtn').onclick=()=>{ CLIP_SECONDS=selListen; GRACE_SECONDS=selGrace; lastN=+$('range').value; showScreen(null); start(lastN); };
+$('playBtn').onclick=()=>{ scoreMode=selScore; CLIP_SECONDS=selListen; GRACE_SECONDS=selGrace; lastN=+$('range').value; showScreen(null); start(lastN); };
 $('cover').onclick=()=>startListen(false);
 $('ltBtn').onclick=()=>startListen(false);
 $('skipBtn').onclick=next;
-$('restartBtn').onclick=()=>{ if(online) returnLobby(); else start(lastN); };   // เริ่มใหม่ด้วยการตั้งค่าเดิม
+$('restartBtn').onclick=()=>{ if(online) returnLobby(); else { scoreMode=selScore; start(lastN); } };   // เริ่มใหม่ด้วยการตั้งค่าเดิม
 $('homeBtn').onclick=()=>{ if(online){ leaveRoom(); return; } $('modal').style.display="none"; clearTimers(); pause(); showScreen('startScreen'); };
 
 /* ================= ห้องออนไลน์ (PeerJS: โฮสต์เป็นผู้คุมเกม ผู้เล่นต่อตรงถึงโฮสต์) ================= */
@@ -2401,7 +2431,7 @@ async function createRoom(name,opts){
   }
   if(!online) throw new Error('สร้างห้องไม่ได้ ลองใหม่อีกครั้ง');
   online.roster.H={name,score:0,ans:false,ready:false};
-  online.rname=(opts&&opts.room)||''; online.pub=!!(opts&&opts.pub);
+  online.rname=(opts&&opts.room)||''; online.pub=!!(opts&&opts.pub); online.mode=(opts&&opts.mode)==='s1'?'s1':'std'; online.scoring=(opts&&opts.scoring)==='time'?'time':'flat';
   online.peer.on('connection',hostAccept); vqWatchHost(online.peer);
   broadcastState(); enterLobby();
 }
@@ -2415,16 +2445,21 @@ function uniqueName(n){ n=(n||'ผู้เล่น').slice(0,12); const used=O
 function hostMsg(conn,m){
   if(!online||!m) return;
   const id=conn.peer, r=online.roster[id];
+  if(m.t==='dec'){ if(typeof m.u==='string') hostRelease(m.u); setTimeout(()=>{ try{conn.close();}catch(e){} },300); return; }   // เพื่อนปฏิเสธคำเชิญ -> ปลดล็อก
   if(m.t==='join'){
     if(online.banned&&m.rid&&online.banned.includes(m.rid)){ try{ conn.send({t:'reject',msg:'ถูกเชิญออกจากห้อง'}); }catch(e){} setTimeout(()=>{ try{conn.close();}catch(e){} },300); return; }
     if(vqRejoin(conn,m)) return;
     const send=o=>{ try{conn.send(o);}catch(e){} };
     if(online.started){ send({t:'reject',msg:'เกมเริ่มไปแล้ว'}); setTimeout(()=>conn.close(),300); return; }
-    if(Object.keys(online.roster).length>=(online.max||MAXP)){ send({t:'reject',msg:'ห้องเต็ม'}); setTimeout(()=>conn.close(),300); return; }
+    rsvClean(); const rvs=online.rsv||(online.rsv={}), mine=(typeof m.uid==='string'&&rvs[m.uid])?m.uid:null;
+    if(Object.keys(online.roster).length+Object.keys(rvs).length-(mine?1:0)>=(online.max||MAXP)){ send({t:'reject',msg:(Object.keys(rvs).length&&Object.keys(online.roster).length<(online.max||MAXP))?'ห้องเต็ม (ที่ว่างถูกล็อกไว้ให้เพื่อนที่ถูกเชิญ)':'ห้องเต็ม'}); setTimeout(()=>conn.close(),300); return; }
+    if(mine) delete rvs[mine];
     online.conns[id]=conn; online.roster[id]={name:uniqueName(m.name),score:0,ans:false,ready:false,rid:(typeof m.rid==='string'?m.rid.slice(0,60):null)};
-    send({t:'welcome',id,rname:online.rname,pub:online.pub,max:(online.max||MAXP)}); broadcastState();
-  } else if(m.t==='ans' && r){ hostAns(id,!!m.ok,m.i); }
+    send({t:'welcome',id,rname:online.rname,pub:online.pub,mode:online.mode||'std',scoring:online.scoring||'flat',max:(online.max||MAXP)}); broadcastState();
+  } else if(m.t==='ans' && r){ hostAns(id,!!m.ok,m.i,m.p); }
   else if(m.t==='skip' && r){ if(r.ans && !online.rev){ r.skip=true; broadcastState(); checkSkip(); } }
+  else if(m.t==='rsv' && r){ hostReserve(m.u,m.n,m.by); }
+  else if(m.t==='unrsv' && r){ const v=online.rsv&&online.rsv[m.u]; if(v&&v.by===m.by) hostRelease(m.u); }
   else if(m.t==='chat' && r){ hostChat(id,m.x); }
   else if(m.t==='vote' && r){ vqPzVote(id,m.k); }
   else if(m.t==='bye' && r){ r.rid=null; r.pid=null; dropPlayer(id); }
@@ -2443,7 +2478,18 @@ function dropPlayer(id){
 }
 const rosterList=()=>Object.entries(online.roster).map(([id,r])=>({id,name:r.name,score:r.score,ans:r.ans,skip:!!r.skip,ready:r.ready,host:id==='H',away:!!r.away}));
 const sendAll=o=>Object.values(online.conns).forEach(c=>{ try{ if(c.open) c.send(o); }catch(e){} });
-function broadcastState(){ const l=rosterList(); sendAll({t:'state',list:l}); applyState(l); vqPzSend(); }
+/* ===== ล็อกที่นั่งให้เพื่อนที่ถูกเชิญ: ล็อกจนกว่าเพื่อนจะเข้าห้อง ปฏิเสธ ผู้เชิญกดยกเลิก หรือครบ 15 นาที ===== */
+const RSV_TTL=15*60000;
+function rsvClean(){ if(!online||!online.host) return; const r=online.rsv||(online.rsv={}), now=Date.now(); Object.keys(r).forEach(u=>{ if(now-r[u].ts>RSV_TTL) delete r[u]; }); }
+function rvList(){ if(online&&online.host){ rsvClean(); return Object.keys(online.rsv||{}).map(u=>({u,n:online.rsv[u].n,by:online.rsv[u].by})); } return (online&&online.rv)||[]; }
+function hostReserve(u,n,by){
+  if(!online||!online.host||typeof u!=='string'||!u||u.length>80) return false;
+  rsvClean(); const r=online.rsv||(online.rsv={});
+  if(!r[u]&&Object.keys(online.roster).length+Object.keys(r).length>=(online.max||MAXP)) return false;
+  r[u]={n:String(n||'').slice(0,20),by:String(by||'').slice(0,80),ts:Date.now()}; broadcastState(); return true;
+}
+function hostRelease(u){ if(online&&online.host&&online.rsv&&online.rsv[u]){ delete online.rsv[u]; broadcastState(); } }
+function broadcastState(){ const l=rosterList(), rv=rvList(); online.rv=rv; sendAll({t:'state',list:l,rv}); applyState(l); vqPzSend(); }
 function applyState(l){ online.players=l; renderPlayers(); renderLobby(); if(online.host){ pubRoom(); vqSaveHost(); } else vqSaveGuest(); const me=l.find(p=>p.id===online.myId); if(me&&online.started) $('score').textContent=me.score; }
 
 /* ----- เข้าร่วมห้อง (ผู้เล่น) ----- */
@@ -2458,9 +2504,9 @@ async function joinRoom(code,name){
       const conn=p.connect('vq-'+code,{reliable:true,serialization:'json'});
       online={host:false,peer:p,hostConn:conn,code,myId:null,players:[],started:false,i:0,myName:name};
       const to=setTimeout(()=>fail('เชื่อมต่อห้องไม่สำเร็จ (หมดเวลา)'),25000);
-      conn.on('open',()=>conn.send({t:'join',name,rid:vqRid(),prev:vqPrev}));
+      conn.on('open',()=>conn.send({t:'join',name,rid:vqRid(),prev:vqPrev,uid:(acct&&acct.uid)||null}));
       conn.on('data',m=>{
-        if(m.t==='welcome'){ clearTimeout(to); done=true; online.myId=m.id; online.rname=m.rname||''; online.pub=!!m.pub; online.max=m.max||MAXP; online.resume=m.resume||null; vqPrev=null; vqSaveGuest(); res(); }
+        if(m.t==='welcome'){ clearTimeout(to); done=true; online.myId=m.id; online.rname=m.rname||''; online.pub=!!m.pub; online.mode=m.mode==='s1'?'s1':'std'; online.scoring=m.scoring==='time'?'time':'flat'; scoreMode=online.scoring; online.max=m.max||MAXP; online.resume=m.resume||null; vqPrev=null; vqSaveGuest(); res(); }
         else if(m.t==='reject'){ clearTimeout(to); fail(m.msg); }
         else guestMsg(m);
       });
@@ -2471,7 +2517,7 @@ async function joinRoom(code,name){
 }
 function guestMsg(m){
   if(!online) return;
-  if(m.t==='state') applyState(m.list);
+  if(m.t==='state'){ online.rv=m.rv||[]; applyState(m.list); }
   else if(m.t==='start') beginOnline(m);
   else if(m.t==='q') onQ(m.i);
   else if(m.t==='reveal') onlineReveal(m.list);
@@ -2487,18 +2533,19 @@ function guestMsg(m){
 /* ----- ล็อบบี้ ----- */
 function enterLobby(){
   try{vqPzRender(true);}catch(e){}
-  showScreen('lobbyScreen'); $('roomCode').textContent=online.code;
-  $('lobbyTitle').textContent=online.rname||'ห้องออนไลน์'; $('lobbyVis').textContent=online.pub?'สาธารณะ':'ส่วนตัว';
+  showScreen('lobbyScreen'); codeRender();
+  $('lobbyTitle').textContent=online.rname||'ห้องออนไลน์'; $('lobbyVis').textContent=(online.pub?pk({th:'สาธารณะ',en:'Public',ja:'公開'}):pk({th:'ส่วนตัว',en:'Private',ja:'非公開'}))+(online.mode==='s1'?' · '+pk({th:'โหมดเพลง 1 วิ',en:'1-second mode',ja:'1秒モード'}):'')+(online.scoring==='time'?' · '+pk({th:'คะแนนตามเวลา',en:'Time-based scoring',ja:'時間でスコア'}):'');
+  if(online.host&&!online.cfgSet){ online.cfgSet=1; $('oL').value=online.mode==='s1'?'1':'15'; $('oG').value=online.mode==='s1'?'15':'3'; }
   $('hostCfg').style.display=online.host?'':'none'; $('waitMsg').style.display=online.host?'none':'';
   renderLobby();
 }
 function renderLobby(){
   if(!online||!online.players) return;
-  $('lobbyList').innerHTML='<div class="plt">ผู้เล่น '+online.players.length+'/'+(online.max||MAXP)+'</div>'+
-    '<div class="slots">'+online.players.map(p=>'<div class="pl'+(p.id===online.myId?' me':'')+(p.away?' away':'')+'" data-pid="'+esc(p.id)+'"><span class="nm">'+(p.host?'<span class="tag hb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 7l4.6 4.2L12 4.5l4.4 6.7L21 7l-1.8 11H4.8z"/><rect x="5" y="19.2" width="14" height="2" rx="1"/></svg>โฮสต์</span>':'')+esc(p.name)+(p.away?'<span class="awi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-9.5-3.7M5 12.9a10 10 0 0 1 3.4-2M19 12.9a10 10 0 0 0-4-2.4M8.5 16.4a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg></span>':'')+'</span>'+vqHoBtn(p)+vqKickBtn(p)+'</div>').join('')+Array.from({length:Math.max(0,(online.max||MAXP)-online.players.length)},()=>'<div class="pl empty"><span class="nm">รอผู้เล่น</span></div>').join('')+'</div>';
+  $('lobbyList').innerHTML='<div class="plt">ผู้เล่น '+online.players.length+'/'+(online.max||MAXP)+(rvList().length?' · '+pk({th:'ล็อกไว้ '+rvList().length,en:rvList().length+' reserved',ja:'確保済み '+rvList().length}):'')+'</div>'+
+    '<div class="slots">'+online.players.map(p=>'<div class="pl'+(p.id===online.myId?' me':'')+(p.away?' away':'')+'" data-pid="'+esc(p.id)+'"><span class="nm">'+(p.host?'<span class="tag hb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 7l4.6 4.2L12 4.5l4.4 6.7L21 7l-1.8 11H4.8z"/><rect x="5" y="19.2" width="14" height="2" rx="1"/></svg>โฮสต์</span>':'')+esc(p.name)+(p.away?'<span class="awi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-9.5-3.7M5 12.9a10 10 0 0 1 3.4-2M19 12.9a10 10 0 0 0-4-2.4M8.5 16.4a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg></span>':'')+'</span>'+vqHoBtn(p)+vqKickBtn(p)+'</div>').join('')+rvList().map(v=>'<div class="pl empty rsv"><span class="nm"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>'+esc(v.n||'?')+'<small>'+pk({th:'รอตอบรับ',en:'Pending',ja:'返答待ち'})+'</small></span>'+((online.host||(acct&&v.by===acct.uid))?'<button type="button" class="chip mini" data-cu="'+esc(v.u)+'">'+pk({th:'ยกเลิก',en:'Cancel',ja:'取消'})+'</button>':'')+'</div>').join('')+Array.from({length:Math.max(0,(online.max||MAXP)-online.players.length-rvList().length)},()=>'<button type="button" class="pl empty inv"><span class="nm"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>เชิญเพื่อน</span></button>').join('')+'</div>';
 }
 function fillSel(id,vals,def){ $(id).innerHTML=vals.map(v=>'<option'+(v===def?' selected':'')+'>'+v+'</option>').join(''); }
-syncMax(); fillSel('oL',[5,10,15,20,30],15); fillSel('oG',[3,5,10,15],3);
+syncMax(); fillSel('oL',[1,5,10,15,20,30],15); fillSel('oG',[3,5,10,15],3);
 
 /* ----- เริ่ม/จบเกม (โฮสต์คุม) ----- */
 function startRoom(){
@@ -2507,13 +2554,13 @@ function startRoom(){
   const qs=buildOrder(n).map(s=>({song:{title:s.title,url:s.url,alt:s.alt||'',start:s.start,vocal:s.vocal||'',composer:s.composer||'',arr:s.arr||'',date:s.date||''},choices:makeChoices(s)}));
   vqPurgeAway();
   Object.values(online.roster).forEach(r=>{ r.score=0; r.ans=false; r.ready=false; });
-  online.started=true; online.i=0;
-  const msg={t:'start',qs,clip,grace};
+  online.started=true; online.i=0; online.rsv={};
+  const msg={t:'start',qs,clip,grace,sc:online.scoring==='time'?'time':'flat'};
   sendAll(msg); broadcastState(); beginOnline(msg); hostQStart();
 }
 function beginOnline(m){
   online.started=true; online.qs=m.qs; online.i=0;
-  order=m.qs.map(q=>q.song); CLIP_SECONDS=m.clip; GRACE_SECONDS=m.grace; idx=0; score=0;
+  order=m.qs.map(q=>q.song); CLIP_SECONDS=m.clip; GRACE_SECONDS=m.grace; scoreMode=m.sc==='time'?'time':'flat'; idx=0; score=0;
   resetModal(); $('modal').style.display="none"; showScreen(null);
   document.querySelector('.wrap').classList.add('online'); renderPlayers(); showQuestion(); if(online.host) vqSaveHost();
 }
@@ -2521,12 +2568,12 @@ function onQ(i){ online.i=i; idx=i; showQuestion(); }
 function hostQStart(){
   clearTimeout(online.revTimer); clearTimeout(online.qTimer); online.rev=false;
   Object.values(online.roster).forEach(r=>{ r.ans=false; r.skip=false; r.ready=false; r.pend=0; });
-  online.qTimer=setTimeout(hostReveal,(COUNTDOWN+CLIP_SECONDS+GRACE_SECONDS)*1000+800);
+  online.qTimer=setTimeout(hostReveal,(COUNTDOWN+CLIP_SECONDS+GRACE_SECONDS+(CLIP_SECONDS<=5?10:0))*1000+800);
 }
-function netAnswer(ok){ if(online.host) hostAns('H',ok,online.i); else { try{online.hostConn.send({t:'ans',ok,i:idx});}catch(e){} } }
-function hostAns(id,ok,i){
+function netAnswer(ok,p){ if(online.host) hostAns('H',ok,online.i,p); else { try{online.hostConn.send({t:'ans',ok,i:idx,p});}catch(e){} } }
+function hostAns(id,ok,i,p){
   const r=online.roster[id]; if(!r||r.ans||i!==online.i||online.rev) return;
-  r.ans=true; r.pend=ok?POINTS:0; broadcastState();   // คะแนนจะนับตอนเฉลย (ไม่เปิดเผยว่าใครถูก/ผิดก่อน)
+  r.ans=true; r.pend=ok?Math.max(1,Math.min(POINTS,Math.round(+p)||POINTS)):0; broadcastState();   // คะแนนจะนับตอนเฉลย (ไม่เปิดเผยว่าใครถูก/ผิดก่อน)
 }
 function netSkip(){
   $('skipBtn').disabled=true; $('skipBtn').textContent="รอทุกคนกดข้าม...";
@@ -2581,7 +2628,7 @@ function onlineAnswer(btn,choice){
   document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
   $('hint').textContent="ตอบแล้ว! รอเฉลย — กดข้ามเพื่อดูเฉลยเร็วขึ้นได้";
   $('skipBtn').disabled=false; $('skipBtn').textContent="ข้ามไปเฉลย"; $('skipBtn').style.display="block";
-  netAnswer(choice===order[idx].title);
+  online.myPts=ptsNow(); netAnswer(choice===order[idx].title,online.myPts);
 }
 function onlineTimeout(){
   clearTimers(); pause(); phase='wait';
@@ -2593,14 +2640,14 @@ function onlineReveal(list){
   online.rev=true; clearTimers(); pause(); phase='done';
   const right=order[idx].title, my=online.myChoice; roundLog[idx]={s:order[idx],ok:my===right,pick:my||null};
   document.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; b.classList.remove('picked'); const t=b.textContent; if(t===right) b.classList.add('correct'); else if(my&&t===my) b.classList.add('wrong'); });
-  $('hint').textContent = my===right ? "✔ ถูกต้อง! +"+POINTS : (my ? "✘ คำตอบที่ถูกคือ "+right : "⏱ ไม่ได้ตอบ คำตอบคือ "+right);
+  $('hint').textContent = my===right ? "✔ ถูกต้อง! +"+(online.myPts||POINTS) : (my ? "✘ คำตอบที่ถูกคือ "+right : "⏱ ไม่ได้ตอบ คำตอบคือ "+right);
   applyState(list); showInfo(order[idx]); reveal();
   $('skipBtn').disabled=false; $('skipBtn').textContent = idx===order.length-1 ? "ดูผลสรุป" : "ไปข้อต่อไป"; $('skipBtn').style.display="block";
 }
 function endOnline(list){
   online.started=false; if(online.host) vqPurgeAway(); try{vqPzRender(true);}catch(e){} clearTimers(); pause(); stopReveal();
   const sorted=[...list].sort((a,b)=>b.score-a.score), medals=['🥇','🥈','🥉'];
-  const meP=list.find(p=>p.id===online.myId); if(meP) saveResult({mode:'online',score:meP.score,rounds:online.qs.length,correct:Math.round(meP.score/POINTS)});
+  const meP=list.find(p=>p.id===online.myId); if(meP) saveResult({mode:'online',score:meP.score,rounds:online.qs.length,correct:roundLog.filter(x=>x&&x.ok).length});
   $('finalLbl').textContent="อันดับผู้เล่น"; $('final').style.display="none";
   $('rank').innerHTML=sorted.map((p,k)=>'<div class="pl'+(p.id===online.myId?' me':'')+(p.away?' away':'')+'" data-pid="'+esc(p.id)+'"><span class="nm">'+'<span class="rk">'+(k+1)+'</span>'+' '+esc(p.name)+'</span><span class="sc">'+p.score+'</span></div>').join('');
   $('restartBtn').style.display=online.host?'':'none'; $('restartBtn').textContent="กลับห้อง (เล่นใหม่)";
@@ -2691,7 +2738,7 @@ var roomUnsub=null, roomsCache=[], roomsErr=false;
 function pubRoom(){
   if(!online||!online.host||!online.pub||!db||!acct) return;
   const h=online.roster.H;
-  db.collection('rooms').doc(online.code).set({code:online.code,name:online.rname||'',host:h?h.name:'',hostUid:acct.uid,count:Object.keys(online.roster).length,max:(online.max||MAXP),started:!!online.started,public:true,ts:Date.now()}).catch(()=>{});
+  db.collection('rooms').doc(online.code).set({code:online.code,name:online.rname||'',host:h?h.name:'',hostUid:acct.uid,count:Object.keys(online.roster).length+Object.keys(online.rsv||{}).length,max:(online.max||MAXP),started:!!online.started,public:true,ts:Date.now()}).catch(()=>{});
 }
 function unpubRoom(){ if(online&&online.host&&online.pub&&db){ try{ db.collection('rooms').doc(online.code).delete().catch(()=>{}); }catch(e){} } }
 setInterval(()=>{ if(online&&online.host&&online.pub) pubRoom(); },20000);
@@ -2733,25 +2780,30 @@ $('codeIn').addEventListener('keydown',e=>{ if(e.key==='Enter') $('joinBtn').cli
 $('roomList').onclick=e=>{ const b=e.target.closest('[data-code]'); if(!b||b.disabled) return; $('codeIn').value=b.dataset.code; $('joinBtn').click(); };
 /* ----- สร้างห้อง: ชื่อห้อง + สาธารณะ/ส่วนตัว ----- */
 let rmPub=true;
-function rmSetVis(pub){ rmPub=pub; document.querySelectorAll('#rmVis button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='pub')===pub)); }
+let rmModeV='std', rmScoreV='flat';
+function rmSetVis(pub){ rmPub=pub; document.querySelectorAll('#rmVis button[data-v]').forEach(b=>b.classList.toggle('on',(b.dataset.v==='pub')===pub)); }
+function rmSetScore(m){ rmScoreV=m; document.querySelectorAll('#rmVis button[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===m)); }
+function rmSetMode(m){ rmModeV=m; document.querySelectorAll('#rmVis button[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); }
 function rmOpen(){
   const n=getName(); if(!n) return;
   const canPub=!!(db&&acct);
   document.querySelector('#rmVis [data-v="pub"]').disabled=!canPub;
-  rmSetVis(canPub); $('rmNote').textContent=canPub?'':'ล็อกอินเพื่อสร้างห้องสาธารณะ (ห้องส่วนตัวสร้างได้เลย)';
+  rmSetVis(canPub); rmSetMode('std'); rmSetScore('flat'); $('rmNote').textContent=canPub?'':'ล็อกอินเพื่อสร้างห้องสาธารณะ (ห้องส่วนตัวสร้างได้เลย)';
   $('rmName').value=''; $('rmMax').value='8'; $('roomModal').hidden=false; $('rmName').focus();
 }
 const rmClose=()=>{ $('roomModal').hidden=true; };
 $('rmX').onclick=rmClose;
 $('roomModal').onclick=e=>{ if(e.target===$('roomModal')) rmClose(); };
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!$('roomModal').hidden) rmClose(); if(!$('joinModal').hidden) jmClose(); } });
-document.querySelectorAll('#rmVis button').forEach(b=>{ b.onclick=()=>{ if(!b.disabled) rmSetVis(b.dataset.v==='pub'); }; });
+document.querySelectorAll('#rmVis button[data-v]').forEach(b=>{ b.onclick=()=>{ if(!b.disabled) rmSetVis(b.dataset.v==='pub'); }; });
+document.querySelectorAll('#rmVis button[data-m]').forEach(b=>{ b.onclick=()=>rmSetMode(b.dataset.m); });
+document.querySelectorAll('#rmVis button[data-s]').forEach(b=>{ b.onclick=()=>rmSetScore(b.dataset.s); });
 $('rmName').onkeydown=e=>{ if(e.key==='Enter') $('rmGo').click(); };
 $('rmGo').onclick=async()=>{
   const n=getName(); if(!n) return; const L=document.documentElement.lang;
   const room=($('rmName').value.trim()||(L==='ja'?n+'のルーム':L==='en'?n+"'s room":'ห้องของ '+n)).slice(0,24);
   rmClose(); onMsg('กำลังสร้างห้อง...');
-  try{ await createRoom(n,{room,pub:rmPub,max:+$('rmMax').value||8}); onMsg(''); }catch(e){ onMsg('⚠ '+e.message); }
+  try{ await createRoom(n,{room,pub:rmPub,max:+$('rmMax').value||8,mode:rmModeV,scoring:rmScoreV}); onMsg(''); }catch(e){ onMsg('⚠ '+e.message); }
 };
 $('onlineBtn').onclick=()=>{ try{ $('nameIn').value=(profile&&profile.name)||localStorage.getItem('vq_name')||''; }catch(e){} onMsg(''); showScreen('onlineScreen'); };
 $('onBack').onclick=()=>showScreen('startScreen');
@@ -2818,10 +2870,13 @@ async function onAuth(user){
     const ref=db.collection('profiles').doc(user.uid); let snap=await ref.get();
     if(!snap.exists&&isG(user)){ gsOpen(user); return; }
     if(!snap.exists){
-      await ref.set({name:(signupName||acct.gname.split(' ')[0]||String(acct.email).split('@')[0]||'ผู้เล่น').slice(0,20),totalScore:0,games:0,correct:0,rounds:0,best:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+      await ref.set({name:(signupName||(isG(user)?acct.gname.split(' ')[0]:acct.gname)||String(acct.email).split('@')[0]||'ผู้เล่น').slice(0,20),totalScore:0,games:0,correct:0,rounds:0,best:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
       signupName=''; snap=await ref.get();
     }
-    profile=snap.data(); renderAcct();
+    profile=snap.data();
+    /* เก็บรูป Google ไว้ในโปรไฟล์ เพื่อให้ผู้เล่นคนอื่นเห็นรูปในตารางอันดับ (ไม่สำเร็จก็ข้ามได้) */
+    if(user.photoURL&&profile.gphoto!==user.photoURL){ try{ await ref.update({gphoto:user.photoURL}); profile.gphoto=user.photoURL; }catch(e){ console.warn('gphoto',e); } }
+    renderAcct();
     await syncSongs(); await checkAdmin(); startSocial();
   }catch(e){ console.warn(e); alert('เชื่อมต่อฐานข้อมูลไม่ได้ ('+(e.code||e.message)+') ตรวจกฎ Firestore และโดเมนที่อนุญาต'); }
   renderAcct();
@@ -2864,7 +2919,8 @@ async function chStart(m){
     if(n<1){ alert(pk({th:'ยังไม่มีเพลงในคลัง',en:'No songs in the library yet',ja:'ライブラリに曲がありません'})); return; }
     if(!window.chGoNow){ $('chiT').textContent=pk({th:'ชาเลนจ์ '+n+' เพลง',en:n+'-song challenge',ja:n+'曲チャレンジ'}); showScreen('chIntroScreen'); window.scrollTo(0,0); return; }
     window.chGoNow=false;
-    await ref.set({name:((profile&&profile.name)||'ผู้เล่น').slice(0,40),score:0,correct:0,rounds:n,done:false,ts:firebase.firestore.FieldValue.serverTimestamp()});
+    const ent={name:((profile&&profile.name)||'ผู้เล่น').slice(0,40),score:0,correct:0,rounds:n,done:false,ts:firebase.firestore.FieldValue.serverTimestamp()}, gp=(profile&&!profile.photo)?(profile.gphoto||acct.photoURL||''):'';
+    if(gp){ try{ await ref.set({...ent,gp}); }catch(e){ await ref.set(ent); } } else await ref.set(ent);
     CLIP_SECONDS=C.clip; GRACE_SECONDS=C.grace; lastN=n; showScreen(null); start(n,{key:dayKey(),order:dOrder,ch:m});
   }catch(e){ console.warn(e); alert(pk({th:'เริ่มชาเลนจ์ไม่ได้ (ต้องยืนยันอีเมลก่อน หรือลองใหม่)',en:'Could not start the challenge (verify your email, or try again)',ja:'開始できませんでした（メール確認または再試行）'})); }
 }
@@ -2959,6 +3015,14 @@ $('logoutBtn').onclick=async()=>{ try{ await auth.signOut(); localStorage.remove
 
 /* ===== ปุ่มเสริมของดีไซน์ใหม่ ===== */
 $('setupBack').onclick=()=>showScreen('startScreen');
+/* ซ่อน/แสดงรหัสห้อง (สำหรับสตรีมเมอร์) ปิดทึบเป็นค่าเริ่มต้น จำค่าที่เลือกไว้ในเครื่อง แตะรหัสเพื่อคัดลอกได้แม้ซ่อนอยู่ */
+let codeHid=true; try{ codeHid=localStorage.getItem('vq_codehide')!=='0'; }catch(e){}   // ค่าเริ่มต้น: ปิดทึบไว้ก่อน
+function codeRender(){
+  const c=online&&online.code||'', b=$('codeEye'), t=codeHid?pk({th:'แสดงรหัสห้อง',en:'Show room code',ja:'ルームコードを表示'}):pk({th:'ซ่อนรหัสห้อง',en:'Hide room code',ja:'ルームコードを隠す'});
+  $('roomCode').textContent=codeHid?'0000':c; $('roomCode').classList.toggle('mask',codeHid); $('roomCode').setAttribute('aria-label',codeHid?pk({th:'รหัสห้อง (ซ่อนอยู่ แตะเพื่อคัดลอก)',en:'Room code (hidden, tap to copy)',ja:'ルームコード（非表示・タップでコピー）'}):c); b.setAttribute('aria-pressed',codeHid?'true':'false'); b.title=t; b.setAttribute('aria-label',t);
+}
+$('codeEye').onclick=()=>{ codeHid=!codeHid; try{ localStorage.setItem('vq_codehide',codeHid?'1':'0'); }catch(e){} codeRender(); };
+window.addEventListener('vqlang',()=>{ if(online) codeRender(); });
 const copyCode=async()=>{
   const c=online&&online.code; if(!c) return;
   try{ await navigator.clipboard.writeText(c); $('codeNote').textContent='คัดลอกรหัสแล้ว ส่งให้เพื่อนได้เลย'; }
@@ -3203,7 +3267,8 @@ $('loginForm').onsubmit=async ev=>{
       else{ $('loginPass').value=''; lmsg(''); showScreen('startScreen'); }
     }else{
       const c=await auth.createUserWithEmailAndPassword(em,pw);
-      try{ await db.collection('profiles').doc(c.user.uid).set({name:signupName,totalScore:0,games:0,correct:0,rounds:0,best:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()}); }catch(_){}
+      /* ยังไม่สร้างโปรไฟล์ตอนสมัคร (กันอีเมลมั่วที่ไม่เคยยืนยันโผล่ในตารางอันดับ) จำชื่อไว้กับบัญชี แล้วสร้างโปรไฟล์ตอนล็อกอินหลังยืนยันอีเมล */
+      try{ if(signupName) await c.user.updateProfile({displayName:signupName}); }catch(_){}
       try{ await c.user.sendEmailVerification(); }catch(_){}
       await auth.signOut(); $('loginName').value=''; setLoginMode('in'); lmsg('');
       vfOpen(em,pw);
@@ -3538,7 +3603,7 @@ addEventListener('touchend',e=>{
 
 /* ----- อันดับ: 10 อันดับแรกเห็นทันที เลื่อนดูต่อได้ (ดึง 100 อันดับ) แถวล่างสุดปักอันดับของเรา ----- */
 const rankOpen=()=>!$('rankScreen').classList.contains('hide');
-const lav=(x,me)=>{ const ph=x.photo||(me&&acct&&acct.photoURL)||''; return '<i class="lav">'+(ph?'<img alt="" referrerpolicy="no-referrer" src="'+esc(ph)+'">':esc(((x.name||'?').trim()[0]||'?').toUpperCase()))+'</i>'; };
+const lav=(x,me)=>{ const ph=x.photo||x.gphoto||x.gp||(me&&acct&&acct.photoURL)||''; return '<i class="lav">'+(ph?'<img alt="" referrerpolicy="no-referrer" src="'+esc(ph)+'">':esc(((x.name||'?').trim()[0]||'?').toUpperCase()))+'</i>'; };
 const lbRow=(id,x,k,lab)=>'<div class="rr'+(acct&&id===acct.uid?' me':'')+'"><span class="n">'+(lab||(k+1))+'</span><span class="nm">'+lav(x,acct&&id===acct.uid)+esc(x.name||'ผู้เล่น')+'</span><span class="sc">'+(x[RKM]||0)+'</span></div>';
 const padRows=n=>{ let h=''; for(let k=n;k<5;k++) h+='<div class="rr ph"><span class="n">'+(k+1)+'</span><span class="nm"></span><span class="sc"></span></div>'; return h; };
 const dbReady=async()=>{ for(let i=0;i<40&&!db;i++) await new Promise(r=>setTimeout(r,250)); return !!db; };
@@ -3567,7 +3632,7 @@ async function loadGlobalLb(){
   try{
     if(!await dbReady()){ el.textContent='ระบบยังไม่พร้อม ลองอีกครั้ง'; return; }
     const q=isCh(RKM)?await dayCol().orderBy('score','desc').limit(100).get():await db.collection('profiles').orderBy(RKM,'desc').limit(100).get();
-    const rows=isCh(RKM)?q.docs.map(dayRow).filter(r=>r.done):q.docs.map(d=>({id:d.id,x:d.data()}));
+    const rows=isCh(RKM)?q.docs.map(dayRow).filter(r=>r.done):q.docs.map(d=>({id:d.id,x:d.data()})).filter(r=>(+r.x[RKM]||0)>0);   // ซ่อนคนที่ยังไม่เคยเล่น
     el.innerHTML=rows.map((r,k)=>lbRow(r.id,r.x,k)).join('')+padRows(rows.length); el.dataset.ok='1';
     pinMe($('rkAllMe'),rows,true);
   }catch(e){ el.textContent='โหลดอันดับไม่ได้ ลองอีกครั้ง'; }
@@ -3650,8 +3715,26 @@ $('reqAddBtn').onclick=()=>openReq('add');
 $('sgReport').onclick=()=>openReq('edit');
 $('chiBack').onclick=()=>showScreen('chListScreen');
 $('chlBack').onclick=()=>showScreen('startScreen');
+function chSet(c,o){
+  if(c.classList.contains('open')===o) return;
+  const d=c.querySelector('.chd'), h=c.querySelector(':scope>button'), P=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'];
+  c.classList.toggle('open',o); h.setAttribute('aria-expanded',o?'true':'false');
+  if(c._an){ c._an.cancel(); c._an=null; d.style.overflow=''; }
+  const red=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const from=d.hidden?0:d.getBoundingClientRect().height;
+  if(o) d.hidden=false;
+  const cs=getComputedStyle(d), full={height:d.offsetHeight+'px',opacity:1}, zero={height:'0px',opacity:0};
+  P.forEach(k=>{ full[k]=cs[k]; zero[k]='0px'; });
+  if(red){ d.hidden=!o; return; }
+  const st=o?(from?{...full,height:from+'px'}:zero):{...full,height:(from||d.offsetHeight)+'px'};
+  d.style.overflow='hidden';
+  const an=d.animate([st,o?full:zero],{duration:280,easing:'ease',fill:'none'}); c._an=an;
+  const end=()=>{ if(c._an!==an) return; c._an=null; d.style.overflow=''; if(!o) d.hidden=true; };
+  an.onfinish=end; an.oncancel=()=>{ if(c._an===an){ c._an=null; d.style.overflow=''; } };
+  if(!o){ /* keep visible until the close animation ends */ }
+}
 document.querySelectorAll('#chListScreen .chc').forEach(c=>{ const h=c.querySelector(':scope>button'), d=c.querySelector('.chd'), p=c.querySelector('.chpl');
-  h.onclick=()=>{ const o=!c.classList.contains('open'); document.querySelectorAll('#chListScreen .chc').forEach(x=>{ x.classList.remove('open'); x.querySelector('.chd').hidden=true; x.querySelector(':scope>button').setAttribute('aria-expanded','false'); }); if(o){ c.classList.add('open'); d.hidden=false; h.setAttribute('aria-expanded','true'); } };
+  h.onclick=()=>{ const o=!c.classList.contains('open'); document.querySelectorAll('#chListScreen .chc').forEach(x=>{ if(x!==c) chSet(x,false); }); chSet(c,o); };
   p.onclick=()=>{ window.chGoNow=true; chStart(c.dataset.ch); }; });
 $('chGo').onclick=()=>{ window.chGoNow=true; $('dailyBtn').click(); };
 $('rqBack').onclick=()=>showScreen(reqMode==='edit'?'songScreen':'libScreen');
@@ -4317,21 +4400,42 @@ $('presChk').onchange=()=>{ presOn=$('presChk').checked; try{ localStorage.setIt
 $('frBack').onclick=()=>showScreen('profScreen');
 
 /* ----- เชิญเพื่อนในล็อบบี้ ----- */
+function ivOpen(){ if(!online) return; $('ivMsg').textContent=''; renderInviteBox(); $('invModal').hidden=false; }
+const ivClose=()=>{ $('invModal').hidden=true; };
+$('ivX').onclick=ivClose; $('invModal').onclick=e=>{ if(e.target===$('invModal')) ivClose(); };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('invModal').hidden) ivClose(); });
+$('lobbyList').addEventListener('click',e=>{ const c=e.target.closest('button[data-cu]'); if(c){ ivCancel(c.dataset.cu); return; } if(e.target.closest('button.pl.empty.inv')) ivOpen(); });
 function renderInviteBox(){
-  const box=$('inviteBox'), ok=frDocs.filter(f=>f.status==='ok');
-  if(!acct||!online||!ok.length){ box.hidden=true; return; }
+  $('inviteBox').hidden=true;   // เปลี่ยนเป็นกดที่ช่องว่างในรายชื่อผู้เล่นแล้วเลือกเพื่อนในหน้าต่างเชิญ
+  const ok=frDocs.filter(f=>f.status==='ok'), L=$('ivList');
+  if(!online){ $('invModal').hidden=true; return; }
+  if(!acct){
+    L.innerHTML='<div class="note" style="margin:0 0 12px">'+pk({th:'ล็อกอินเพื่อเชิญเพื่อนเข้าห้อง',en:'Sign in to invite friends to the room',ja:'ログインすると友だちを招待できます'})+'</div><button type="button" class="go" id="ivLogin">'+pk({th:'ล็อกอิน',en:'Sign in',ja:'ログイン'})+'</button>'; return; }
+  if(!ok.length){ L.innerHTML='<div class="note" style="margin:0">'+pk({th:'ยังไม่มีเพื่อน เพิ่มเพื่อนที่หน้า "เพื่อน" ก่อน',en:'No friends yet. Add friends on the "Friends" page first',ja:'まだ友だちがいません。「友だち」ページで追加してください'})+'</div>'; return; }
   if(invRoom!==online.code){ invRoom=online.code; invited=new Set(); }
-  box.hidden=false;
-  $('inviteList').innerHTML=ok.map(f=>{ const d=invited.has(f.other); return '<div class="pl"><span class="nm">'+esc(frNames.get(f.other)||'?')+'</span><button class="chip mini" data-u="'+esc(f.other)+'"'+(d?' disabled':'')+'>'+(d?'ส่งคำเชิญแล้ว':'เชิญ')+'</button></div>'; }).join('');
-}
+  const rv=rvList();
+  L.innerHTML=ok.map(f=>{ const r=rv.find(x=>x.u===f.other), mineOk=r&&(online.host||r.by===acct.uid);
+    return '<div class="pl"><span class="nm">'+esc(frNames.get(f.other)||'?')+'</span>'+(r?(mineOk?'<button class="chip mini" data-cu="'+esc(f.other)+'">'+pk({th:'ยกเลิกคำเชิญ',en:'Cancel invite',ja:'招待を取り消す'})+'</button>':'<button class="chip mini" disabled>'+pk({th:'ส่งคำเชิญแล้ว',en:'Invited',ja:'招待済み'})+'</button>'):'<button class="chip mini" data-u="'+esc(f.other)+'">'+pk({th:'เชิญ',en:'Invite',ja:'招待'})+'</button>')+'</div>'; }).join('');}
 const _rl=renderLobby; renderLobby=function(){ _rl(); renderInviteBox(); };
-$('inviteList').onclick=async e=>{
+window.addEventListener('vqlang',()=>{ if(online) renderInviteBox(); });
+async function ivCancel(u){
+  if(!online||!acct) return; $('ivMsg').textContent='';
+  try{ await db.collection('invites').doc(u+'_'+acct.uid).delete(); }catch(err){ console.warn('cancel invite',err); }
+  if(online.host) hostRelease(u); else { try{ online.hostConn.send({t:'unrsv',u,by:acct.uid}); }catch(e){} }
+}
+$('ivList').onclick=async e=>{
+  if(e.target.closest('#ivLogin')){ ivClose(); openLogin(); return; }
+  const c=e.target.closest('button[data-cu]'); if(c){ c.disabled=true; await ivCancel(c.dataset.cu); return; }
   const b=e.target.closest('button[data-u]'); if(!b||b.disabled||!online||!acct) return;
-  const to=b.dataset.u; b.disabled=true; $('inviteMsg').textContent='';
+  const to=b.dataset.u; $('ivMsg').textContent='';
+  if((online.players||[]).length+rvList().length>=(online.max||MAXP)){ $('ivMsg').textContent=pk({th:'ห้องเต็ม (รวมที่ล็อกไว้แล้ว)',en:'Room is full (including reserved seats)',ja:'満員です（確保済みの席を含む）'}); return; }
+  b.disabled=true;
   try{
     await db.collection('invites').doc(to+'_'+acct.uid).set({from:acct.uid,fromName:(profile&&profile.name)||'',to,code:online.code,ts:firebase.firestore.FieldValue.serverTimestamp()});
     invited.add(to);
-  }catch(err){ $('inviteMsg').textContent='⚠ ทำไม่สำเร็จ ('+(err.code||err.message)+')'; }
+    const nm=frNames.get(to)||'?';
+    if(online.host) hostReserve(to,nm,acct.uid); else { try{ online.hostConn.send({t:'rsv',u:to,n:nm,by:acct.uid}); }catch(e){} }
+  }catch(err){ $('ivMsg').textContent='⚠ ทำไม่สำเร็จ ('+(err.code||err.message)+')'; }
   renderInviteBox();
 };
 
@@ -4344,15 +4448,21 @@ function showInvite(){
   $('invText').textContent=(v.fromName||'?')+' เชิญคุณเล่นด้วยกัน'; $('invNote').textContent=''; t.hidden=false;
 }
 function dropInvite(){ const id=$('inviteToast').dataset.id; delete invMap[id]; showInvite(); if(db&&id) db.collection('invites').doc(id).delete().catch(()=>{}); }
-$('invNo').onclick=dropInvite;
+async function notifyDecline(code,uid){   // แจ้งโฮสต์ให้ปลดล็อกที่นั่ง (ลองแจ้งแบบไม่รบกวนผู้ใช้ พลาดก็ไม่เป็นไร ล็อกหมดอายุเองใน 15 นาที)
+  try{ await loadPeer(); const p=new Peer(PEER_OPTS), end=()=>{ try{p.destroy();}catch(e){} }; setTimeout(end,8000); p.on('error',end);
+    p.on('open',()=>{ const c=p.connect('vq-'+code,{reliable:true,serialization:'json'}); c.on('error',end); c.on('open',()=>{ try{ c.send({t:'dec',u:uid}); }catch(e){} setTimeout(end,700); }); }); }catch(e){}
+}
+$('invNo').onclick=()=>{ const code=$('inviteToast').dataset.code; dropInvite(); if(acct&&code) notifyDecline(code,acct.uid); };
 $('invJoin').onclick=async()=>{
   const code=$('inviteToast').dataset.code;
   if(online){ $('invNote').textContent='ออกจากห้องปัจจุบันก่อน'; return; }
   if(document.body.classList.contains('ingame')){ $('invNote').textContent='เล่นให้จบก่อน แล้วค่อยกดเข้าร่วม'; return; }
-  const name=((profile&&profile.name)||'ผู้เล่น').slice(0,12);
-  dropInvite();
-  try{ await joinRoom(code,name); }
-  catch(e){ showScreen('onlineScreen'); onMsg('⚠ '+e.message); }
+  const name=((profile&&profile.name)||'ผู้เล่น').slice(0,12), btn=$('invJoin');
+  if(btn.disabled) return;
+  btn.disabled=true; $('invNote').textContent='กำลังเข้าร่วม...';
+  try{ await joinRoom(code,name); dropInvite(); $('inviteToast').hidden=true; }
+  catch(e){ $('invNote').textContent='⚠ '+((e&&e.message)||'เข้าห้องไม่สำเร็จ ลองใหม่อีกครั้ง'); console.warn('invite join',e); }   // ไม่ลบคำเชิญ/ไม่เด้งหน้า ให้ลองกดซ้ำได้
+  btn.disabled=false;
 };
 
 /* ===== หลายภาษา: ไทย / English / 日本語 =====
@@ -4411,6 +4521,7 @@ const E=[
 ['คัดลอก UID แล้ว ส่งให้เพื่อนได้เลย','UID copied. Send it to your friend.','UIDをコピーしました。友達に送ってください'],
 ['แตะค้างที่รหัสเพื่อคัดลอก','Press and hold the code to copy it','コードを長押ししてコピーしてください'],
 ['เชิญเพื่อน','Invite friends','フレンドを招待'],
+['ห้องเต็ม (ที่ว่างถูกล็อกไว้ให้เพื่อนที่ถูกเชิญ)','Room is full (seats are reserved for invited friends)','満員です（招待した友だちの席を確保中）'],
 ['เชิญ','Invite','招待'],
 ['ส่งคำเชิญแล้ว','Invited','招待済み'],
 ['ออกจากห้องปัจจุบันก่อน','Leave your current room first','先に現在のルームを出てください'],
@@ -4498,6 +4609,7 @@ const E=[
 ['โหลด YouTube API ไม่ได้ (ตรวจอินเทอร์เน็ต)','Couldn\'t load the YouTube API (check your connection)','YouTube APIを読み込めません（接続を確認してください）'],
 ['กำลังโหลดตัวเล่น... ลองอีกครั้งในอีกสักครู่','Loading the player... try again in a moment.','プレーヤーを読み込み中... 少し待ってからもう一度お試しください'],
 ['เลือกคำตอบได้เลย','Pick your answer now','答えを選んでください'],
+['เลือกคำตอบได้เลย · ตอบเร็วได้คะแนนมากกว่า','Pick your answer now · faster answers score more','答えを選んでください・早いほど高得点'],
 ['กำลังเล่น...','Playing...','再生中...'],
 ['กำลังเล่น... (ไม่ได้ยินเสียง? แตะที่กรอบ)','Playing... (can\'t hear? tap the box)','再生中...（音が聞こえない？枠をタップ）'],
 ['หมดเวลาฟังแล้ว รอเฉลย...','Listening time\'s up. Waiting for the answer...','試聴時間終了。正解発表を待っています...'],
@@ -4862,6 +4974,17 @@ const E=[
 ["การมองเห็น", "Visibility", "公開設定"],
 ["สาธารณะ", "Public", "公開"],
 ["ส่วนตัว", "Private", "非公開"],
+["โหมดเกม", "Game mode", "ゲームモード"],
+["การนับคะแนน", "Scoring", "スコアの数え方"],
+["ตามเพลงที่ถูก", "By correct songs", "正解数で"],
+["ตามเวลาที่ผ่านไป", "By time elapsed", "経過時間で"],
+["ถูกได้ 10 คะแนนเท่ากันทุกข้อ", "10 points for every correct answer", "正解で一律10点"],
+["ยิ่งตอบเร็วยิ่งได้คะแนนมาก", "Faster answers score more", "早いほど高得点"],
+["ตอบถูกได้ 10 คะแนนเท่ากันทุกข้อ", "Every correct answer scores 10 points", "正解するたびに一律10点"],
+["ปกติ", "Standard", "通常"],
+["ตั้งเวลาฟังและตอบเองในห้อง", "Set listen and answer times in the room", "ルーム内で再生・回答時間を設定"],
+["เพลง 1 วิ", "1-second songs", "1秒曲"],
+["ฟังแค่ 1 วินาที ตอบ 15 วินาที", "Listen 1 sec, answer in 15 sec", "再生1秒・回答15秒"],
 ["ทุกคนเห็นห้องในล็อบบี้", "Everyone can see it in the lobby", "ロビーで誰でも見られる"],
 ["เข้าได้ด้วยรหัสห้องเท่านั้น", "Join with the room code only", "ルームコードのみで参加"],
 ["ล็อกอินเพื่อสร้างห้องสาธารณะ (ห้องส่วนตัวสร้างได้เลย)", "Sign in to create a public room (private rooms work without signing in)", "公開ルームの作成にはログインが必要です（非公開ルームはログイン不要）"],
@@ -5427,7 +5550,7 @@ const vqQs=qs=>(qs||[]).map(q=>({song:{title:q.song.title,url:q.song.url,alt:q.s
 function vqSaveHost(){
   if(!online||!online.host||!online.roster||!online.roster.H) return;
   const ro={}; Object.entries(online.roster).forEach(([id,r])=>{ ro[id]={name:r.name,score:r.score,rid:r.rid||null,pid:r.pid||null}; });
-  vqSave({role:'host',code:online.code,name:online.roster.H.name,rname:online.rname||'',pub:!!online.pub,max:online.max||MAXP,started:!!online.started,i:online.i||0,rev:!!online.rev,qs:online.started?vqQs(online.qs):null,clip:CLIP_SECONDS,grace:GRACE_SECONDS,roster:ro,ts:Date.now()});
+  vqSave({role:'host',code:online.code,name:online.roster.H.name,rname:online.rname||'',pub:!!online.pub,mode:online.mode||'std',scoring:online.scoring||'flat',max:online.max||MAXP,started:!!online.started,i:online.i||0,rev:!!online.rev,qs:online.started?vqQs(online.qs):null,clip:CLIP_SECONDS,grace:GRACE_SECONDS,roster:ro,ts:Date.now()});
 }
 function vqSaveGuest(){ if(!online||online.host) return; vqSave({role:'guest',code:online.code,name:online.myName||'',ts:Date.now()}); }
 function vqBanner(on){
@@ -5448,7 +5571,7 @@ function vqRejoin(conn,m){
   if(oc&&oc!==conn){ try{oc.close();}catch(e){} }
   const rs={started:!!online.started,i:online.i||0,rev:!!online.rev,list:rosterList(),pz:vqPzObj()};
   if(online.started){ rs.qs=vqQs(online.qs); rs.clip=CLIP_SECONDS; rs.grace=GRACE_SECONDS; }
-  send({t:'welcome',id,rname:online.rname,pub:online.pub,max:(online.max||MAXP),resume:rs});
+  send({t:'welcome',id,rname:online.rname,pub:online.pub,mode:online.mode||'std',scoring:online.scoring||'flat',max:(online.max||MAXP),resume:rs});
   broadcastState();
   return true;
 }
@@ -5542,7 +5665,7 @@ function vqSilentJoin(code,name){
     p.on('error',e=>{ clearTimeout(to); fail(e.type||'error'); });
     p.on('open',()=>{
       const conn=p.connect('vq-'+code,{reliable:true,serialization:'json'});
-      conn.on('open',()=>conn.send({t:'join',name,rid:vqRid(),prev:vqPrev}));
+      conn.on('open',()=>conn.send({t:'join',name,rid:vqRid(),prev:vqPrev,uid:(acct&&acct.uid)||null}));
       conn.on('data',m=>{
         if(m.t==='welcome'){ clearTimeout(to); if(done) return; done=true; res({p,conn,m}); }
         else if(m.t==='reject'){ clearTimeout(to); fail(m.msg||'reject'); }
@@ -5555,7 +5678,7 @@ function vqSilentJoin(code,name){
 function vqAdopt(st,r){
   const {p,conn,m}=r;
   try{ st.peer.destroy(); }catch(e){}
-  st.peer=p; st.hostConn=conn; st.myId=m.id; st.rname=m.rname||st.rname; st.pub=!!m.pub; st.max=m.max||st.max||MAXP; st.handTo=null; vqPrev=null; vqSaveGuest();
+  st.peer=p; st.hostConn=conn; st.myId=m.id; st.rname=m.rname||st.rname; st.pub=!!m.pub; st.mode=m.mode==='s1'?'s1':(st.mode||'std'); st.scoring=m.scoring==='time'?'time':(m.scoring==='flat'?'flat':(st.scoring||'flat')); scoreMode=st.scoring; st.max=m.max||st.max||MAXP; st.handTo=null; vqPrev=null; vqSaveGuest();
   const rs=m.resume;
   if(!rs) return;
   if(rs.started&&st.started&&rs.i===st.i&&!!rs.rev===!!st.rev){
@@ -5575,13 +5698,13 @@ async function vqPromote(st,code,name){
   if(!roster.H) roster.H={name,score:0,ans:false,ready:false,skip:false,pend:0};
   if(st.started&&st.picked&&!st.rev){ roster.H.ans=true; roster.H.pend=(st.myChoice===order[idx].title)?POINTS:0; }
   try{ st.peer.destroy(); }catch(e){}
-  online={host:true,peer,conns:{},code,myId:'H',roster,started:!!st.started,i:st.i||0,qs:st.qs,rev:!!st.rev,rname:st.rname||'',pub:!!st.pub,max:st.max||MAXP,qAt:st.qAt||Date.now(),picked:st.picked,myChoice:st.myChoice};
+  online={host:true,peer,conns:{},code,myId:'H',roster,started:!!st.started,i:st.i||0,qs:st.qs,rev:!!st.rev,rname:st.rname||'',pub:!!st.pub,mode:st.mode||'std',scoring:st.scoring||'flat',max:st.max||MAXP,qAt:st.qAt||Date.now(),picked:st.picked,myChoice:st.myChoice};
   vqPrev=null;
   peer.on('connection',hostAccept); vqWatchHost(peer);
   Object.keys(roster).forEach(id=>{ if(roster[id].away) vqAwayTimer(id); });
   if(online.started){
     if(online.rev) online.revTimer=setTimeout(advance,5000);
-    else online.qTimer=setTimeout(hostReveal,Math.max(8000,online.qAt+(COUNTDOWN+CLIP_SECONDS+GRACE_SECONDS)*1000+800-Date.now()));
+    else online.qTimer=setTimeout(hostReveal,Math.max(8000,online.qAt+(COUNTDOWN+CLIP_SECONDS+GRACE_SECONDS+(CLIP_SECONDS<=5?10:0))*1000+800-Date.now()));
   } else enterLobby();
   vqSaveHost(); broadcastState(); setTimeout(()=>{ try{ pubRoom(); }catch(e){} },31000);
 }
@@ -5664,7 +5787,7 @@ async function vqBootHost(s){
     else if(r.rid||r.pid) roster[id]={name:r.name,score:r.score,ans:false,ready:false,rid:r.rid,pid:r.pid,away:true};
   });
   if(!roster.H) roster.H={name:s.name||'โฮสต์',score:0,ans:false,ready:false};
-  online={host:true,peer,conns:{},code:s.code,myId:'H',roster,started:!!s.started,i:s.i||0,rname:s.rname||'',pub:!!s.pub,max:s.max||MAXP};
+  online={host:true,peer,conns:{},code:s.code,myId:'H',roster,started:!!s.started,i:s.i||0,rname:s.rname||'',pub:!!s.pub,mode:s.mode||'std',scoring:s.scoring||'flat',max:s.max||MAXP};
   Object.keys(roster).forEach(id=>{ if(roster[id].away) vqAwayTimer(id); });
   peer.on('connection',hostAccept); vqWatchHost(peer);
   vqApplyResume({started:!!s.started,i:s.i||0,rev:!!s.rev,qs:s.qs,clip:s.clip,grace:s.grace,list:rosterList()});
